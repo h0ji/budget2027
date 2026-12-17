@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Pilote Budget 2027 — Ortec Tours</title>
+  <title>Pilote Budget 2027</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -30,6 +30,7 @@
       --red-soft: rgba(239, 68, 68, 0.16);
       --purple: #a855f7;
       --purple-soft: rgba(168, 85, 247, 0.16);
+      --cyan: #06b6d4;
       --radius: 14px;
       --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -52,6 +53,7 @@
       --red-soft: rgba(220, 38, 38, 0.12);
       --purple: #7c3aed;
       --purple-soft: rgba(124, 58, 237, 0.12);
+      --cyan: #0891b2;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
     }
 
@@ -62,10 +64,10 @@
       font-family: var(--font); font-size: 15px; line-height: 1.45;
       min-height: 100vh;
     }
-    body { padding-bottom: 84px; }
-    @media (min-width: 860px) { body { padding-bottom: 36px; } }
+    body { padding-bottom: 92px; }
+    @media (min-width: 860px) { body { padding-bottom: 40px; } }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 14px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 14px; }
 
     /* Sticky Top Summary Header */
     .topbar {
@@ -75,7 +77,7 @@
       backdrop-filter: blur(10px);
     }
     .topbar-inner {
-      max-width: 1140px; margin: 0 auto;
+      max-width: 1160px; margin: 0 auto;
       padding: 10px 14px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
@@ -88,22 +90,19 @@
     }
     .brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
     .save-status { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; flex-shrink: 0; }
     .dot.warn { background: var(--amber); }
 
-    .sticky-kpis {
-      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-    }
+    .sticky-kpis { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .pill {
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 10px; padding: 5px 10px;
-      display: flex; flex-direction: column; min-width: 96px;
+      display: flex; flex-direction: column; min-width: 92px;
     }
-    .pill-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .pill-val { font-size: 14px; font-weight: 700; }
+    .pill-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .pill-val { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .pill-val.pos { color: var(--green); }
     .pill-val.neg { color: var(--red); }
-    .pill-val.warn { color: var(--amber); }
     .pill-val.info { color: var(--primary); }
 
     .top-actions { display: flex; gap: 6px; align-items: center; }
@@ -122,8 +121,10 @@
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary:hover { filter: brightness(1.08); }
     .btn-green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .btn-amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
     .btn-danger { background: var(--red-soft); border-color: var(--red); color: var(--red); }
     .btn-sm { padding: 5px 9px; font-size: 12.5px; border-radius: 8px; }
+    .btn-xs { padding: 4px 7px; font-size: 11.5px; border-radius: 7px; }
     .btn-icon { padding: 7px 10px; }
 
     /* Desktop Tabs */
@@ -137,9 +138,7 @@
       background: transparent; border: 1px solid transparent; color: var(--muted);
       padding: 9px 14px; border-radius: 10px; font-weight: 600; white-space: nowrap;
     }
-    .nav-tab.active {
-      background: var(--primary-soft); color: var(--primary); border-color: var(--primary);
-    }
+    .nav-tab.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
 
     /* Mobile Bottom Nav */
     .mobile-nav {
@@ -157,14 +156,15 @@
     .m-tab span.ico { font-size: 17px; line-height: 1; }
     .m-tab.active { color: var(--primary); background: var(--primary-soft); }
 
-    /* Warning Banner for local file:// or content:// */
+    /* Banners */
     .alert-banner {
       margin: 12px 0; padding: 11px 14px; border-radius: 12px;
-      font-size: 13px; display: flex; gap: 10px; align-items: flex-start;
+      font-size: 13px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
       border: 1px solid var(--amber); background: var(--amber-soft); color: var(--text);
     }
     .alert-banner.red { border-color: var(--red); background: var(--red-soft); }
     .alert-banner.green { border-color: var(--green); background: var(--green-soft); }
+    .alert-banner.info { border-color: var(--primary); background: var(--primary-soft); }
     .hidden { display: none !important; }
 
     /* Sections & Cards */
@@ -197,48 +197,44 @@
       border-radius: var(--radius); padding: 13px 14px;
     }
     .kpi-label { font-size: 12px; color: var(--muted); }
-    .kpi-value { font-size: 22px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .kpi-value { font-size: 21px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .kpi-note { font-size: 11.5px; color: var(--muted); }
 
     /* Progress bars */
-    .prog-row { margin-bottom: 12px; }
+    .prog-row { margin-bottom: 11px; }
     .prog-row:last-child { margin-bottom: 0; }
-    .prog-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 8px; }
+    .prog-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
     .prog-track {
       height: 10px; background: var(--card-2); border-radius: 99px;
       overflow: hidden; border: 1px solid var(--border);
+      display: flex;
     }
-    .prog-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+    .prog-fill { height: 100%; transition: width 0.25s ease; }
 
-    /* Inputs — Rock-solid keyboard friendly */
-    input[type="text"], input[type="date"], select {
+    /* Inputs */
+    input[type="text"], input[type="password"], input[type="date"], input[type="search"], select {
       font-family: inherit; font-size: 14px; color: var(--text);
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 9px; padding: 8px 10px; width: 100%;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input[type="text"]:focus, input[type="date"]:focus, select:focus {
+    input[type="text"]:focus, input[type="password"]:focus, input[type="date"]:focus, input[type="search"]:focus, select:focus {
       outline: none; border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
+    input:disabled { opacity: 0.65; cursor: not-allowed; }
     .num-input {
       text-align: right; font-weight: 700; font-variant-numeric: tabular-nums;
-      max-width: 110px;
+      max-width: 112px;
     }
-    .euro-wrap {
-      position: relative; display: inline-flex; align-items: center;
-    }
+    .euro-wrap { position: relative; display: inline-flex; align-items: center; }
     .euro-wrap input { padding-right: 24px; }
     .euro-wrap::after {
       content: "€"; position: absolute; right: 9px;
       color: var(--muted); font-size: 13px; pointer-events: none;
     }
-    input[type="range"] {
-      width: 100%; accent-color: var(--primary); cursor: pointer;
-    }
-    input[type="checkbox"] {
-      width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
     /* Badges & Chips */
     .badge {
@@ -249,9 +245,10 @@
     .badge-tr { background: var(--green-soft); color: var(--green); border-color: var(--green); cursor: pointer; }
     .badge-cb { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); cursor: pointer; }
     .badge-info { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
-    .badge-red { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+    .badge-cart { background: var(--card); color: var(--muted); border-color: var(--border); cursor: pointer; }
+    .badge-cart.on { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .chip {
       padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
       background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
@@ -259,7 +256,25 @@
     }
     .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* Tables & Responsive Cards */
+    /* Filter toolbar */
+    .filter-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .filter-bar .search-box { flex: 1; min-width: 170px; }
+
+    /* Live Cart Banner */
+    .cart-banner {
+      position: sticky; top: 68px; z-index: 25;
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--primary);
+      border-radius: 13px; padding: 11px 14px; margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .cart-banner.warn {
+      border-color: var(--red);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(245, 158, 11, 0.16));
+    }
+
+    /* Tables & Responsive Month Cards */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -279,28 +294,33 @@
     .m-card.real { border-color: var(--primary); }
     .m-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 
-    /* Grocery & Checklist item rows */
+    /* Clean Mobile-First Item Card Rows */
     .item-list { display: grid; gap: 8px; }
-    .item-row {
-      display: grid;
-      grid-template-columns: auto 1fr auto auto auto;
-      gap: 8px; align-items: center;
+    .item-card {
       background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 8px 10px;
+      border-radius: 12px; padding: 9px 10px;
+      display: flex; flex-direction: column; gap: 7px;
+      transition: border-color 0.15s, opacity 0.15s;
     }
-    .item-row.checked { opacity: 0.62; }
-    .item-row.checked .item-name { text-decoration: line-through; }
-    .item-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .item-sub-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    @media (max-width: 620px) {
-      .item-row {
-        grid-template-columns: auto 1fr auto;
-      }
-      .item-controls-mobile {
-        grid-column: 2 / 4;
-        display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      }
+    .item-card.in-cart { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .item-card.checked { opacity: 0.58; }
+    .item-card.checked .item-name { text-decoration: line-through; }
+    .item-top { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .item-top .item-name { flex: 1; min-width: 0; padding: 5px 8px; font-weight: 600; }
+    .item-bottom {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding-left: 26px;
     }
+    .item-bottom-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 140px; }
+    .item-bottom-right { display: flex; align-items: center; gap: 6px; }
+
+    .simple-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 11px;
+    }
+    .simple-row.checked { opacity: 0.6; }
+    .simple-row.checked .item-name { text-decoration: line-through; }
 
     .budget-field {
       display: grid; grid-template-columns: 1fr auto; gap: 6px 12px;
@@ -309,7 +329,7 @@
     .budget-field:last-child { border-bottom: none; }
     .budget-field .range-line { grid-column: 1 / -1; }
 
-    /* Chart */
+    /* Charts */
     .chart-box { position: relative; width: 100%; overflow: hidden; }
     .chart-svg { width: 100%; height: auto; display: block; }
     .chart-tooltip {
@@ -319,6 +339,13 @@
       box-shadow: var(--shadow); z-index: 10; min-width: 165px;
     }
 
+    .donut-layout { display: grid; grid-template-columns: 155px 1fr; gap: 14px; align-items: center; }
+    @media (max-width: 520px) { .donut-layout { grid-template-columns: 1fr; justify-items: center; } }
+    .legend-list { width: 100%; display: grid; gap: 6px; font-size: 12.5px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .legend-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
@@ -326,7 +353,7 @@
     }
     .modal {
       background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 16px; max-width: 520px; width: 100%;
+      border-radius: 16px; max-width: 540px; width: 100%;
       max-height: 90vh; overflow-y: auto; padding: 18px;
       box-shadow: var(--shadow);
     }
@@ -334,8 +361,10 @@
     .form-row { display: grid; gap: 4px; }
     .form-row label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
     .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-4col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 540px) { .form-4col { grid-template-columns: repeat(4, 1fr); } }
 
-    /* Floating quick action button */
+    /* Floating Quick Action Button */
     .fab {
       position: fixed; right: 16px; bottom: 78px; z-index: 45;
       width: 52px; height: 52px; border-radius: 50%;
@@ -344,13 +373,19 @@
     }
     @media (min-width: 860px) { .fab { bottom: 24px; right: 24px; } }
 
+    /* Toast with Undo Button */
     .toast {
       position: fixed; left: 50%; transform: translateX(-50%);
-      bottom: 84px; z-index: 90;
+      bottom: 84px; z-index: 95;
       background: var(--bg-elev); color: var(--text);
       border: 1px solid var(--green); border-radius: 999px;
-      padding: 8px 16px; font-size: 13px; font-weight: 600;
+      padding: 8px 14px; font-size: 13px; font-weight: 600;
       box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 10px; max-width: 92vw;
+    }
+    .toast-undo {
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
     }
     .cat-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -360,6 +395,7 @@
     }
     .muted { color: var(--muted); font-size: 12.5px; }
     .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    details summary { cursor: pointer; font-weight: 600; font-size: 13.5px; }
   </style>
 </head>
 <body>
@@ -370,10 +406,10 @@
       <div class="brand">
         <div class="brand-logo">€</div>
         <div>
-          <h1>Pilote Budget 2027 · Ortec Tours</h1>
+          <h1 id="appHeaderTitle">Pilote Budget 2027</h1>
           <div class="save-status">
             <span class="dot" id="saveDot"></span>
-            <span id="saveText">Sauvegarde locale + IndexedDB active</span>
+            <span id="saveText">Sauvegarde auto locale + IndexedDB</span>
           </div>
         </div>
       </div>
@@ -394,19 +430,28 @@
       </div>
 
       <div class="top-actions">
-        <button class="btn-sm" id="btnSyncModal" title="Sauvegarde, Export, Synchro">💾 Synchro</button>
+        <button class="btn-sm" id="btnSyncModal" title="Sauvegarde, Export, Synchro Cloud">💾 Synchro</button>
         <button class="btn-icon btn-sm" id="btnTheme" title="Thème clair / sombre">🌓</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Local file warning if opened via file:// or content:// -->
+    <!-- SW Update Available Banner -->
+    <div id="swUpdateBanner" class="alert-banner info hidden">
+      <span>✨ <strong>Nouvelle version disponible !</strong> Recharge pour profiter des dernières améliorations.</span>
+      <button class="btn-sm btn-primary" id="btnReloadUpdate">Actualiser</button>
+    </div>
+
+    <!-- Local file warning -->
     <div id="localFileWarn" class="alert-banner hidden">
-      <span>⚠️</span>
-      <div>
-        <strong>Fichier ouvert en local :</strong> sur Android/Opera, un lien temporaire <code>content://</code> expire à la fermeture. Déploie ce dossier sur <strong>GitHub Pages</strong> (voir <code>README.md</code>) pour y accéder H24 comme une vraie appli hors ligne.
-      </div>
+      <span>⚠️ <strong>Fichier ouvert en local :</strong> déploie ce dossier sur <strong>GitHub Pages</strong> pour l'ouvrir H24 en PWA hors ligne sans expiration de lien.</span>
+    </div>
+
+    <!-- First-time neutral profile helper banner -->
+    <div id="neutralHintBanner" class="alert-banner info hidden">
+      <span>🔒 <strong>Profil neutre (dépôt public sécurisé) :</strong> importe ton fichier JSON privé via <strong>💾 Synchro → Importer JSON</strong> ou saisis tes montants dans <strong>Budget</strong>.</span>
+      <button class="btn-sm btn-primary" id="btnQuickImportBanner">⬆️ Importer mon JSON</button>
     </div>
 
     <!-- Desktop Navigation -->
@@ -415,14 +460,14 @@
       <button class="nav-tab" data-tab="groceries">🛒 Courses & Carte TR</button>
       <button class="nav-tab" data-tab="budget">💳 Budget mensuel</button>
       <button class="nav-tab" data-tab="checklist">🏠 Achats & Setup</button>
-      <button class="nav-tab" data-tab="projects">💻 PC, Projets & Démarches</button>
+      <button class="nav-tab" data-tab="projects">💻 Projets & Démarches</button>
     </nav>
 
     <!-- ==================== TAB 1: DASHBOARD ==================== -->
     <section id="view-dashboard" class="view active">
       <div class="grid grid-4" style="margin-bottom: 14px;">
         <div class="kpi-card">
-          <div class="kpi-label">Épargne cash / mois</div>
+          <div class="kpi-label">Épargne mensuelle moy.</div>
           <div class="kpi-value" style="color:var(--green)" data-bind="kpiSavings">--</div>
           <div class="kpi-note" data-bind="kpiSavingsRate">--</div>
         </div>
@@ -437,15 +482,14 @@
           <div class="kpi-note">Objectif : <span data-bind="kpiReserveTarget">1 500 €</span></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Achats maison & setup</div>
+          <div class="kpi-label">Achats installation & setup</div>
           <div class="kpi-value" data-bind="kpiChecklistTotal">--</div>
           <div class="kpi-note" data-bind="kpiChecklistSub">--</div>
         </div>
       </div>
 
       <div id="pcOverflowAlert" class="alert-banner hidden">
-        <span>📅</span>
-        <div data-bind="pcOverflowText"></div>
+        <span>📅 <span data-bind="pcOverflowText"></span></span>
       </div>
 
       <div class="grid grid-2" style="margin-bottom: 14px;">
@@ -454,7 +498,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Trajectoire de trésorerie 2027</h2>
-              <div class="card-sub">Bande bleue = paiement PC · Ligne orange = réserve de secours (1 500 €)</div>
+              <div class="card-sub">Bande bleue = paiement projet principal · Ligne orange = réserve de secours</div>
             </div>
           </div>
           <div class="chart-box" id="chartBox">
@@ -468,17 +512,61 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Avancement des 4 priorités 2027</h2>
-              <div class="card-sub">Calculé sur ton scénario actif (PC en avril · 4x sans frais)</div>
+              <div class="card-sub" data-bind="goalsSub">--</div>
             </div>
           </div>
           <div id="goalsProgress"></div>
-          <div class="divider"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="muted">Pont de trésorerie février (remboursé en mars) :</span>
-            <div class="euro-wrap">
-              <input type="text" inputmode="decimal" class="num-input" data-field="febBridge" aria-label="Pont de février" />
+        </div>
+      </div>
+
+      <!-- Compte courant vs Épargne placée + Détail démarrage Février -->
+      <div class="grid grid-2" style="margin-bottom: 14px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🏦 Compte courant vs Épargne placée</h2>
+              <div class="card-sub">Distingue ton cash disponible de tes livrets (LEP / Livret A)</div>
+            </div>
+            <strong style="color:var(--green); font-size:15px;" data-bind="realLiquiditiesTotal">--</strong>
+          </div>
+
+          <div class="grid grid-3" style="gap: 8px; margin-bottom: 12px;">
+            <div class="form-row">
+              <label>Compte courant</label>
+              <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-wallet="checking" style="max-width:100%" /></div>
+            </div>
+            <div class="form-row">
+              <label>LEP (prioritaire)</label>
+              <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-wallet="lep" style="max-width:100%" /></div>
+            </div>
+            <div class="form-row">
+              <label>Livret A / Autre</label>
+              <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-wallet="livretA" style="max-width:100%" /></div>
             </div>
           </div>
+
+          <div class="prog-row">
+            <div class="prog-head">
+              <span>Répartition réelle actuelle</span>
+              <span class="muted" data-bind="walletSplitLabel">--</span>
+            </div>
+            <div class="prog-track" id="walletSplitBar"></div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="muted" data-bind="envelopeSuggestion">--</div>
+        </div>
+
+        <!-- Mini-tableau démarrage Février -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🚆 Détail transition & démarrage (Février)</h2>
+              <div class="card-sub">Solde net reporté en mars (pont de trésorerie) : <strong style="color:var(--amber)" data-bind="febBridgeTotal">--</strong></div>
+            </div>
+            <button class="btn-sm btn-primary" id="btnAddStartupLine">+ Ligne</button>
+          </div>
+          <div id="startupLinesContainer" class="item-list" style="max-height: 215px; overflow-y: auto;"></div>
         </div>
       </div>
 
@@ -514,15 +602,31 @@
 
     <!-- ==================== TAB 2: GROCERIES & TICKETS RESTAURANT ==================== -->
     <section id="view-groceries" class="view">
-      <!-- TR Gauge & Settings -->
+      <!-- LIVE CART BANNER -->
+      <div id="liveCartBanner" class="cart-banner hidden">
+        <div>
+          <div style="font-weight:700; font-size:14px;">
+            🛒 Caddie en direct (<span data-bind="cartCount">0</span> article(s)) ·
+            TR : <strong style="color:var(--green)" data-bind="cartTr">0 €</strong> ·
+            CB : <strong style="color:var(--amber)" data-bind="cartCb">0 €</strong>
+          </div>
+          <div class="muted" id="cartLimitMsg"></div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-sm btn-primary" id="btnCheckoutCart">✅ Valider en caisse</button>
+          <button class="btn-sm" id="btnClearCart">Vider</button>
+        </div>
+      </div>
+
+      <!-- TR Gauge & Cashier Journal -->
       <div class="grid grid-2" style="margin-bottom: 14px;">
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🎟️ Carte Tickets-Restaurant (10,40 €)</h2>
-              <div class="card-sub">Suivi du crédit mensuel et lien automatique avec le budget bancaire</div>
+              <h2 class="card-title">🎟️ Carte Tickets-Restaurant</h2>
+              <div class="card-sub">Suivi du crédit mensuel et lien intelligent avec le budget bancaire</div>
             </div>
-            <span class="badge badge-info" data-bind="trDailyBadge">Plafond : 25 €/jour</span>
+            <span class="badge badge-info">Plafond : 25 €/jour</span>
           </div>
 
           <div class="grid grid-3" style="margin-bottom: 12px; gap: 8px;">
@@ -535,7 +639,7 @@
               <input type="text" inputmode="decimal" class="num-input" data-field="trDays" style="max-width:100%" />
             </div>
             <div class="form-row">
-              <label>Part Ortec</label>
+              <label>Part employeur</label>
               <select id="trEmployerPct">
                 <option value="50">50 % (prudent)</option>
                 <option value="60">60 % (max légal)</option>
@@ -559,22 +663,22 @@
 
           <div class="divider"></div>
           <div class="form-row">
-            <label>Report automatique vers « Courses hors carte TR » (Budget bancaire)</label>
+            <label>Report vers « Courses hors carte TR » (Budget & Trajectoire)</label>
             <select id="groceryBudgetSyncMode">
-              <option value="template">Automatique · depuis ma liste type mensuelle (recommandé)</option>
-              <option value="journal">Automatique · depuis le journal de caisse du mois</option>
-              <option value="manual">Désactivé · saisie manuelle dans Budget mensuel</option>
+              <option value="template">Liste type mensuelle (estimation constante)</option>
+              <option value="journal">Hybride · Journal réel par mois (et liste type pour les mois futurs)</option>
+              <option value="manual">Manuel · saisie libre dans Budget mensuel</option>
             </select>
           </div>
           <div class="muted" style="margin-top:6px;" data-bind="grocerySyncSummary">--</div>
         </div>
 
-        <!-- Cashier Journal Quick Entry -->
+        <!-- Cashier Journal -->
         <div class="card">
           <div class="card-header">
             <div>
               <h2 class="card-title">🧾 Journal des passages en caisse</h2>
-              <div class="card-sub">Enregistre chaque course (part TR + part CB) au fil du mois</div>
+              <div class="card-sub">Enregistre un ticket manuellement ou via le mode Caddie</div>
             </div>
             <select id="journalMonthFilter" style="width:auto; padding:5px 8px; font-size:12.5px;"></select>
           </div>
@@ -607,8 +711,7 @@
           </div>
 
           <div id="trLimitWarn" class="alert-banner hidden" style="margin: 8px 0;">
-            <span>⚠️</span>
-            <div id="trLimitWarnText"></div>
+            <span>⚠️ <span id="trLimitWarnText"></span></span>
           </div>
 
           <div style="display:flex; justify-content:space-between; font-size:13px; margin:8px 0; padding:8px 10px; background:var(--card-2); border-radius:9px;">
@@ -620,6 +723,18 @@
         </div>
       </div>
 
+      <!-- Grocery Category Chart -->
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📊 Répartition des 9 catégories de courses</h2>
+            <div class="card-sub">Vert = couvert par Carte TR · Orange = payé en CB</div>
+          </div>
+          <strong data-bind="tplGrandTotal">--</strong>
+        </div>
+        <div id="groceryChartContainer" class="form-grid" style="gap: 8px;"></div>
+      </div>
+
       <!-- Monthly Template Grocery List (9 categories) -->
       <div class="card">
         <div class="card-header">
@@ -627,15 +742,20 @@
             <h2 class="card-title">📋 Liste type mensuelle (9 catégories)</h2>
             <div class="card-sub">
               Prévu TR : <strong style="color:var(--green)" data-bind="tplTrTotal">--</strong> ·
-              Prévu CB (non TR) : <strong style="color:var(--amber)" data-bind="tplCbTotal">--</strong> ·
+              Prévu CB : <strong style="color:var(--amber)" data-bind="tplCbTotal">--</strong> ·
               Surplus TR → CB : <strong data-bind="tplTrOverflow">--</strong> ·
-              <strong>Total reporté CB : <span style="color:var(--primary)" data-bind="tplBankImpact">--</span></strong>
+              <strong>Report CB : <span style="color:var(--primary)" data-bind="tplBankImpact">--</span></strong>
             </div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn-sm btn-primary" id="btnAddGrocery">+ Article</button>
             <button class="btn-sm" id="btnResetGroceryChecks">🔄 Nouveau mois</button>
           </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="grocerySearch" class="search-box" placeholder="🔍 Rechercher un article (poulet, riz, lait…)" />
+          <button class="btn-sm" id="btnGroceryOnlyRemaining">⬜ Restant à acheter</button>
         </div>
 
         <div class="chips" id="groceryCatChips"></div>
@@ -645,50 +765,78 @@
 
     <!-- ==================== TAB 3: MONTHLY BUDGET ==================== -->
     <section id="view-budget" class="view">
-      <div class="grid grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Revenus mensuels bancaires</h2>
-              <div class="card-sub">CDIC 26 k€ brut sur 12 mois · salaire net viré après part salarié TR</div>
+      <div class="grid grid-2" style="margin-bottom: 14px;">
+        <div class="grid" style="align-content: start;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Revenus mensuels & Aides CAF trimestrielles</h2>
+                <div class="card-sub">Salaire net viré + APL / Prime d'activité variables par trimestre</div>
+              </div>
             </div>
-          </div>
 
-          <div class="budget-field">
-            <div>
-              <strong>Salaire net viré sur compte</strong>
-              <div class="muted">Base nette (~1 670 €) moins ta part salarié TR</div>
+            <div class="budget-field">
+              <div>
+                <strong>Salaire net viré sur compte</strong>
+                <div class="muted">Net reçu sur compte bancaire (après part salarié TR)</div>
+              </div>
+              <div class="euro-wrap">
+                <input type="text" inputmode="decimal" class="num-input" data-field="netIncome" />
+              </div>
             </div>
-            <div class="euro-wrap">
-              <input type="text" inputmode="decimal" class="num-input" data-field="netIncome" />
-            </div>
-          </div>
 
-          <div class="budget-field">
-            <div>
-              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <div style="padding: 10px 0;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom: 8px;">
                 <input type="checkbox" id="cafEnabled" />
-                <strong>Prime d'activité CAF (optionnel)</strong>
+                <strong>Activer aides CAF variables par trimestre (APL / Prime d'activité)</strong>
               </label>
-              <div class="muted">Active-la dès que tu as fait ta simulation sur caf.fr</div>
+              <div class="form-4col" id="cafQuartersGrid">
+                <div class="form-row">
+                  <label>T1 (Mars)</label>
+                  <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-cafq="q1" style="max-width:100%" /></div>
+                </div>
+                <div class="form-row">
+                  <label>T2 (Avr–Juin)</label>
+                  <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-cafq="q2" style="max-width:100%" /></div>
+                </div>
+                <div class="form-row">
+                  <label>T3 (Juil–Sept)</label>
+                  <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-cafq="q3" style="max-width:100%" /></div>
+                </div>
+                <div class="form-row">
+                  <label>T4 (Oct–Déc)</label>
+                  <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-cafq="q4" style="max-width:100%" /></div>
+                </div>
+              </div>
             </div>
-            <div class="euro-wrap">
-              <input type="text" inputmode="decimal" class="num-input" data-field="cafAmount" />
+
+            <div class="divider"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:14.5px;">
+              <span>Revenu mensuel moyen (Mar–Déc) :</span>
+              <strong style="color:var(--green); font-size:17px;" data-bind="totalIncomeDisplay">--</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <span class="muted">Charges bancaires mensuelles :</span>
+              <strong data-bind="totalFixedExpensesDisplay">--</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:15px;">
+              <span><strong>Épargne cash mensuelle moy. :</strong></span>
+              <strong style="color:var(--primary); font-size:18px;" data-bind="monthlySavingsDisplay">--</strong>
             </div>
           </div>
 
-          <div class="divider"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:15px;">
-            <span>Total revenus pris en compte :</span>
-            <strong style="color:var(--green); font-size:18px;" data-bind="totalIncomeDisplay">--</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-            <span class="muted">Total charges bancaires mensuelles :</span>
-            <strong data-bind="totalFixedExpensesDisplay">--</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:15.5px;">
-            <span><strong>Épargne cash mensuelle :</strong></span>
-            <strong style="color:var(--primary); font-size:19px;" data-bind="monthlySavingsDisplay">--</strong>
+          <!-- Budget Breakdown Donut Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🍩 Répartition des dépenses mensuelles</h2>
+                <div class="card-sub">Poids de chaque bloc sur ton revenu mensuel</div>
+              </div>
+            </div>
+            <div class="donut-layout">
+              <svg id="budgetDonutSvg" viewBox="0 0 180 180" width="155" height="155" role="img" aria-label="Répartition des dépenses"></svg>
+              <div id="budgetDonutLegend" class="legend-list"></div>
+            </div>
           </div>
         </div>
 
@@ -709,10 +857,10 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🏠 Liste d'achats installation & setup (Mars → Octobre)</h2>
+            <h2 class="card-title">🏠 Liste d'achats installation & setup</h2>
             <div class="card-sub">
-              Actifs à financer : <strong data-bind="clActiveSum">--</strong> ·
-              Déjà acheté / en coloc : <strong data-bind="clDoneCount">--</strong>
+              Restant à financer : <strong data-bind="clActiveSum">--</strong> ·
+              Déjà acheté / équipé : <strong data-bind="clDoneCount">--</strong>
             </div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -721,27 +869,32 @@
           </div>
         </div>
 
+        <div class="filter-bar">
+          <input type="search" id="checklistSearch" class="search-box" placeholder="🔍 Rechercher un achat…" />
+          <button class="btn-sm" id="btnChecklistOnlyRemaining">⬜ Restant à acheter</button>
+        </div>
+
         <div class="chips" id="checklistRoomChips"></div>
         <div id="checklistContainer"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 5: PC, PROJECTS & ADMIN ==================== -->
+    <!-- ==================== TAB 5: PROJECTS & ADMIN ==================== -->
     <section id="view-projects" class="view">
       <div class="grid grid-2" style="margin-bottom: 14px;">
-        <!-- PC Financing -->
+        <!-- PC / Main Equipment Financing -->
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">💻 Financement PC portable</h2>
-              <div class="card-sub">Scénario Avril · 4x sans frais (0 % TAEG) par défaut</div>
+              <h2 class="card-title">💻 Financement équipement principal (PC)</h2>
+              <div class="card-sub">Paiement comptant ou en 3x / 4x sans frais</div>
             </div>
           </div>
 
           <div class="form-grid">
             <div class="form-2col">
               <div class="form-row">
-                <label>Prix du PC</label>
+                <label>Prix total</label>
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="pcPrice" style="max-width:100%" /></div>
               </div>
               <div class="form-row">
@@ -760,7 +913,7 @@
             <div class="muted" data-bind="pcSummaryLine">--</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn-sm" id="btnPcApril">⚡ Scénario Avril (4x)</button>
-              <button class="btn-sm" id="btnPcBf">🏷️ Scénario Black Friday</button>
+              <button class="btn-sm" id="btnPcBf">🏷️ Scénario Novembre (1x)</button>
             </div>
           </div>
         </div>
@@ -769,8 +922,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🎯 Autres projets & événements 2027</h2>
-              <div class="card-sub">Modifiables en direct</div>
+              <h2 class="card-title">🎯 Projets & événements annuels</h2>
+              <div class="card-sub">Tous les montants sont recalculés en direct</div>
             </div>
           </div>
 
@@ -781,33 +934,33 @@
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="reserveTarget" style="max-width:100%" /></div>
               </div>
               <div class="form-row">
-                <label>Budget Black Friday (Nov.)</label>
+                <label>Budget promos / Nov.</label>
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="blackFriday" style="max-width:100%" /></div>
               </div>
             </div>
             <div class="form-2col">
               <div class="form-row">
-                <label>Caution Brest récupérée (Avr.)</label>
+                <label>Récupération caution (Avr.)</label>
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="cautionReturn" style="max-width:100%" /></div>
               </div>
               <div class="form-row">
-                <label>Titre de séjour (Mai)</label>
+                <label>Frais administratifs (Mai)</label>
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="residencePermit" style="max-width:100%" /></div>
               </div>
             </div>
             <div class="form-2col">
               <div class="form-row">
-                <label>Code candidat libre (Avr.)</label>
+                <label>Examen / Code (Avr.)</label>
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="codeExam" style="max-width:100%" /></div>
               </div>
               <div class="form-row">
-                <label>Provision heures sup. Permis B</label>
+                <label>Provision Permis (Juil–Août)</label>
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="permisExtra" style="max-width:100%" /></div>
               </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-sm" id="btnPermit500">Tester timbre à 500 €</button>
-              <button class="btn-sm" id="btnPermit360">Remettre à 360 €</button>
+            <div class="form-row">
+              <label>Nom du profil (affiché dans l'en-tête localement)</label>
+              <input type="text" id="profileTitleInput" placeholder="Ex : Mon budget 2027" />
             </div>
           </div>
         </div>
@@ -818,7 +971,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">➕ Mouvements exceptionnels personnalisés</h2>
+              <h2 class="card-title">➕ Mouvements exceptionnels</h2>
               <div class="card-sub">Prime, cadeau, vente, dépense imprévue…</div>
             </div>
             <button class="btn-sm btn-primary" id="btnAddCustomEvent">+ Mouvement</button>
@@ -830,9 +983,10 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">✅ Suivi démarches clés Ortec & Tours</h2>
-              <div class="card-sub">Coche au fur et à mesure de ton avancée</div>
+              <h2 class="card-title">✅ Suivi des démarches clés</h2>
+              <div class="card-sub">Coche ou ajoute tes étapes personnelles</div>
             </div>
+            <button class="btn-sm btn-primary" id="btnAddAdminStep">+ Étape</button>
           </div>
           <div id="adminStepsList" class="item-list"></div>
         </div>
@@ -850,34 +1004,64 @@
   </nav>
 
   <!-- Floating Quick Add Button -->
-  <button class="fab" id="btnQuickAdd" title="Ajout rapide (passage en caisse ou dépense)">+</button>
+  <button class="fab" id="btnQuickAdd" title="Ajout rapide">+</button>
 
-  <!-- Sync / Backup Modal -->
+  <!-- Sync / Backup / Private Gist Modal -->
   <div id="syncModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="card-header">
-        <h3 class="card-title">💾 Sauvegarde, Synchro & Installation</h3>
+        <h3 class="card-title">💾 Sauvegarde, Synchro & Cloud privé</h3>
         <button class="btn-sm" id="btnCloseSync">✕</button>
       </div>
       <div class="form-grid">
         <div class="alert-banner green" style="margin:0;">
-          <span>🔒</span>
-          <div>Tes données sont enregistrées automatiquement à chaque modification et avant chaque fermeture dans <strong>localStorage + IndexedDB</strong>.</div>
+          <span>🔒 Stockage local + IndexedDB actif. Le code public sur GitHub ne contient aucune donnée personnelle.</span>
         </div>
-        <button class="btn-primary" id="btnInstallPwa" style="display:none;">📲 Installer l'application sur l'écran d'accueil</button>
+
+        <button class="btn-primary" id="btnInstallPwa" style="display:none;">📲 Installer l'appli sur l'écran d'accueil</button>
+
         <div class="form-2col">
           <button id="btnExportJson">⬇️ Exporter JSON</button>
           <button id="btnImportJson">⬆️ Importer JSON</button>
         </div>
         <input type="file" id="importFileInput" accept="application/json" class="hidden" />
-        <button id="btnCopySyncLink">🔗 Copier un lien de synchro (PC ↔ Téléphone)</button>
+        <button id="btnCopySyncLink">🔗 Copier un lien de synchro compressé</button>
+
         <div class="divider"></div>
-        <button class="btn-danger" id="btnResetAll">🗑️ Réinitialiser toutes les données par défaut</button>
+
+        <!-- Private GitHub Gist Sync -->
+        <details id="gistDetails">
+          <summary>☁️ Synchro 1 clic PC ↔ Téléphone (GitHub Gist privé)</summary>
+          <div class="form-grid" style="margin-top: 10px;">
+            <div class="muted">
+              Ton jeton GitHub (scope <code>gist</code> uniquement) reste stocké <strong>uniquement sur cet appareil</strong> et n'est jamais inclus dans les exports JSON.
+            </div>
+            <div class="form-row">
+              <label>GitHub Personal Access Token (scope gist)</label>
+              <input type="password" id="gistToken" placeholder="ghp_... ou github_pat_..." autocomplete="off" />
+            </div>
+            <div class="form-row">
+              <label>Gist ID (laisse vide au 1er envoi pour créer un Gist secret)</label>
+              <input type="text" id="gistId" placeholder="Créé automatiquement au 1er envoi" autocomplete="off" />
+            </div>
+            <div class="form-2col">
+              <button class="btn-primary" id="btnGistPush">☁️ Envoyer vers Gist</button>
+              <button class="btn-green" id="btnGistPull">☁️ Récupérer du Gist</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="muted" id="gistStatusText">Non configuré</span>
+              <button class="btn-xs" id="btnGistClear">Oublier token</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="divider"></div>
+        <button class="btn-danger" id="btnResetAll">🗑️ Réinitialiser (profil neutre à 0 €)</button>
       </div>
     </div>
   </div>
 
-  <!-- Generic Add Item Modal -->
+  <!-- Generic Add / Checkout Modal -->
   <div id="itemModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="card-header">
@@ -888,29 +1072,35 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- Toast with optional Undo -->
+  <div id="toast" class="toast hidden">
+    <span id="toastMsg"></span>
+    <button id="toastUndoBtn" class="toast-undo hidden">Annuler</button>
+  </div>
 
 <script>
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'pilote_budget_2027_v4_pwa';
+  const STORAGE_KEY_V5 = 'pilote_budget_2027_v5_pwa';
+  const STORAGE_KEY_V4 = 'pilote_budget_2027_v4_pwa';
+  const GIST_CFG_KEY = 'pilote_budget_2027_gist_cfg_local';
   const IDB_NAME = 'PiloteBudget2027DB';
   const IDB_STORE = 'stateStore';
+
   const MONTHS = [
-    { idx: 3, key: '2027-03', short: 'Mar', name: 'Mars' },
-    { idx: 4, key: '2027-04', short: 'Avr', name: 'Avril' },
-    { idx: 5, key: '2027-05', short: 'Mai', name: 'Mai' },
-    { idx: 6, key: '2027-06', short: 'Juin', name: 'Juin' },
-    { idx: 7, key: '2027-07', short: 'Juil', name: 'Juillet' },
-    { idx: 8, key: '2027-08', short: 'Août', name: 'Août' },
-    { idx: 9, key: '2027-09', short: 'Sept', name: 'Septembre' },
-    { idx: 10, key: '2027-10', short: 'Oct', name: 'Octobre' },
-    { idx: 11, key: '2027-11', short: 'Nov', name: 'Novembre' },
-    { idx: 12, key: '2027-12', short: 'Déc', name: 'Décembre' }
+    { idx: 3, key: '2027-03', short: 'Mar', name: 'Mars', q: 'q1' },
+    { idx: 4, key: '2027-04', short: 'Avr', name: 'Avril', q: 'q2' },
+    { idx: 5, key: '2027-05', short: 'Mai', name: 'Mai', q: 'q2' },
+    { idx: 6, key: '2027-06', short: 'Juin', name: 'Juin', q: 'q2' },
+    { idx: 7, key: '2027-07', short: 'Juil', name: 'Juillet', q: 'q3' },
+    { idx: 8, key: '2027-08', short: 'Août', name: 'Août', q: 'q3' },
+    { idx: 9, key: '2027-09', short: 'Sept', name: 'Septembre', q: 'q3' },
+    { idx: 10, key: '2027-10', short: 'Oct', name: 'Octobre', q: 'q4' },
+    { idx: 11, key: '2027-11', short: 'Nov', name: 'Novembre', q: 'q4' },
+    { idx: 12, key: '2027-12', short: 'Déc', name: 'Décembre', q: 'q4' }
   ];
 
-  // 9 Grocery categories (with "Autres" expanded into 2 named + 1 final "Autres")
   const GROCERY_CATEGORIES = [
     { id: 'proteines', label: '🥩 Protéines', defaultTr: true },
     { id: 'legumes', label: '🥦 Légumes', defaultTr: true },
@@ -932,122 +1122,63 @@
     { id: 'tech', label: '🎧 Setup Tech' }
   ];
 
+  const BUDGET_FIELDS_META = [
+    { key: 'loyer', label: 'Loyer / colocation (charges comprises)', max: 1000, group: 'housing' },
+    { key: 'energie', label: 'Électricité, eau & chauffage', max: 250, group: 'housing' },
+    { key: 'assurance_hab', label: 'Assurance habitation', max: 60, group: 'housing' },
+    { key: 'courses_cb', label: 'Courses hors carte TR (lié aux Courses)', max: 500, group: 'food' },
+    { key: 'repas_ext', label: 'Repas midi / sorties hors carte TR', max: 250, group: 'food' },
+    { key: 'transport_commun', label: 'Transports en commun', max: 120, group: 'transport' },
+    { key: 'telecoms', label: 'Forfait mobile + Box internet', max: 100, group: 'transport' },
+    { key: 'trajets_trains', label: 'Trajets occasionnels / trains', max: 250, group: 'transport' },
+    { key: 'mutuelle_sante', label: 'Mutuelle & santé', max: 120, group: 'life' },
+    { key: 'loisirs', label: 'Loisirs, jeux & abonnements', max: 300, group: 'life' },
+    { key: 'divers', label: 'Vêtements, hygiène & imprévus', max: 300, group: 'life' },
+    { key: 'pret_logement', label: 'Remboursement prêt logement (0 %)', max: 120, group: 'loans' },
+    { key: 'financement_permis', label: 'Mensualité permis / financement (0 %)', max: 100, group: 'loans' }
+  ];
+
+  // 100% NEUTRAL PUBLIC DEFAULTS (zero personal data in source code)
   function createDefaultState() {
     return {
+      version: 5,
+      isNeutralTemplate: true,
+      profileTitle: 'Pilote Budget 2027',
       theme: 'dark',
-      netIncome: 1560,
+      netIncome: 0,
       cafEnabled: false,
-      cafAmount: 150,
-      trValue: 10.40,
-      trDays: 19,
+      cafQuarters: { q1: 0, q2: 0, q3: 0, q4: 0 },
+      trValue: 10,
+      trDays: 20,
       trEmployerPct: 50,
-      groceryBudgetSyncMode: 'template', // 'template' | 'journal' | 'manual'
+      groceryBudgetSyncMode: 'template',
       fixedExpenses: {
-        loyer: 480,
-        energie: 0,
-        assurance_hab: 10,
-        courses_cb: 20,
-        repas_ext: 0,
-        fil_bleu: 45,
-        telecoms: 0,
-        trajets_brest: 0,
-        mutuelle_sante: 25,
-        loisirs: 20,
-        divers: 15,
-        loca_pass: 45,
-        permis_1_euro: 30
+        loyer: 0, energie: 0, assurance_hab: 0,
+        courses_cb: 0, repas_ext: 0,
+        transport_commun: 0, telecoms: 0, trajets_trains: 0,
+        mutuelle_sante: 0, loisirs: 0, divers: 0,
+        pret_logement: 0, financement_permis: 0
       },
-      febBridge: 700,
-      cautionReturn: 380,
-      residencePermit: 360,
-      codeExam: 30,
-      permisExtra: 500,
+      wallet: { checking: 0, lep: 0, livretA: 0 },
+      startupBreakdown: [
+        { id: 'st1', label: 'Transport & déménagement', amount: 0, type: 'out' },
+        { id: 'st2', label: 'Frais d\'installation / entrée', amount: 0, type: 'out' }
+      ],
+      cautionReturn: 0,
+      residencePermit: 0,
+      codeExam: 0,
+      permisExtra: 0,
       reserveTarget: 1500,
-      pcPrice: 2200,
-      pcStartMonth: 4, // Avril
-      pcInstallments: 4, // 4x sans frais
-      blackFriday: 1000,
-      realMonths: {}, // { 3: { enabled: false, balance: 0 } }
+      pcPrice: 0,
+      pcStartMonth: 4,
+      pcInstallments: 4,
+      blackFriday: 0,
+      realMonths: {},
       customEvents: [],
-      groceryItems: [
-        // 1. Protéines
-        { id: 'g1', cat: 'proteines', name: 'Poulet / escalopes', qty: '2 kg', price: 22, tr: true, checked: false },
-        { id: 'g2', cat: 'proteines', name: 'Œufs (boîte de 30)', qty: 'x30', price: 8, tr: true, checked: false },
-        { id: 'g3', cat: 'proteines', name: 'Thon / sardines en boîte', qty: 'x6', price: 10, tr: true, checked: false },
-        { id: 'g4', cat: 'proteines', name: 'Viande hachée / dinde', qty: '1 kg', price: 12, tr: true, checked: false },
-        { id: 'g5', cat: 'proteines', name: 'Lentilles / pois chiches', qty: '1 kg', price: 4, tr: true, checked: false },
-        // 2. Légumes
-        { id: 'g6', cat: 'legumes', name: 'Oignons, ail & tomates', qty: 'mensuel', price: 8, tr: true, checked: false },
-        { id: 'g7', cat: 'legumes', name: 'Carottes, salade & crudités', qty: 'mensuel', price: 6, tr: true, checked: false },
-        { id: 'g8', cat: 'legumes', name: 'Légumes surgelés (brocolis, haricots, poêlées)', qty: '3 kg', price: 10, tr: true, checked: false },
-        // 3. Glucides & oléagineux
-        { id: 'g9', cat: 'glucides', name: 'Riz', qty: '5 kg', price: 9, tr: true, checked: false },
-        { id: 'g10', cat: 'glucides', name: 'Pâtes & semoule', qty: '3 kg', price: 6, tr: true, checked: false },
-        { id: 'g11', cat: 'glucides', name: 'Pommes de terre & pain', qty: 'mensuel', price: 6, tr: true, checked: false },
-        { id: 'g12', cat: 'glucides', name: 'Flocons d\'avoine & farine', qty: '2 kg', price: 5, tr: true, checked: false },
-        { id: 'g13', cat: 'glucides', name: 'Cacahuètes / amandes / beurre de cacahuète', qty: '1 pot + sachet', price: 7, tr: true, checked: false },
-        // 4. Fruits
-        { id: 'g14', cat: 'fruits', name: 'Bananes', qty: '4 kg', price: 7, tr: true, checked: false },
-        { id: 'g15', cat: 'fruits', name: 'Pommes', qty: '3 kg', price: 6, tr: true, checked: false },
-        { id: 'g16', cat: 'fruits', name: 'Oranges / fruits de saison', qty: '3 kg', price: 7, tr: true, checked: false },
-        // 5. Produits laitiers
-        { id: 'g17', cat: 'laitiers', name: 'Lait demi-écrémé', qty: '6 L', price: 7, tr: true, checked: false },
-        { id: 'g18', cat: 'laitiers', name: 'Yaourts / fromage blanc', qty: 'mensuel', price: 7, tr: true, checked: false },
-        { id: 'g19', cat: 'laitiers', name: 'Beurre & fromage râpé', qty: 'mensuel', price: 7, tr: true, checked: false },
-        // 6. Épices & condiments
-        { id: 'g20', cat: 'epices', name: 'Huile de cuisson / olive', qty: '1 L', price: 7, tr: true, checked: false },
-        { id: 'g21', cat: 'epices', name: 'Sel, poivre, curry, paprika, herbes', qty: 'réassort', price: 4, tr: true, checked: false },
-        { id: 'g22', cat: 'epices', name: 'Sauce tomate, moutarde & bouillons', qty: 'mensuel', price: 5, tr: true, checked: false },
-        // 7. Boissons & petit-déjeuner / snacks
-        { id: 'g23', cat: 'boissons_snacks', name: 'Café / thé / chocolat en poudre', qty: 'mensuel', price: 5, tr: true, checked: false },
-        { id: 'g24', cat: 'boissons_snacks', name: 'Eau / jus / sirop', qty: 'mensuel', price: 4, tr: true, checked: false },
-        { id: 'g25', cat: 'boissons_snacks', name: 'Sucre, biscuits / encas', qty: 'mensuel', price: 6, tr: true, checked: false },
-        // 8. Hygiène & entretien (CB par défaut)
-        { id: 'g26', cat: 'hygiene_entretien', name: 'Papier toilette & essuie-tout', qty: 'mensuel', price: 6, tr: false, checked: false },
-        { id: 'g27', cat: 'hygiene_entretien', name: 'Lessive & liquide vaisselle', qty: 'mensuel', price: 5, tr: false, checked: false },
-        { id: 'g28', cat: 'hygiene_entretien', name: 'Gel douche, savon & dentifrice', qty: 'mensuel', price: 5, tr: false, checked: false },
-        // 9. Autres (TR ou CB au choix)
-        { id: 'g29', cat: 'autres', name: 'Sacs poubelle / film alimentaire / éponges', qty: 'mensuel', price: 4, tr: false, checked: false },
-        { id: 'g30', cat: 'autres', name: 'Extra alimentaire / recette spéciale (crêpes…)', qty: 'occasionnel', price: 6, tr: true, checked: false }
-      ],
+      groceryItems: [],
       cashierJournal: [],
-      checklistItems: [
-        // Mars (urgences 100 €)
-        { id: 'c1', room: 'sdb', name: 'Produits ménage complets (anti-calcaire, vitres, douche, WC, anti-moisissures)', price: 30, month: 3, done: false, active: true },
-        { id: 'c2', room: 'sdb', name: 'Mini poubelles, papier toilette & serpillères', price: 25, month: 3, done: false, active: true },
-        { id: 'c3', room: 'cuisine', name: 'Torchons & balai', price: 20, month: 3, done: false, active: true },
-        { id: 'c4', room: 'salon', name: 'Multiprises', price: 25, month: 3, done: false, active: true },
-        // Avril (vélo 150 €)
-        { id: 'c5', room: 'velo', name: 'Casque adulte + kit éclairage LED USB avant/arrière', price: 65, month: 4, done: false, active: true },
-        { id: 'c6', room: 'velo', name: 'Antivol U certifié + pompe, kit crevaison & multi-outil', price: 85, month: 4, done: false, active: true },
-        // Juin (250 €)
-        { id: 'c7', room: 'chambre', name: 'Draps, coussins, couverture & doudou', price: 90, month: 6, done: false, active: true },
-        { id: 'c8', room: 'cuisine', name: 'Ustensiles : couteaux, mixeur & planche à découper en bois', price: 70, month: 6, done: false, active: true },
-        { id: 'c9', room: 'chambre', name: 'Garde-robe lot 1 (chaussettes, shorts, basiques)', price: 90, month: 6, done: false, active: true },
-        // Août (250 €)
-        { id: 'c10', room: 'salon', name: 'Mini buffet à assembler pour le grignotage + décoration', price: 110, month: 8, done: false, active: true },
-        { id: 'c11', room: 'chambre', name: 'Étagère, rangement chaussures, horloge & poubelle chambre', price: 95, month: 8, done: false, active: true },
-        { id: 'c12', room: 'chambre', name: 'Boîte à outils maison', price: 45, month: 8, done: false, active: true },
-        // Septembre (350 €)
-        { id: 'c13', room: 'tech', name: 'Casque Bluetooth', price: 110, month: 9, done: false, active: true },
-        { id: 'c14', room: 'tech', name: 'Souris & clavier', price: 90, month: 9, done: false, active: true },
-        { id: 'c15', room: 'tech', name: 'Clés USB & SSD externe', price: 85, month: 9, done: false, active: true },
-        { id: 'c16', room: 'tech', name: 'Manettes de jeu', price: 65, month: 9, done: false, active: true },
-        // Octobre (285 €)
-        { id: 'c17', room: 'chambre', name: 'Garde-robe lot 2 (sweats, pantalons, manteau d\'hiver)', price: 285, month: 10, done: false, active: true },
-        // Optionnel désactivé par défaut
-        { id: 'c18', room: 'tech', name: 'Téléphone (optionnel — mis de côté)', price: 500, month: 11, done: false, active: false }
-      ],
-      adminSteps: [
-        { id: 'a1', text: 'Mail envoyé à Antoine (promesse d\'embauche + autorisation de travail)', done: true },
-        { id: 'a2', text: 'Réception promesse d\'embauche Ortec Group / SOM', done: false },
-        { id: 'a3', text: 'Activer Garantie Visale & Avance Loca-Pass (0 € de caution)', done: false },
-        { id: 'a4', text: 'Poser le préavis d\'1 mois à Brest dès signature', done: false },
-        { id: 'a5', text: 'Rendez-vous préfecture du 25 janvier (changement de statut)', done: false },
-        { id: 'a6', text: 'Réserver train Brest → Tours + envoi cartons', done: false },
-        { id: 'a7', text: 'Pass Fil Bleu 19-25 ans (remboursé à 75 % par Ortec) + dossier CSE', done: false },
-        { id: 'a8', text: 'Code candidat libre + dossier Permis à 1 €/jour', done: false }
-      ]
+      checklistItems: [],
+      adminSteps: []
     };
   }
 
@@ -1055,11 +1186,17 @@
   let activeTab = 'dashboard';
   let activeGroceryCat = 'all';
   let activeChecklistRoom = 'all';
+  let grocerySearchTerm = '';
+  let groceryOnlyRemaining = false;
+  let checklistSearchTerm = '';
+  let checklistOnlyRemaining = false;
   let activeJournalMonth = new Date().toISOString().slice(0, 7);
   let deferredInstallPrompt = null;
   let saveTimer = null;
+  let lastUndoFn = null;
+  let waitingWorker = null;
 
-  // ==================== STORAGE (localStorage + IndexedDB) ====================
+  // ==================== STORAGE (localStorage + IndexedDB + V4 Migration) ====================
   function openIdb() {
     return new Promise((resolve, reject) => {
       if (!('indexedDB' in window)) return reject('no idb');
@@ -1074,20 +1211,20 @@
     });
   }
 
-  async function writeIdb(data) {
+  async function writeIdb(key, data) {
     try {
       const db = await openIdb();
       const tx = db.transaction(IDB_STORE, 'readwrite');
-      tx.objectStore(IDB_STORE).put(data, STORAGE_KEY);
+      tx.objectStore(IDB_STORE).put(data, key);
     } catch (_) {}
   }
 
-  async function readIdb() {
+  async function readIdb(key) {
     try {
       const db = await openIdb();
       return await new Promise((resolve) => {
         const tx = db.transaction(IDB_STORE, 'readonly');
-        const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+        const req = tx.objectStore(IDB_STORE).get(key);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => resolve(null);
       });
@@ -1099,12 +1236,47 @@
   function mergeWithDefaults(loaded) {
     const def = createDefaultState();
     if (!loaded || typeof loaded !== 'object') return def;
+
+    let cafQuarters = { ...def.cafQuarters, ...(loaded.cafQuarters || {}) };
+    if (!loaded.cafQuarters && Number.isFinite(Number(loaded.cafAmount))) {
+      const v = Number(loaded.cafAmount);
+      cafQuarters = { q1: v, q2: v, q3: v, q4: v };
+    }
+
+    let startupBreakdown = Array.isArray(loaded.startupBreakdown) ? loaded.startupBreakdown : null;
+    if (!startupBreakdown) {
+      if (Number.isFinite(Number(loaded.febBridge)) && Number(loaded.febBridge) > 0) {
+        startupBreakdown = [
+          { id: 'st_mig', label: 'Pont de trésorerie février (migré)', amount: Number(loaded.febBridge), type: 'out' }
+        ];
+      } else {
+        startupBreakdown = def.startupBreakdown;
+      }
+    }
+
+    const srcFe = loaded.fixedExpenses || {};
+    const fixedExpenses = { ...def.fixedExpenses };
+    for (const k of Object.keys(def.fixedExpenses)) {
+      if (Number.isFinite(Number(srcFe[k]))) fixedExpenses[k] = Number(srcFe[k]);
+    }
+
+    const groceryItems = (Array.isArray(loaded.groceryItems) ? loaded.groceryItems : def.groceryItems).map((it) => ({
+      inCart: false,
+      checked: false,
+      ...it
+    }));
+
     return {
       ...def,
       ...loaded,
-      fixedExpenses: { ...def.fixedExpenses, ...(loaded.fixedExpenses || {}) },
+      version: 5,
+      isNeutralTemplate: loaded.isNeutralTemplate === true && Number(loaded.netIncome || 0) === 0 && groceryItems.length === 0,
+      cafQuarters,
+      startupBreakdown,
+      wallet: { ...def.wallet, ...(loaded.wallet || {}) },
+      fixedExpenses,
       realMonths: loaded.realMonths || {},
-      groceryItems: Array.isArray(loaded.groceryItems) ? loaded.groceryItems : def.groceryItems,
+      groceryItems,
       cashierJournal: Array.isArray(loaded.cashierJournal) ? loaded.cashierJournal : def.cashierJournal,
       checklistItems: Array.isArray(loaded.checklistItems) ? loaded.checklistItems : def.checklistItems,
       customEvents: Array.isArray(loaded.customEvents) ? loaded.customEvents : def.customEvents,
@@ -1113,10 +1285,11 @@
   }
 
   function persistNow() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {}
-    writeIdb(state);
+    if (state.netIncome > 0 || state.groceryItems.length > 0 || state.checklistItems.length > 0) {
+      state.isNeutralTemplate = false;
+    }
+    try { localStorage.setItem(STORAGE_KEY_V5, JSON.stringify(state)); } catch (_) {}
+    writeIdb(STORAGE_KEY_V5, state);
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
@@ -1129,12 +1302,57 @@
     saveTimer = setTimeout(persistNow, 220);
   }
 
+  // ==================== UTF-8 BASE64 & GZIP HELPERS ====================
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function compressToBase64Url(str) {
+    if (typeof CompressionStream === 'undefined') return null;
+    const stream = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
+    const buf = await new Response(stream).arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  async function decompressFromBase64Url(b64u) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('no DecompressionStream');
+    let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).text();
+  }
+
   async function loadInitialState() {
-    // 1. Check URL hash sync (#data=...)
+    if (location.hash && location.hash.startsWith('#gz=')) {
+      try {
+        const jsonStr = await decompressFromBase64Url(decodeURIComponent(location.hash.slice(4)));
+        state = mergeWithDefaults(JSON.parse(jsonStr));
+        history.replaceState(null, '', location.pathname + location.search);
+        persistNow();
+        showToast('Données synchronisées depuis le lien compressé !');
+        return;
+      } catch (_) {}
+    }
     if (location.hash && location.hash.startsWith('#data=')) {
       try {
         const b64 = decodeURIComponent(location.hash.slice(6));
-        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const jsonStr = base64ToUtf8(b64);
         state = mergeWithDefaults(JSON.parse(jsonStr));
         history.replaceState(null, '', location.pathname + location.search);
         persistNow();
@@ -1143,16 +1361,28 @@
       } catch (_) {}
     }
 
-    // 2. Try localStorage first, fallback to IndexedDB
     let loaded = null;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) loaded = JSON.parse(raw);
+      const raw5 = localStorage.getItem(STORAGE_KEY_V5);
+      if (raw5) loaded = JSON.parse(raw5);
     } catch (_) {}
 
+    if (!loaded) loaded = await readIdb(STORAGE_KEY_V5);
+
     if (!loaded) {
-      loaded = await readIdb();
+      try {
+        const raw4 = localStorage.getItem(STORAGE_KEY_V4);
+        if (raw4) loaded = JSON.parse(raw4);
+      } catch (_) {}
+      if (!loaded) loaded = await readIdb(STORAGE_KEY_V4);
+      if (loaded) {
+        state = mergeWithDefaults(loaded);
+        persistNow();
+        showToast('Données locales migrées vers V5 !');
+        return;
+      }
     }
+
     state = mergeWithDefaults(loaded);
   }
 
@@ -1175,7 +1405,6 @@
     return Math.abs(n % 1) > 0.001 ? String(Math.round(n * 100) / 100).replace('.', ',') : String(Math.round(n));
   }
 
-  // Attach keyboard-safe decimal input behavior (never recreates input on typing)
   function wireDecimalInput(input, getVal, setVal, onChangeLive) {
     input.value = fmtInputVal(getVal());
     let prevValid = getVal();
@@ -1218,6 +1447,14 @@
   }
 
   // ==================== CORE CALCULATIONS ====================
+  function computeStartupNet() {
+    let netOut = 0;
+    for (const s of state.startupBreakdown) {
+      netOut += s.type === 'in' ? -s.amount : s.amount;
+    }
+    return Math.round(netOut * 100) / 100;
+  }
+
   function computeGroceries() {
     const trCredit = Math.round(state.trValue * state.trDays * 100) / 100;
     const empPct = state.trEmployerPct / 100;
@@ -1225,48 +1462,77 @@
 
     let tplTrTotal = 0;
     let tplCbTotal = 0;
+    const catStats = {};
+    GROCERY_CATEGORIES.forEach((c) => { catStats[c.id] = { tr: 0, cb: 0, total: 0 }; });
+
+    let cartCount = 0, cartTr = 0, cartCb = 0;
     for (const it of state.groceryItems) {
-      if (it.tr) tplTrTotal += it.price;
-      else tplCbTotal += it.price;
+      const p = Number(it.price) || 0;
+      if (it.tr) tplTrTotal += p; else tplCbTotal += p;
+      if (catStats[it.cat]) {
+        if (it.tr) catStats[it.cat].tr += p; else catStats[it.cat].cb += p;
+        catStats[it.cat].total += p;
+      }
+      if (it.inCart) {
+        cartCount++;
+        if (it.tr) cartTr += p; else cartCb += p;
+      }
     }
     const tplTrOverflow = Math.max(0, tplTrTotal - trCredit);
     const tplBankImpact = Math.round((tplCbTotal + tplTrOverflow) * 100) / 100;
 
-    // Cashier journal for selected month
     const monthEntries = state.cashierJournal.filter((e) => (e.date || '').slice(0, 7) === activeJournalMonth);
-    const journalMonthTr = monthEntries.reduce((s, e) => s + e.tr, 0);
-    const journalMonthCb = monthEntries.reduce((s, e) => s + e.cb, 0);
+    const journalMonthTr = monthEntries.reduce((s, e) => s + (Number(e.tr) || 0), 0);
+    const journalMonthCb = monthEntries.reduce((s, e) => s + (Number(e.cb) || 0), 0);
     const trRemainingCashier = Math.round((trCredit - journalMonthTr) * 100) / 100;
     const journalBankImpact = Math.round((journalMonthCb + Math.max(0, journalMonthTr - trCredit)) * 100) / 100;
 
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayTrSpent = state.cashierJournal
+      .filter((e) => e.date === todayIso)
+      .reduce((s, e) => s + (Number(e.tr) || 0), 0);
+
+    function bankImpactForMonth(ymKey) {
+      if (state.groceryBudgetSyncMode === 'manual') return state.fixedExpenses.courses_cb;
+      if (state.groceryBudgetSyncMode === 'template') return tplBankImpact;
+      const entries = state.cashierJournal.filter((e) => (e.date || '').slice(0, 7) === ymKey);
+      if (!entries.length) return tplBankImpact;
+      const tr = entries.reduce((s, e) => s + (Number(e.tr) || 0), 0);
+      const cb = entries.reduce((s, e) => s + (Number(e.cb) || 0), 0);
+      return Math.round((cb + Math.max(0, tr - trCredit)) * 100) / 100;
+    }
+
     let effectiveCoursesCb = state.fixedExpenses.courses_cb;
     if (state.groceryBudgetSyncMode === 'template') effectiveCoursesCb = tplBankImpact;
-    else if (state.groceryBudgetSyncMode === 'journal') effectiveCoursesCb = journalBankImpact;
+    else if (state.groceryBudgetSyncMode === 'journal') {
+      effectiveCoursesCb = monthEntries.length ? journalBankImpact : tplBankImpact;
+    }
 
     return {
       trCredit, trEmployeeCost,
       tplTrTotal, tplCbTotal, tplTrOverflow, tplBankImpact,
+      tplGrandTotal: Math.round((tplTrTotal + tplCbTotal) * 100) / 100,
+      catStats,
+      cartCount, cartTr: Math.round(cartTr * 100) / 100, cartCb: Math.round(cartCb * 100) / 100,
+      todayTrSpent,
       journalMonthTr, journalMonthCb, trRemainingCashier, journalBankImpact,
-      effectiveCoursesCb, monthEntries
+      effectiveCoursesCb, bankImpactForMonth, monthEntries
     };
   }
 
   function computeModel() {
     const g = computeGroceries();
-    const totalIncome = state.netIncome + (state.cafEnabled ? state.cafAmount : 0);
-
     const fe = state.fixedExpenses;
-    const totalFixed =
+    const febBridge = computeStartupNet();
+
+    const baseFixedExclCourses =
       fe.loyer + fe.energie + fe.assurance_hab +
-      g.effectiveCoursesCb + fe.repas_ext +
-      fe.fil_bleu + fe.telecoms + fe.trajets_brest +
+      fe.repas_ext + fe.transport_commun + fe.telecoms + fe.trajets_trains +
       fe.mutuelle_sante + fe.loisirs + fe.divers +
-      fe.loca_pass + fe.permis_1_euro;
+      fe.pret_logement + fe.financement_permis;
 
-    const monthlySavings = Math.round((totalIncome - totalFixed) * 100) / 100;
-    const savingsRate = totalIncome > 0 ? (monthlySavings / totalIncome) * 100 : 0;
+    const totalFixedDisplay = Math.round((baseFixedExclCourses + g.effectiveCoursesCb) * 100) / 100;
 
-    // PC monthly schedule
     const pcInst = Math.max(1, Number(state.pcInstallments) || 4);
     const pcMonthly = Math.round((state.pcPrice / pcInst) * 100) / 100;
     const pcMonths = [];
@@ -1277,22 +1543,33 @@
       else pcOverflowCount++;
     }
 
-    // Build Mar..Dec trajectory
     let runningBalance = 0;
     let minBalance = Infinity;
     let minMonthName = '';
     let reserveReachedMonth = null;
+    let sumIncome = 0;
+    let sumSavings = 0;
 
     const rows = MONTHS.map((m) => {
+      const cafThisMonth = state.cafEnabled ? (Number(state.cafQuarters[m.q]) || 0) : 0;
+      const monthIncome = Math.round((state.netIncome + cafThisMonth) * 100) / 100;
+      const monthCoursesCb = g.bankImpactForMonth(m.key);
+      const monthFixed = Math.round((baseFixedExclCourses + monthCoursesCb) * 100) / 100;
+      const monthSavings = Math.round((monthIncome - monthFixed) * 100) / 100;
+
+      sumIncome += monthIncome;
+      sumSavings += monthSavings;
+
       const events = [];
       let flux = 0;
 
-      if (m.idx === 3 && state.febBridge > 0) {
-        events.push(`Pont fév. (-${fmtEur(state.febBridge)})`);
-        flux -= state.febBridge;
+      if (cafThisMonth > 0) events.push(`CAF (+${fmtEur(cafThisMonth)})`);
+      if (m.idx === 3 && febBridge !== 0) {
+        events.push(`Transition fév. (${febBridge > 0 ? '-' : '+'}${fmtEur(Math.abs(febBridge))})`);
+        flux -= febBridge;
       }
       if (m.idx === 4 && state.cautionReturn > 0) {
-        events.push(`Caution Brest (+${fmtEur(state.cautionReturn)})`);
+        events.push(`Caution (+${fmtEur(state.cautionReturn)})`);
         flux += state.cautionReturn;
       }
       if (m.idx === 4 && state.codeExam > 0) {
@@ -1300,37 +1577,33 @@
         flux -= state.codeExam;
       }
       if (m.idx === 5 && state.residencePermit > 0) {
-        events.push(`Titre séjour (-${fmtEur(state.residencePermit)})`);
+        events.push(`Frais admin. (-${fmtEur(state.residencePermit)})`);
         flux -= state.residencePermit;
       }
-      // Split Permis extra across July & August (50/50)
       if ((m.idx === 7 || m.idx === 8) && state.permisExtra > 0) {
         const half = Math.round((state.permisExtra / 2) * 100) / 100;
-        events.push(`Permis B (-${fmtEur(half)})`);
+        events.push(`Provision Permis (-${fmtEur(half)})`);
         flux -= half;
       }
 
-      // PC installment
       const pcHit = pcMonths.find((p) => p.month === m.idx);
       if (pcHit && state.pcPrice > 0) {
         events.push(`PC ${pcHit.step}/${pcInst} (-${fmtEur(pcMonthly)})`);
         flux -= pcMonthly;
       }
 
-      // Active checklist items for this month (excluding already bought)
       const monthCl = state.checklistItems.filter((c) => c.active && !c.done && c.month === m.idx);
       const clSum = monthCl.reduce((s, c) => s + c.price, 0);
       if (clSum > 0) {
-        events.push(`Achats maison/setup (-${fmtEur(clSum)})`);
+        events.push(`Achats setup (-${fmtEur(clSum)})`);
         flux -= clSum;
       }
 
       if (m.idx === 11 && state.blackFriday > 0) {
-        events.push(`Black Friday (-${fmtEur(state.blackFriday)})`);
+        events.push(`Promos Nov. (-${fmtEur(state.blackFriday)})`);
         flux -= state.blackFriday;
       }
 
-      // Custom events
       const customs = state.customEvents.filter((e) => Number(e.month) === m.idx);
       for (const ce of customs) {
         const signed = ce.type === 'in' ? ce.amount : -ce.amount;
@@ -1338,18 +1611,14 @@
         flux += signed;
       }
 
-      const projectedEnd = Math.round((runningBalance + monthlySavings + flux) * 100) / 100;
+      const projectedEnd = Math.round((runningBalance + monthSavings + flux) * 100) / 100;
       const realRec = state.realMonths[m.idx];
       const isReal = !!(realRec && realRec.enabled);
       const endBalance = isReal ? Number(realRec.balance) : projectedEnd;
-
       runningBalance = endBalance;
 
-      if (endBalance < minBalance) {
-        minBalance = endBalance;
-        minMonthName = m.name;
-      }
-      if (reserveReachedMonth === null && endBalance >= state.reserveTarget) {
+      if (endBalance < minBalance) { minBalance = endBalance; minMonthName = m.name; }
+      if (reserveReachedMonth === null && state.reserveTarget > 0 && endBalance >= state.reserveTarget) {
         reserveReachedMonth = m.name;
       }
 
@@ -1357,7 +1626,7 @@
         ...m,
         events,
         flux: Math.round(flux * 100) / 100,
-        savings: monthlySavings,
+        savings: monthSavings,
         projectedEnd,
         endBalance,
         isReal,
@@ -1365,13 +1634,17 @@
       };
     });
 
+    const avgIncome = Math.round((sumIncome / MONTHS.length) * 100) / 100;
+    const avgSavings = Math.round((sumSavings / MONTHS.length) * 100) / 100;
+    const savingsRate = avgIncome > 0 ? (avgSavings / avgIncome) * 100 : 0;
+
     const checklistActiveTotal = state.checklistItems
       .filter((c) => c.active && !c.done)
       .reduce((s, c) => s + c.price, 0);
     const checklistDoneCount = state.checklistItems.filter((c) => c.done).length;
 
     return {
-      g, totalIncome, totalFixed, monthlySavings, savingsRate,
+      g, febBridge, avgIncome, totalFixedDisplay, avgSavings, savingsRate,
       pcInst, pcMonthly, pcOverflowCount,
       rows,
       endBalance: rows[rows.length - 1].endBalance,
@@ -1380,47 +1653,65 @@
     };
   }
 
-  // ==================== LIVE BINDINGS UPDATE (ZERO INPUT DESTRUCTION) ====================
+  // ==================== LIVE UI UPDATES ====================
   function setBind(name, text) {
-    document.querySelectorAll(`[data-bind="${name}"]`).forEach((el) => {
-      el.textContent = text;
-    });
+    document.querySelectorAll(`[data-bind="${name}"]`).forEach((el) => { el.textContent = text; });
   }
 
   function updateDerivedUI() {
     const m = computeModel();
     const g = m.g;
 
-    // Sticky KPIs
-    setBind('stickySavings', fmtEur(m.monthlySavings));
+    document.getElementById('appHeaderTitle').textContent = state.profileTitle || 'Pilote Budget 2027';
+    document.getElementById('neutralHintBanner').classList.toggle('hidden', !state.isNeutralTemplate);
+
+    setBind('stickySavings', fmtEur(m.avgSavings));
     setBind('stickyTrLeft', fmtEur(g.trRemainingCashier, 'auto'));
     setBind('stickyEndBalance', fmtEur(m.endBalance));
 
-    // Dashboard KPIs
-    setBind('kpiSavings', fmtEur(m.monthlySavings));
-    setBind('kpiSavingsRate', `${m.savingsRate.toFixed(1)} % du revenu bancaire`);
+    setBind('kpiSavings', fmtEur(m.avgSavings));
+    setBind('kpiSavingsRate', `${m.savingsRate.toFixed(1)} % du revenu moyen`);
     setBind('kpiEndBalance', fmtEur(m.endBalance));
     setBind('kpiMinBalance', `Point bas : ${fmtEur(m.minBalance)} (${m.minMonthName})`);
     setBind('kpiReserveMonth', m.reserveReachedMonth ? `Atteinte en ${m.reserveReachedMonth}` : 'Non atteinte');
     setBind('kpiReserveTarget', fmtEur(state.reserveTarget));
     setBind('kpiChecklistTotal', fmtEur(m.checklistActiveTotal));
     setBind('kpiChecklistSub', `${m.checklistDoneCount} coché(s) / ${state.checklistItems.length} articles`);
+    setBind('febBridgeTotal', fmtEur(m.febBridge, 'auto'));
 
-    // PC overflow alert
     const ovBox = document.getElementById('pcOverflowAlert');
-    if (m.pcOverflowCount > 0) {
+    if (m.pcOverflowCount > 0 && state.pcPrice > 0) {
       ovBox.classList.remove('hidden');
-      setBind('pcOverflowText', `Attention : ${m.pcOverflowCount} mensualité(s) du PC (${fmtEur(m.pcOverflowCount * m.pcMonthly)}) débordent sur 2028 (fin du CDIC).`);
+      setBind('pcOverflowText', `Attention : ${m.pcOverflowCount} mensualité(s) du PC (${fmtEur(m.pcOverflowCount * m.pcMonthly)}) débordent sur 2028.`);
     } else {
       ovBox.classList.add('hidden');
     }
 
-    // Budget Tab totals
-    setBind('totalIncomeDisplay', fmtEur(m.totalIncome));
-    setBind('totalFixedExpensesDisplay', fmtEur(m.totalFixed, 'auto'));
-    setBind('monthlySavingsDisplay', fmtEur(m.monthlySavings));
+    const w = state.wallet;
+    const totalRealW = Math.round((w.checking + w.lep + w.livretA) * 100) / 100;
+    setBind('realLiquiditiesTotal', `Total actuel : ${fmtEur(totalRealW, 'auto')}`);
+    const pctChk = totalRealW > 0 ? (w.checking / totalRealW) * 100 : 0;
+    const pctLep = totalRealW > 0 ? (w.lep / totalRealW) * 100 : 0;
+    const pctLa = totalRealW > 0 ? (w.livretA / totalRealW) * 100 : 0;
+    const placedReal = w.lep + w.livretA;
+    setBind('walletSplitLabel', totalRealW > 0
+      ? `Courant ${Math.round(pctChk)} % · Placé ${Math.round(100 - pctChk)} % (${fmtEur(placedReal, 'auto')})`
+      : 'Renseigne tes soldes actuels pour suivre la répartition'
+    );
+    document.getElementById('walletSplitBar').innerHTML = totalRealW > 0 ? `
+      <div class="prog-fill" style="width:${pctChk}%; background:var(--primary);" title="Compte courant"></div>
+      <div class="prog-fill" style="width:${pctLep}%; background:var(--green);" title="LEP"></div>
+      <div class="prog-fill" style="width:${pctLa}%; background:var(--amber);" title="Livret A"></div>
+    ` : `<div class="prog-fill" style="width:0%"></div>`;
 
-    // Update courses_cb input display if synced automatically
+    const reserveCap = Math.min(Math.max(0, m.endBalance), state.reserveTarget);
+    const surplusCap = Math.max(0, m.endBalance - state.reserveTarget);
+    setBind('envelopeSuggestion', `Cap fin 2027 (${fmtEur(m.endBalance)}) → 🛡️ Réserve sur LEP : ${fmtEur(reserveCap)} · 💳 Excédent libre / projets : ${fmtEur(surplusCap)}`);
+
+    setBind('totalIncomeDisplay', fmtEur(m.avgIncome));
+    setBind('totalFixedExpensesDisplay', fmtEur(m.totalFixedDisplay, 'auto'));
+    setBind('monthlySavingsDisplay', fmtEur(m.avgSavings));
+
     const coursesInput = document.querySelector('[data-fixed="courses_cb"]');
     const coursesRange = document.querySelector('[data-fixed-range="courses_cb"]');
     if (coursesInput && state.groceryBudgetSyncMode !== 'manual') {
@@ -1432,7 +1723,25 @@
       if (coursesRange) coursesRange.disabled = false;
     }
 
-    // Groceries TR gauges & summaries
+    const cartBanner = document.getElementById('liveCartBanner');
+    if (g.cartCount > 0) {
+      cartBanner.classList.remove('hidden');
+      setBind('cartCount', String(g.cartCount));
+      setBind('cartTr', fmtEur(g.cartTr, 2));
+      setBind('cartCb', fmtEur(g.cartCb, 2));
+      const dailyProjectedTr = Math.round((g.todayTrSpent + g.cartTr) * 100) / 100;
+      const msgEl = document.getElementById('cartLimitMsg');
+      if (dailyProjectedTr > 25) {
+        cartBanner.classList.add('warn');
+        msgEl.textContent = `⚠️ Plafond 25 €/jour TR dépassé (${fmtEur(dailyProjectedTr, 2)} aujourd'hui) : bascule ${fmtEur(dailyProjectedTr - 25, 2)} en CB.`;
+      } else {
+        cartBanner.classList.remove('warn');
+        msgEl.textContent = `Reste plafond TR du jour : ${fmtEur(25 - dailyProjectedTr, 2)} · Total caddie : ${fmtEur(g.cartTr + g.cartCb, 2)}`;
+      }
+    } else {
+      cartBanner.classList.add('hidden');
+    }
+
     setBind('trCredit', fmtEur(g.trCredit, 2));
     setBind('trEmployeeCost', fmtEur(g.trEmployeeCost, 2));
     setBind('trSpentCashier', fmtEur(g.journalMonthTr, 2));
@@ -1443,6 +1752,7 @@
     setBind('tplCbTotal', fmtEur(g.tplCbTotal, 'auto'));
     setBind('tplTrOverflow', fmtEur(g.tplTrOverflow, 'auto'));
     setBind('tplBankImpact', fmtEur(g.tplBankImpact, 'auto'));
+    setBind('tplGrandTotal', `Total liste : ${fmtEur(g.tplGrandTotal, 'auto')}`);
 
     const trPct = g.trCredit > 0 ? Math.min(100, (g.journalMonthTr / g.trCredit) * 100) : 0;
     const trBar = document.getElementById('trGaugeBar');
@@ -1452,42 +1762,43 @@
     }
 
     if (state.groceryBudgetSyncMode === 'template') {
-      setBind('grocerySyncSummary', `Actif : ${fmtEur(g.tplBankImpact, 'auto')} (non-TR + éventuel surplus TR) sont reportés dans ton Budget mensuel.`);
+      setBind('grocerySyncSummary', `Actif : ${fmtEur(g.tplBankImpact, 'auto')} (liste type) reportés chaque mois dans le budget.`);
     } else if (state.groceryBudgetSyncMode === 'journal') {
-      setBind('grocerySyncSummary', `Actif : ${fmtEur(g.journalBankImpact, 'auto')} issus du journal de caisse (${activeJournalMonth}) sont reportés dans ton Budget mensuel.`);
+      setBind('grocerySyncSummary', `Hybride actif : chaque mois utilise ses vrais tickets de caisse, et la liste type (${fmtEur(g.tplBankImpact, 'auto')}) pour les mois futurs.`);
     } else {
-      setBind('grocerySyncSummary', `Mode manuel : tu pilotes toi-même la ligne « Courses hors carte TR » dans l'onglet Budget.`);
+      setBind('grocerySyncSummary', `Mode manuel : tu saisis librement la ligne « Courses hors carte TR » dans l'onglet Budget.`);
     }
 
-    // Checklist header counters
     setBind('clActiveSum', fmtEur(m.checklistActiveTotal));
     setBind('clDoneCount', String(m.checklistDoneCount));
 
-    // PC summary line
     const pcStartLabel = MONTHS.find((x) => x.idx === state.pcStartMonth)?.name || 'Avril';
     setBind('pcSummaryLine', `${m.pcInst}× ${fmtEur(m.pcMonthly, 'auto')}/mois à partir de ${pcStartLabel} · Total : ${fmtEur(state.pcPrice)}`);
+    setBind('goalsSub', `PC ${fmtEur(state.pcPrice)} (${m.pcInst}x dès ${pcStartLabel}) · CAF ${state.cafEnabled ? 'active' : 'désactivée'}`);
     document.querySelectorAll('.pc-inst-btn').forEach((b) => {
       b.classList.toggle('btn-primary', Number(b.dataset.inst) === m.pcInst);
     });
 
     renderGoalsProgress(m);
     renderChart(m);
+    renderBudgetDonut(m);
+    renderGroceryChart(g);
     renderMonthViews(m);
   }
 
   function renderGoalsProgress(m) {
     const el = document.getElementById('goalsProgress');
-    const reservePct = Math.min(100, Math.max(0, (m.endBalance / Math.max(1, state.reserveTarget)) * 100));
+    const reservePct = state.reserveTarget > 0 ? Math.min(100, Math.max(0, (m.endBalance / state.reserveTarget) * 100)) : 100;
     const pcPaid2027 = Math.min(state.pcPrice, (m.pcInst - m.pcOverflowCount) * m.pcMonthly);
-    const pcPct = Math.min(100, (pcPaid2027 / Math.max(1, state.pcPrice)) * 100);
-    const permisTotal = state.codeExam + state.permisExtra + (state.fixedExpenses.permis_1_euro * 10);
-    const bfFunded = m.endBalance >= 0 ? 100 : 50;
+    const pcPct = state.pcPrice > 0 ? Math.min(100, (pcPaid2027 / state.pcPrice) * 100) : 0;
+    const permisTotal = state.codeExam + state.permisExtra + (state.fixedExpenses.financement_permis * 10);
+    const bfFunded = state.blackFriday > 0 ? (m.minBalance >= 0 ? 100 : 50) : 0;
 
     const goals = [
       { label: `🛡️ Réserve de secours (${fmtEur(state.reserveTarget)})`, sub: m.reserveReachedMonth ? `Atteinte en ${m.reserveReachedMonth}` : 'À renforcer', pct: reservePct, color: 'var(--amber)' },
-      { label: `💻 PC Portable (${fmtEur(state.pcPrice)})`, sub: `${fmtEur(pcPaid2027)} financés en 2027`, pct: pcPct, color: 'var(--primary)' },
-      { label: `🚗 Permis B + Code (${fmtEur(permisTotal)} sur 2027)`, sub: 'Mensualités 1 €/j + code + provision heures sup.', pct: 100, color: 'var(--green)' },
-      { label: `🏷️ Black Friday Novembre (${fmtEur(state.blackFriday)})`, sub: m.minBalance >= 0 ? 'Entièrement financé sans découvert' : 'Attention découvert', pct: bfFunded, color: 'var(--purple)' }
+      { label: `💻 Équipement principal (${fmtEur(state.pcPrice)})`, sub: state.pcPrice > 0 ? `${fmtEur(pcPaid2027)} financés en 2027` : 'Non défini', pct: pcPct, color: 'var(--primary)' },
+      { label: `🚗 Permis / Formation (${fmtEur(permisTotal)})`, sub: 'Mensualités + code + provision', pct: permisTotal > 0 ? 100 : 0, color: 'var(--green)' },
+      { label: `🏷️ Budget Novembre (${fmtEur(state.blackFriday)})`, sub: state.blackFriday > 0 ? (m.minBalance >= 0 ? 'Financé sans découvert' : 'Attention découvert') : 'Non défini', pct: bfFunded, color: 'var(--purple)' }
     ];
 
     el.innerHTML = goals.map((g) => `
@@ -1503,7 +1814,7 @@
     `).join('');
   }
 
-  // ==================== INTERACTIVE SVG CHART ====================
+  // ==================== CHARTS ====================
   function renderChart(m) {
     const svg = document.getElementById('trajectorySvg');
     const tooltip = document.getElementById('chartTooltip');
@@ -1520,8 +1831,7 @@
     const xFor = (i) => pad.left + (i / (m.rows.length - 1)) * cw;
     const yFor = (v) => pad.top + ch - ((v - minV) / span) * ch;
 
-    // PC band
-    const pcIndices = m.rows.map((r, i) => r.isPcMonth ? i : -1).filter((i) => i >= 0);
+    const pcIndices = m.rows.map((r, i) => (r.isPcMonth && state.pcPrice > 0) ? i : -1).filter((i) => i >= 0);
     let pcBand = '';
     if (pcIndices.length > 0) {
       const x0 = xFor(pcIndices[0]) - 14;
@@ -1529,24 +1839,20 @@
       pcBand = `<rect x="${Math.max(pad.left, x0)}" y="${pad.top}" width="${Math.min(W - pad.right, x1) - Math.max(pad.left, x0)}" height="${ch}" fill="rgba(59,130,246,0.12)" rx="6" />`;
     }
 
-    // Horizontal gridlines
-    const ticks = 4;
     let grid = '';
-    for (let t = 0; t <= ticks; t++) {
-      const v = minV + (span * t) / ticks;
+    for (let t = 0; t <= 4; t++) {
+      const v = minV + (span * t) / 4;
       const y = yFor(v);
       grid += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,4" />`;
       grid += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="11">${Math.round(v)} €</text>`;
     }
 
-    // Reserve target line
     const yRes = yFor(state.reserveTarget);
-    const resLine = `
+    const resLine = state.reserveTarget > 0 ? `
       <line x1="${pad.left}" y1="${yRes}" x2="${W - pad.right}" y2="${yRes}" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="6,4" />
       <text x="${W - pad.right}" y="${yRes - 6}" text-anchor="end" fill="var(--amber)" font-size="11" font-weight="700">Réserve ${fmtEur(state.reserveTarget)}</text>
-    `;
+    ` : '';
 
-    // Line & Area path
     const pts = m.rows.map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.endBalance).toFixed(1)}`);
     const linePath = `M ${pts.join(' L ')}`;
     const areaPath = `${linePath} L ${xFor(m.rows.length - 1).toFixed(1)},${yFor(Math.max(0, minV)).toFixed(1)} L ${xFor(0).toFixed(1)},${yFor(Math.max(0, minV)).toFixed(1)} Z`;
@@ -1556,10 +1862,8 @@
     ).join('');
 
     const dots = m.rows.map((r, i) => {
-      const cx = xFor(i);
-      const cy = yFor(r.endBalance);
       const fill = r.endBalance < 0 ? 'var(--red)' : (r.isReal ? 'var(--green)' : 'var(--primary)');
-      return `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${fill}" stroke="var(--card)" stroke-width="2" data-pt="${i}" style="cursor:pointer;" />`;
+      return `<circle cx="${xFor(i)}" cy="${yFor(r.endBalance)}" r="5.5" fill="${fill}" stroke="var(--card)" stroke-width="2" data-pt="${i}" style="cursor:pointer;" />`;
     }).join('');
 
     svg.innerHTML = `
@@ -1569,13 +1873,10 @@
           <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02" />
         </linearGradient>
       </defs>
-      ${pcBand}
-      ${grid}
-      ${resLine}
+      ${pcBand}${grid}${resLine}
       <path d="${areaPath}" fill="url(#areaGrad)" />
       <path d="${linePath}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      ${xLabels}
-      ${dots}
+      ${xLabels}${dots}
     `;
 
     svg.querySelectorAll('circle[data-pt]').forEach((c) => {
@@ -1600,15 +1901,154 @@
     });
   }
 
+  function renderBudgetDonut(m) {
+    const svg = document.getElementById('budgetDonutSvg');
+    const legend = document.getElementById('budgetDonutLegend');
+    const fe = state.fixedExpenses;
+    const groups = [
+      { label: 'Logement & charges', val: fe.loyer + fe.energie + fe.assurance_hab, color: '#3b82f6' },
+      { label: 'Alimentation (hors TR)', val: m.g.effectiveCoursesCb + fe.repas_ext, color: '#f59e0b' },
+      { label: 'Transports & télécoms', val: fe.transport_commun + fe.telecoms + fe.trajets_trains, color: '#06b6d4' },
+      { label: 'Santé, loisirs & divers', val: fe.mutuelle_sante + fe.loisirs + fe.divers, color: '#a855f7' },
+      { label: 'Financements 0 %', val: fe.pret_logement + fe.financement_permis, color: '#ec4899' },
+      { label: 'Épargne cash', val: Math.max(0, m.avgSavings), color: '#10b981' }
+    ];
+    const total = groups.reduce((s, x) => s + x.val, 0);
+    const R = 64, C = 2 * Math.PI * R;
+    let offset = 0;
+
+    if (total <= 0) {
+      svg.innerHTML = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--border)" stroke-width="22" />
+        <text x="90" y="94" text-anchor="middle" fill="var(--muted)" font-size="13">0 €</text>`;
+      legend.innerHTML = '<div class="muted">Renseigne tes revenus et charges pour afficher la répartition.</div>';
+      return;
+    }
+
+    const segs = groups.filter((x) => x.val > 0).map((x) => {
+      const len = (x.val / total) * C;
+      const seg = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${x.color}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 90 90)" />`;
+      offset += len;
+      return seg;
+    }).join('');
+
+    svg.innerHTML = `
+      <circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--card-2)" stroke-width="22" />
+      ${segs}
+      <text x="90" y="86" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="800">${fmtEur(m.totalFixedDisplay)}</text>
+      <text x="90" y="103" text-anchor="middle" fill="var(--muted)" font-size="10.5">charges / mois</text>
+    `;
+
+    legend.innerHTML = groups.map((x) => {
+      const pct = total > 0 ? Math.round((x.val / total) * 100) : 0;
+      return `
+        <div class="legend-item">
+          <div class="legend-left">
+            <span class="legend-dot" style="background:${x.color}"></span>
+            <span>${x.label}</span>
+          </div>
+          <span><strong>${fmtEur(x.val)}</strong> <span class="muted">(${pct}%)</span></span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderGroceryChart(g) {
+    const box = document.getElementById('groceryChartContainer');
+    const maxCat = Math.max(1, ...GROCERY_CATEGORIES.map((c) => g.catStats[c.id].total));
+    if (g.tplGrandTotal <= 0) {
+      box.innerHTML = '<div class="muted">Ajoute des articles dans ta liste type pour visualiser la répartition par catégorie.</div>';
+      return;
+    }
+    box.innerHTML = GROCERY_CATEGORIES.map((c) => {
+      const st = g.catStats[c.id];
+      const trW = (st.tr / maxCat) * 100;
+      const cbW = (st.cb / maxCat) * 100;
+      return `
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px;">
+            <span>${c.label}</span>
+            <span><strong>${fmtEur(st.total, 'auto')}</strong></span>
+          </div>
+          <div class="prog-track" style="height:8px;">
+            <div class="prog-fill" style="width:${trW}%; background:var(--green);"></div>
+            <div class="prog-fill" style="width:${cbW}%; background:var(--amber);"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ==================== STARTUP / FEBRUARY BREAKDOWN ====================
+  function renderStartupLines() {
+    const box = document.getElementById('startupLinesContainer');
+    if (!state.startupBreakdown.length) {
+      box.innerHTML = '<div class="muted">Aucune ligne de démarrage. Clique sur « + Ligne » pour détailler février.</div>';
+      return;
+    }
+    box.innerHTML = state.startupBreakdown.map((s) => `
+      <div class="item-card" style="padding:7px 9px;">
+        <div class="item-top">
+          <input type="text" class="item-name" data-st-label="${s.id}" value="${escapeHtml(s.label)}" />
+          <button class="btn-xs btn-danger" data-st-del="${s.id}" title="Supprimer">✕</button>
+        </div>
+        <div class="item-bottom" style="padding-left:0;">
+          <button class="badge ${s.type === 'in' ? 'badge-tr' : 'badge-cb'}" data-st-type="${s.id}">
+            ${s.type === 'in' ? '+ Entrée (ex : salaire)' : '- Sortie (dépense)'}
+          </button>
+          <div class="euro-wrap">
+            <input type="text" inputmode="decimal" class="num-input" style="max-width:94px; padding:5px 22px 5px 6px;" data-st-amt="${s.id}" />
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    box.querySelectorAll('[data-st-label]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const s = state.startupBreakdown.find((x) => x.id === inp.dataset.stLabel);
+        if (s) { s.label = inp.value; scheduleSave(); }
+      });
+    });
+    box.querySelectorAll('[data-st-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = state.startupBreakdown.find((x) => x.id === btn.dataset.stType);
+        if (s) {
+          s.type = s.type === 'in' ? 'out' : 'in';
+          renderStartupLines();
+          updateDerivedUI();
+          persistNow();
+        }
+      });
+    });
+    box.querySelectorAll('[data-st-amt]').forEach((inp) => {
+      const s = state.startupBreakdown.find((x) => x.id === inp.dataset.stAmt);
+      if (!s) return;
+      wireDecimalInput(inp, () => s.amount, (v) => { s.amount = v; }, updateDerivedUI);
+    });
+    box.querySelectorAll('[data-st-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = state.startupBreakdown.findIndex((x) => x.id === btn.dataset.stDel);
+        if (idx < 0) return;
+        const removed = state.startupBreakdown.splice(idx, 1)[0];
+        renderStartupLines();
+        updateDerivedUI();
+        persistNow();
+        showToast('Ligne supprimée', () => {
+          state.startupBreakdown.splice(idx, 0, removed);
+          renderStartupLines();
+          updateDerivedUI();
+          persistNow();
+        });
+      });
+    });
+  }
+
   // ==================== MONTH TABLE & CARDS ====================
   function renderMonthViews(m) {
     const tbody = document.getElementById('monthTableBody');
     const cards = document.getElementById('monthCardsBody');
 
-    // Keep focus if user is currently editing a real balance input
     const activeEl = document.activeElement;
     if (activeEl && activeEl.dataset && activeEl.dataset.realMonth) {
-      // Only update non-input text cells to prevent focus loss
       m.rows.forEach((r) => {
         const sCell = document.querySelector(`[data-m-bal="${r.idx}"]`);
         if (sCell) sCell.textContent = fmtEur(r.endBalance);
@@ -1620,14 +2060,14 @@
 
     tbody.innerHTML = m.rows.map((r) => `
       <tr class="${r.isReal ? 'real-row' : ''}">
-        <td><strong>${r.name}</strong> ${r.isPcMonth ? '<span class="badge badge-info">PC</span>' : ''}</td>
+        <td><strong>${r.name}</strong> ${(r.isPcMonth && state.pcPrice > 0) ? '<span class="badge badge-info">PC</span>' : ''}</td>
         <td class="muted">${r.events.length ? r.events.join(' · ') : '—'}</td>
         <td class="num" style="color:var(--green)">+${fmtEur(r.savings)}</td>
         <td class="num" style="color:${r.flux < 0 ? 'var(--red)' : 'var(--green)'}">${r.flux === 0 ? '0 €' : (r.flux > 0 ? '+' : '') + fmtEur(r.flux)}</td>
         <td class="num"><strong data-m-bal="${r.idx}" style="color:${r.endBalance < 0 ? 'var(--red)' : 'var(--text)'}">${fmtEur(r.endBalance)}</strong></td>
         <td>
           <div style="display:flex; align-items:center; gap:6px;">
-            <input type="checkbox" data-real-toggle="${r.idx}" ${r.isReal ? 'checked' : ''} title="Passer en solde réel constaté" />
+            <input type="checkbox" data-real-toggle="${r.idx}" ${r.isReal ? 'checked' : ''} title="Solde réel constaté" />
             <div class="euro-wrap">
               <input type="text" inputmode="decimal" class="num-input" style="max-width:86px; padding:4px 20px 4px 6px;" data-real-month="${r.idx}" value="${fmtInputVal(r.endBalance)}" ${r.isReal ? '' : 'disabled'} />
             </div>
@@ -1639,7 +2079,7 @@
     cards.innerHTML = m.rows.map((r) => `
       <div class="m-card ${r.isReal ? 'real' : ''}">
         <div class="m-card-head">
-          <div><strong>${r.name} 2027</strong> ${r.isPcMonth ? '<span class="badge badge-info">PC</span>' : ''}</div>
+          <div><strong>${r.name} 2027</strong> ${(r.isPcMonth && state.pcPrice > 0) ? '<span class="badge badge-info">PC</span>' : ''}</div>
           <strong data-mc-bal="${r.idx}" style="font-size:16px; color:${r.endBalance < 0 ? 'var(--red)' : 'var(--primary)'}">${fmtEur(r.endBalance)}</strong>
         </div>
         <div class="muted" style="margin-bottom:6px;">${r.events.length ? r.events.join(' · ') : 'Aucun mouvement exceptionnel'}</div>
@@ -1687,23 +2127,7 @@
     });
   }
 
-  // ==================== BUILD BUDGET FIELDS (ONCE) ====================
-  const BUDGET_FIELDS_META = [
-    { key: 'loyer', label: 'Colocation meublée (charges comprises)', max: 900 },
-    { key: 'energie', label: 'Électricité, eau & chauffage', max: 200 },
-    { key: 'assurance_hab', label: 'Assurance habitation', max: 60 },
-    { key: 'courses_cb', label: 'Courses hors carte TR (lié aux Courses)', max: 500 },
-    { key: 'repas_ext', label: 'Repas midi / sorties hors carte TR', max: 250 },
-    { key: 'fil_bleu', label: 'Transports / Fil Bleu 19-25 ans', max: 120 },
-    { key: 'telecoms', label: 'Forfait mobile + Box internet', max: 100 },
-    { key: 'trajets_brest', label: 'Trajets occasionnels / trains', max: 200 },
-    { key: 'mutuelle_sante', label: 'Mutuelle (part salarié) & santé', max: 120 },
-    { key: 'loisirs', label: 'Loisirs, jeux & abonnements', max: 250 },
-    { key: 'divers', label: 'Vêtements, hygiène & imprévus', max: 250 },
-    { key: 'loca_pass', label: 'Remboursement Avance Loca-Pass (0 %)', max: 100 },
-    { key: 'permis_1_euro', label: 'Mensualité Permis à 1 €/jour (0 %)', max: 60 }
-  ];
-
+  // ==================== BUILD BUDGET FIELDS ====================
   function buildBudgetFields() {
     const box = document.getElementById('budgetFieldsContainer');
     box.innerHTML = BUDGET_FIELDS_META.map((f) => `
@@ -1724,10 +2148,7 @@
       wireDecimalInput(
         inp,
         () => state.fixedExpenses[f.key],
-        (v) => {
-          state.fixedExpenses[f.key] = v;
-          rng.value = Math.min(f.max, v);
-        },
+        (v) => { state.fixedExpenses[f.key] = v; rng.value = Math.min(f.max, v); },
         updateDerivedUI
       );
       rng.addEventListener('input', () => {
@@ -1739,7 +2160,7 @@
     });
   }
 
-  // ==================== GROCERIES TAB (9 CATEGORIES + JOURNAL) ====================
+  // ==================== GROCERIES TAB ====================
   function renderGroceryChips() {
     const wrap = document.getElementById('groceryCatChips');
     const chips = [{ id: 'all', label: 'Toutes (9)' }, ...GROCERY_CATEGORIES];
@@ -1757,13 +2178,21 @@
 
   function renderGroceryList() {
     const container = document.getElementById('groceryListContainer');
+    const q = grocerySearchTerm.trim().toLowerCase();
     const catsToShow = activeGroceryCat === 'all'
       ? GROCERY_CATEGORIES
       : GROCERY_CATEGORIES.filter((c) => c.id === activeGroceryCat);
 
     container.innerHTML = catsToShow.map((cat) => {
-      const items = state.groceryItems.filter((it) => it.cat === cat.id);
-      const catSum = items.reduce((s, it) => s + it.price, 0);
+      const allCatItems = state.groceryItems.filter((it) => it.cat === cat.id);
+      const items = allCatItems.filter((it) => {
+        if (groceryOnlyRemaining && it.checked) return false;
+        if (q && !(it.name.toLowerCase().includes(q) || (it.qty || '').toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const catSum = allCatItems.reduce((s, it) => s + it.price, 0);
+      if (q && items.length === 0) return '';
+
       return `
         <div class="cat-header">
           <span>${cat.label} <span class="muted">(${items.length})</span></span>
@@ -1771,34 +2200,55 @@
         </div>
         <div class="item-list">
           ${items.length ? items.map((it) => `
-            <div class="item-row ${it.checked ? 'checked' : ''}" data-gid="${it.id}">
-              <input type="checkbox" data-g-chk="${it.id}" ${it.checked ? 'checked' : ''} aria-label="Acheté" />
-              <div class="item-meta">
-                <input type="text" class="item-name" data-g-name="${it.id}" value="${escapeHtml(it.name)}" style="padding:5px 8px; font-weight:600;" />
-                <div class="item-sub-row">
-                  <input type="text" data-g-qty="${it.id}" value="${escapeHtml(it.qty || '')}" placeholder="Quantité" style="padding:3px 7px; font-size:12px; max-width:130px;" />
-                  <button class="badge ${it.tr ? 'badge-tr' : 'badge-cb'}" data-g-tr="${it.id}" title="Cliquer pour basculer TR / CB">
+            <div class="item-card ${it.checked ? 'checked' : ''} ${it.inCart ? 'in-cart' : ''}" data-gid="${it.id}">
+              <div class="item-top">
+                <input type="checkbox" data-g-chk="${it.id}" ${it.checked ? 'checked' : ''} title="Déjà acheté ce mois-ci" />
+                <input type="text" class="item-name" data-g-name="${it.id}" value="${escapeHtml(it.name)}" />
+                <button class="btn-xs btn-danger" data-g-del="${it.id}" title="Supprimer">✕</button>
+              </div>
+              <div class="item-bottom">
+                <div class="item-bottom-left">
+                  <input type="text" data-g-qty="${it.id}" value="${escapeHtml(it.qty || '')}" placeholder="Qté" style="padding:4px 7px; font-size:12px; max-width:110px;" />
+                  <button class="badge ${it.tr ? 'badge-tr' : 'badge-cb'}" data-g-tr="${it.id}" title="Basculer TR / CB">
                     ${it.tr ? '🎟️ TR' : '💳 CB'}
                   </button>
+                  <button class="badge badge-cart ${it.inCart ? 'on' : ''}" data-g-cart="${it.id}" title="Mettre dans le caddie en direct">
+                    ${it.inCart ? '🛒 Caddie ✓' : '+ 🛒 Caddie'}
+                  </button>
+                </div>
+                <div class="item-bottom-right">
+                  <div class="euro-wrap">
+                    <input type="text" inputmode="decimal" class="num-input" style="max-width:86px; padding:5px 22px 5px 6px;" data-g-price="${it.id}" />
+                  </div>
                 </div>
               </div>
-              <div class="euro-wrap">
-                <input type="text" inputmode="decimal" class="num-input" style="max-width:82px; padding:6px 22px 6px 6px;" data-g-price="${it.id}" />
-              </div>
-              <button class="btn-sm btn-danger" data-g-del="${it.id}" title="Supprimer">✕</button>
             </div>
-          `).join('') : '<div class="muted" style="padding:4px 8px;">Aucun article dans cette catégorie.</div>'}
+          `).join('') : '<div class="muted" style="padding:4px 8px;">Aucun article affiché.</div>'}
         </div>
       `;
-    }).join('');
+    }).join('') || '<div class="muted" style="padding:8px;">Aucun article ne correspond à ta recherche.</div>';
 
-    // Wire events cleanly without destroying inputs on price edits
     container.querySelectorAll('[data-g-chk]').forEach((chk) => {
       chk.addEventListener('change', () => {
         const it = state.groceryItems.find((x) => x.id === chk.dataset.gChk);
         if (it) {
           it.checked = chk.checked;
-          chk.closest('.item-row').classList.toggle('checked', it.checked);
+          if (groceryOnlyRemaining && it.checked) renderGroceryList();
+          else chk.closest('.item-card').classList.toggle('checked', it.checked);
+          persistNow();
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-g-cart]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const it = state.groceryItems.find((x) => x.id === btn.dataset.gCart);
+        if (it) {
+          it.inCart = !it.inCart;
+          btn.classList.toggle('on', it.inCart);
+          btn.textContent = it.inCart ? '🛒 Caddie ✓' : '+ 🛒 Caddie';
+          btn.closest('.item-card').classList.toggle('in-cart', it.inCart);
+          updateDerivedUI();
           persistNow();
         }
       });
@@ -1851,11 +2301,68 @@
 
     container.querySelectorAll('[data-g-del]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.groceryItems = state.groceryItems.filter((x) => x.id !== btn.dataset.gDel);
+        const idx = state.groceryItems.findIndex((x) => x.id === btn.dataset.gDel);
+        if (idx < 0) return;
+        const removed = state.groceryItems.splice(idx, 1)[0];
         renderGroceryList();
         updateDerivedUI();
         persistNow();
+        showToast(`« ${removed.name} » supprimé`, () => {
+          state.groceryItems.splice(idx, 0, removed);
+          renderGroceryList();
+          updateDerivedUI();
+          persistNow();
+        });
       });
+    });
+  }
+
+  function openCheckoutCartModal() {
+    const cartItems = state.groceryItems.filter((x) => x.inCart);
+    if (!cartItems.length) return;
+    const g = computeGroceries();
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const maxAllowedTr = Math.max(0, Math.round((25 - g.todayTrSpent) * 100) / 100);
+    const suggestedTr = Math.min(g.cartTr, maxAllowedTr);
+    const overflowToCb = Math.max(0, Math.round((g.cartTr - suggestedTr) * 100) / 100);
+    const suggestedCb = Math.round((g.cartCb + overflowToCb) * 100) / 100;
+    const summaryNames = cartItems.map((x) => x.name).slice(0, 4).join(', ') + (cartItems.length > 4 ? ` (+${cartItems.length - 4})` : '');
+
+    openItemModal('✅ Valider le passage en caisse', `
+      <div class="muted">${cartItems.length} article(s) dans ton caddie · Total estimé : <strong>${fmtEur(g.cartTr + g.cartCb, 2)}</strong></div>
+      ${overflowToCb > 0 ? `<div class="alert-banner" style="margin:0;"><span>⚠️ Plafond 25 €/jour TR appliqué : ${fmtEur(overflowToCb, 2)} basculés automatiquement en CB.</span></div>` : ''}
+      <div class="form-2col">
+        <div class="form-row"><label>Date</label><input type="date" id="chkDate" value="${todayIso}" /></div>
+        <div class="form-row"><label>Enseigne</label><input type="text" id="chkStore" placeholder="Lidl, Carrefour, Auchan…" /></div>
+      </div>
+      <div class="form-2col">
+        <div class="form-row"><label>Montant réel Carte TR</label><div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="chkTr" style="max-width:100%" value="${fmtInputVal(suggestedTr)}" /></div></div>
+        <div class="form-row"><label>Montant réel CB</label><div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="chkCb" style="max-width:100%" value="${fmtInputVal(suggestedCb)}" /></div></div>
+      </div>
+      <div class="form-row"><label>Note</label><input type="text" id="chkNote" value="${escapeHtml(summaryNames)}" /></div>
+      <button class="btn-primary" id="chkConfirmBtn">Enregistrer dans le journal & cocher les articles</button>
+    `, () => {
+      document.getElementById('chkConfirmBtn').onclick = () => {
+        const tr = Math.max(0, parseDec(document.getElementById('chkTr').value));
+        const cb = Math.max(0, parseDec(document.getElementById('chkCb').value));
+        const date = document.getElementById('chkDate').value || todayIso;
+        state.cashierJournal.push({
+          id: 'j_' + Date.now(),
+          date,
+          store: document.getElementById('chkStore').value.trim() || 'Supermarché',
+          tr, cb,
+          note: document.getElementById('chkNote').value.trim()
+        });
+        cartItems.forEach((it) => { it.checked = true; it.inCart = false; });
+        activeJournalMonth = date.slice(0, 7);
+        closeItemModal();
+        initJournalMonthSelect();
+        renderJournalList();
+        renderGroceryList();
+        updateDerivedUI();
+        persistNow();
+        showToast('Passage en caisse validé !');
+      };
     });
   }
 
@@ -1894,25 +2401,33 @@
     }
 
     box.innerHTML = list.map((e) => `
-      <div class="item-row" style="grid-template-columns: 1fr auto auto;">
-        <div class="item-meta">
+      <div class="simple-row">
+        <div style="min-width:0; flex:1;">
           <strong>${escapeHtml(e.store || 'Courses')} <span class="muted">· ${e.date}</span></strong>
-          ${e.note ? `<span class="muted">${escapeHtml(e.note)}</span>` : ''}
+          ${e.note ? `<div class="muted">${escapeHtml(e.note)}</div>` : ''}
         </div>
-        <div style="text-align:right; font-size:12.5px;">
+        <div style="text-align:right; font-size:12.5px; white-space:nowrap;">
           ${e.tr > 0 ? `<div style="color:var(--green)"><strong>TR : ${fmtEur(e.tr, 2)}</strong></div>` : ''}
           ${e.cb > 0 ? `<div style="color:var(--amber)"><strong>CB : ${fmtEur(e.cb, 2)}</strong></div>` : ''}
         </div>
-        <button class="btn-sm btn-danger" data-j-del="${e.id}" title="Supprimer">✕</button>
+        <button class="btn-xs btn-danger" data-j-del="${e.id}" title="Supprimer">✕</button>
       </div>
     `).join('');
 
     box.querySelectorAll('[data-j-del]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.cashierJournal = state.cashierJournal.filter((x) => x.id !== btn.dataset.jDel);
+        const idx = state.cashierJournal.findIndex((x) => x.id === btn.dataset.jDel);
+        if (idx < 0) return;
+        const removed = state.cashierJournal.splice(idx, 1)[0];
         renderJournalList();
         updateDerivedUI();
         persistNow();
+        showToast('Ticket supprimé', () => {
+          state.cashierJournal.splice(idx, 0, removed);
+          renderJournalList();
+          updateDerivedUI();
+          persistNow();
+        });
       });
     });
   }
@@ -1935,50 +2450,63 @@
 
   function renderChecklist() {
     const container = document.getElementById('checklistContainer');
+    const q = checklistSearchTerm.trim().toLowerCase();
     const rooms = activeChecklistRoom === 'all'
       ? CHECKLIST_ROOMS
       : CHECKLIST_ROOMS.filter((r) => r.id === activeChecklistRoom);
 
     container.innerHTML = rooms.map((room) => {
-      const items = state.checklistItems.filter((c) => c.room === room.id);
-      const sum = items.filter((c) => c.active && !c.done).reduce((s, c) => s + c.price, 0);
+      const allRoomItems = state.checklistItems.filter((c) => c.room === room.id);
+      const items = allRoomItems.filter((it) => {
+        if (checklistOnlyRemaining && (it.done || !it.active)) return false;
+        if (q && !it.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const sum = allRoomItems.filter((c) => c.active && !c.done).reduce((s, c) => s + c.price, 0);
+      if ((q || checklistOnlyRemaining) && items.length === 0) return '';
+
       return `
         <div class="cat-header">
           <span>${room.label}</span>
           <span data-room-sum="${room.id}">${fmtEur(sum)}</span>
         </div>
         <div class="item-list">
-          ${items.map((it) => `
-            <div class="item-row ${it.done || !it.active ? 'checked' : ''}">
-              <input type="checkbox" data-cl-done="${it.id}" ${it.done ? 'checked' : ''} title="Déjà acheté / déjà en coloc (0 €)" />
-              <div class="item-meta">
-                <input type="text" class="item-name" data-cl-name="${it.id}" value="${escapeHtml(it.name)}" style="padding:5px 8px; font-weight:600;" />
-                <div class="item-sub-row">
-                  <select data-cl-month="${it.id}" style="width:auto; padding:3px 6px; font-size:12px;">
+          ${items.length ? items.map((it) => `
+            <div class="item-card ${it.done || !it.active ? 'checked' : ''}">
+              <div class="item-top">
+                <input type="checkbox" data-cl-done="${it.id}" ${it.done ? 'checked' : ''} title="Déjà acheté / équipé (0 €)" />
+                <input type="text" class="item-name" data-cl-name="${it.id}" value="${escapeHtml(it.name)}" />
+                <button class="btn-xs btn-danger" data-cl-del="${it.id}" title="Supprimer">✕</button>
+              </div>
+              <div class="item-bottom">
+                <div class="item-bottom-left">
+                  <select data-cl-month="${it.id}" style="width:auto; padding:4px 7px; font-size:12px;">
                     ${MONTHS.map((m) => `<option value="${m.idx}" ${m.idx === it.month ? 'selected' : ''}>${m.name}</option>`).join('')}
                   </select>
-                  <label style="display:inline-flex; align-items:center; gap:4px; font-size:12px; color:var(--muted); cursor:pointer;">
-                    <input type="checkbox" data-cl-active="${it.id}" ${it.active ? 'checked' : ''} style="width:14px; height:14px;" />
+                  <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
+                    <input type="checkbox" data-cl-active="${it.id}" ${it.active ? 'checked' : ''} style="width:15px; height:15px;" />
                     <span>Inclus</span>
                   </label>
                 </div>
+                <div class="item-bottom-right">
+                  <div class="euro-wrap">
+                    <input type="text" inputmode="decimal" class="num-input" style="max-width:86px; padding:5px 22px 5px 6px;" data-cl-price="${it.id}" />
+                  </div>
+                </div>
               </div>
-              <div class="euro-wrap">
-                <input type="text" inputmode="decimal" class="num-input" style="max-width:84px; padding:6px 22px 6px 6px;" data-cl-price="${it.id}" />
-              </div>
-              <button class="btn-sm btn-danger" data-cl-del="${it.id}">✕</button>
             </div>
-          `).join('')}
+          `).join('') : '<div class="muted" style="padding:4px 8px;">Aucun achat dans cette pièce.</div>'}
         </div>
       `;
-    }).join('');
+    }).join('') || '<div class="muted" style="padding:8px;">Aucun achat affiché.</div>';
 
     container.querySelectorAll('[data-cl-done]').forEach((chk) => {
       chk.addEventListener('change', () => {
         const it = state.checklistItems.find((x) => x.id === chk.dataset.clDone);
         if (it) {
           it.done = chk.checked;
-          chk.closest('.item-row').classList.toggle('checked', it.done || !it.active);
+          if (checklistOnlyRemaining && it.done) renderChecklist();
+          else chk.closest('.item-card').classList.toggle('checked', it.done || !it.active);
           updateRoomSum(it.room);
           updateDerivedUI();
           persistNow();
@@ -1991,7 +2519,7 @@
         const it = state.checklistItems.find((x) => x.id === chk.dataset.clActive);
         if (it) {
           it.active = chk.checked;
-          chk.closest('.item-row').classList.toggle('checked', it.done || !it.active);
+          chk.closest('.item-card').classList.toggle('checked', it.done || !it.active);
           updateRoomSum(it.room);
           updateDerivedUI();
           persistNow();
@@ -2016,20 +2544,23 @@
     container.querySelectorAll('[data-cl-price]').forEach((inp) => {
       const it = state.checklistItems.find((x) => x.id === inp.dataset.clPrice);
       if (!it) return;
-      wireDecimalInput(
-        inp,
-        () => it.price,
-        (v) => { it.price = v; updateRoomSum(it.room); },
-        updateDerivedUI
-      );
+      wireDecimalInput(inp, () => it.price, (v) => { it.price = v; updateRoomSum(it.room); }, updateDerivedUI);
     });
 
     container.querySelectorAll('[data-cl-del]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.checklistItems = state.checklistItems.filter((x) => x.id !== btn.dataset.clDel);
+        const idx = state.checklistItems.findIndex((x) => x.id === btn.dataset.clDel);
+        if (idx < 0) return;
+        const removed = state.checklistItems.splice(idx, 1)[0];
         renderChecklist();
         updateDerivedUI();
         persistNow();
+        showToast(`« ${removed.name} » supprimé`, () => {
+          state.checklistItems.splice(idx, 0, removed);
+          renderChecklist();
+          updateDerivedUI();
+          persistNow();
+        });
       });
     });
   }
@@ -2052,63 +2583,89 @@
     box.innerHTML = state.customEvents.map((e) => {
       const mName = MONTHS.find((x) => x.idx === Number(e.month))?.name || '';
       return `
-        <div class="item-row" style="grid-template-columns: 1fr auto auto;">
+        <div class="simple-row">
           <div><strong>${escapeHtml(e.label)}</strong> <span class="muted">· ${mName}</span></div>
-          <strong style="color:${e.type === 'in' ? 'var(--green)' : 'var(--red)'}">${e.type === 'in' ? '+' : '-'}${fmtEur(e.amount)}</strong>
-          <button class="btn-sm btn-danger" data-ce-del="${e.id}">✕</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:${e.type === 'in' ? 'var(--green)' : 'var(--red)'}">${e.type === 'in' ? '+' : '-'}${fmtEur(e.amount)}</strong>
+            <button class="btn-xs btn-danger" data-ce-del="${e.id}">✕</button>
+          </div>
         </div>
       `;
     }).join('');
     box.querySelectorAll('[data-ce-del]').forEach((b) => {
       b.addEventListener('click', () => {
-        state.customEvents = state.customEvents.filter((x) => x.id !== b.dataset.ceDel);
+        const idx = state.customEvents.findIndex((x) => x.id === b.dataset.ceDel);
+        if (idx < 0) return;
+        const removed = state.customEvents.splice(idx, 1)[0];
         renderCustomEvents();
         updateDerivedUI();
         persistNow();
+        showToast('Mouvement supprimé', () => {
+          state.customEvents.splice(idx, 0, removed);
+          renderCustomEvents();
+          updateDerivedUI();
+          persistNow();
+        });
       });
     });
   }
 
   function renderAdminSteps() {
     const box = document.getElementById('adminStepsList');
+    if (!state.adminSteps.length) {
+      box.innerHTML = '<div class="muted">Aucune démarche enregistrée. Clique sur « + Étape » ou importe ton profil JSON.</div>';
+      return;
+    }
     box.innerHTML = state.adminSteps.map((s) => `
-      <label class="item-row ${s.done ? 'checked' : ''}" style="grid-template-columns: auto 1fr; cursor:pointer;">
-        <input type="checkbox" data-adm="${s.id}" ${s.done ? 'checked' : ''} />
-        <span class="item-name">${escapeHtml(s.text)}</span>
-      </label>
+      <div class="simple-row ${s.done ? 'checked' : ''}">
+        <label style="display:flex; align-items:center; gap:9px; flex:1; cursor:pointer;">
+          <input type="checkbox" data-adm="${s.id}" ${s.done ? 'checked' : ''} />
+          <span class="item-name">${escapeHtml(s.text)}</span>
+        </label>
+        <button class="btn-xs btn-danger" data-adm-del="${s.id}" title="Supprimer">✕</button>
+      </div>
     `).join('');
+
     box.querySelectorAll('[data-adm]').forEach((chk) => {
       chk.addEventListener('change', () => {
         const s = state.adminSteps.find((x) => x.id === chk.dataset.adm);
         if (s) {
           s.done = chk.checked;
-          chk.closest('.item-row').classList.toggle('checked', s.done);
+          chk.closest('.simple-row').classList.toggle('checked', s.done);
           persistNow();
         }
       });
     });
+    box.querySelectorAll('[data-adm-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = state.adminSteps.findIndex((x) => x.id === btn.dataset.admDel);
+        if (idx < 0) return;
+        const removed = state.adminSteps.splice(idx, 1)[0];
+        renderAdminSteps();
+        persistNow();
+        showToast('Étape supprimée', () => {
+          state.adminSteps.splice(idx, 0, removed);
+          renderAdminSteps();
+          persistNow();
+        });
+      });
+    });
   }
 
-  // ==================== MODALS & QUICK ADD ====================
+  // ==================== MODALS ====================
   function openItemModal(title, html, onReady) {
     document.getElementById('itemModalTitle').textContent = title;
     document.getElementById('itemModalBody').innerHTML = html;
     document.getElementById('itemModal').classList.remove('hidden');
     onReady();
   }
-
-  function closeItemModal() {
-    document.getElementById('itemModal').classList.add('hidden');
-  }
+  function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
 
   function openAddGroceryModal() {
     openItemModal('🛒 Nouvel article de courses', `
-      <div class="form-row"><label>Nom de l'article</label><input type="text" id="mGName" placeholder="Ex : Saumon, Avocats, Shampoing…" /></div>
+      <div class="form-row"><label>Nom de l'article</label><input type="text" id="mGName" placeholder="Ex : Poulet, Avocats, Shampoing…" /></div>
       <div class="form-2col">
-        <div class="form-row">
-          <label>Catégorie</label>
-          <select id="mGCat">${GROCERY_CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === activeGroceryCat ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
-        </div>
+        <div class="form-row"><label>Catégorie</label><select id="mGCat">${GROCERY_CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === activeGroceryCat ? 'selected' : ''}>${c.label}</option>`).join('')}</select></div>
         <div class="form-row"><label>Quantité</label><input type="text" id="mGQty" placeholder="Ex : 1 kg, x6" /></div>
       </div>
       <div class="form-2col">
@@ -2119,6 +2676,8 @@
     `, () => {
       const catSel = document.getElementById('mGCat');
       const trSel = document.getElementById('mGTr');
+      const curCat = GROCERY_CATEGORIES.find((x) => x.id === catSel.value);
+      if (curCat) trSel.value = curCat.defaultTr ? '1' : '0';
       catSel.addEventListener('change', () => {
         const c = GROCERY_CATEGORIES.find((x) => x.id === catSel.value);
         if (c) trSel.value = c.defaultTr ? '1' : '0';
@@ -2133,7 +2692,8 @@
           qty: document.getElementById('mGQty').value.trim(),
           price: Math.max(0, parseDec(document.getElementById('mGPrice').value)),
           tr: trSel.value === '1',
-          checked: false
+          checked: false,
+          inCart: false
         });
         closeItemModal();
         renderGroceryList();
@@ -2170,14 +2730,14 @@
         renderChecklist();
         updateDerivedUI();
         persistNow();
-        showToast('Achat ajouté à la liste');
+        showToast('Achat ajouté');
       };
     });
   }
 
   function openAddCustomEventModal() {
     openItemModal('➕ Mouvement exceptionnel', `
-      <div class="form-row"><label>Libellé</label><input type="text" id="mELabel" placeholder="Ex : Prime CSE, Carte cadeau, Billet train…" /></div>
+      <div class="form-row"><label>Libellé</label><input type="text" id="mELabel" placeholder="Ex : Prime, Carte cadeau, Billet train…" /></div>
       <div class="form-2col">
         <div class="form-row"><label>Type</label><select id="mEType"><option value="out">Dépense (-)</option><option value="in">Entrée (+)</option></select></div>
         <div class="form-row"><label>Mois</label><select id="mEMonth">${MONTHS.map((m) => `<option value="${m.idx}">${m.name}</option>`).join('')}</select></div>
@@ -2204,18 +2764,107 @@
     });
   }
 
-  // ==================== HELPERS ====================
+  function openAddAdminStepModal() {
+    openItemModal('✅ Nouvelle démarche', `
+      <div class="form-row"><label>Description de l'étape</label><input type="text" id="mAText" placeholder="Ex : Ouvrir un LEP, Contacter assurance…" /></div>
+      <button class="btn-primary" id="mASave">Ajouter</button>
+    `, () => {
+      document.getElementById('mASave').onclick = () => {
+        const text = document.getElementById('mAText').value.trim();
+        if (!text) return;
+        state.adminSteps.push({ id: 'a_' + Date.now(), text, done: false });
+        closeItemModal();
+        renderAdminSteps();
+        persistNow();
+        showToast('Démarche ajoutée');
+      };
+    });
+  }
+
+  // ==================== PRIVATE GITHUB GIST SYNC ====================
+  function loadGistCfg() {
+    try { return JSON.parse(localStorage.getItem(GIST_CFG_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function saveGistCfg(cfg) {
+    try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+  }
+
+  async function gistPush() {
+    const token = document.getElementById('gistToken').value.trim();
+    let gistId = document.getElementById('gistId').value.trim();
+    const status = document.getElementById('gistStatusText');
+    if (!token) { status.textContent = 'Saisis ton token GitHub (scope gist).'; return; }
+    status.textContent = 'Envoi en cours…';
+    try {
+      const payload = {
+        description: 'Pilote Budget 2027 - Sauvegarde privée',
+        public: false,
+        files: { 'pilote-budget-2027-data.json': { content: JSON.stringify(state, null, 2) } }
+      };
+      const url = gistId ? `https://api.github.com/gists/${encodeURIComponent(gistId)}` : 'https://api.github.com/gists';
+      const res = await fetch(url, {
+        method: gistId ? 'PATCH' : 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      gistId = data.id;
+      document.getElementById('gistId').value = gistId;
+      saveGistCfg({ token, gistId, lastSync: new Date().toLocaleString('fr-FR') });
+      status.textContent = `Synchronisé (envoi) · ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+      showToast('Sauvegardé sur ton Gist privé !');
+    } catch (err) {
+      status.textContent = `Erreur Gist (${err.message}). Vérifie le token ou la connexion.`;
+    }
+  }
+
+  async function gistPull() {
+    const token = document.getElementById('gistToken').value.trim();
+    const gistId = document.getElementById('gistId').value.trim();
+    const status = document.getElementById('gistStatusText');
+    if (!token || !gistId) { status.textContent = 'Token + Gist ID requis pour récupérer.'; return; }
+    status.textContent = 'Récupération en cours…';
+    try {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const file = data.files && (data.files['pilote-budget-2027-data.json'] || Object.values(data.files)[0]);
+      if (!file || !file.content) throw new Error('Fichier introuvable');
+      state = mergeWithDefaults(JSON.parse(file.content));
+      saveGistCfg({ token, gistId, lastSync: new Date().toLocaleString('fr-FR') });
+      persistNow();
+      location.reload();
+    } catch (err) {
+      status.textContent = `Erreur Gist (${err.message}).`;
+    }
+  }
+
+  // ==================== HELPERS & TOAST WITH UNDO ====================
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
   let toastTimer = null;
-  function showToast(msg) {
+  function showToast(msg, undoFn = null) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
+    const txt = document.getElementById('toastMsg');
+    const btn = document.getElementById('toastUndoBtn');
+    txt.textContent = msg;
+    lastUndoFn = undoFn;
+    btn.classList.toggle('hidden', !undoFn);
     t.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    toastTimer = setTimeout(() => {
+      t.classList.add('hidden');
+      lastUndoFn = null;
+    }, undoFn ? 6000 : 2800);
   }
 
   function switchTab(tab) {
@@ -2227,12 +2876,20 @@
 
   // ==================== WIRE STATIC CONTROLS ====================
   function wireGlobalControls() {
-    // Tabs
+    document.getElementById('toastUndoBtn').onclick = () => {
+      if (lastUndoFn) {
+        const fn = lastUndoFn;
+        lastUndoFn = null;
+        document.getElementById('toast').classList.add('hidden');
+        fn();
+        showToast('Action annulée');
+      }
+    };
+
     document.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Theme
     document.documentElement.setAttribute('data-theme', state.theme || 'dark');
     document.getElementById('btnTheme').onclick = () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -2240,18 +2897,41 @@
       persistNow();
     };
 
-    // Scalar numeric fields
     document.querySelectorAll('[data-field]').forEach((inp) => {
       const k = inp.dataset.field;
       wireDecimalInput(inp, () => state[k], (v) => { state[k] = v; }, updateDerivedUI);
     });
 
-    // CAF checkbox
+    document.querySelectorAll('[data-wallet]').forEach((inp) => {
+      const k = inp.dataset.wallet;
+      wireDecimalInput(inp, () => state.wallet[k], (v) => { state.wallet[k] = v; }, updateDerivedUI);
+    });
+
     const cafChk = document.getElementById('cafEnabled');
     cafChk.checked = !!state.cafEnabled;
-    cafChk.onchange = () => { state.cafEnabled = cafChk.checked; updateDerivedUI(); persistNow(); };
+    const syncCafDisabled = () => {
+      document.querySelectorAll('[data-cafq]').forEach((i) => { i.disabled = !state.cafEnabled; });
+    };
+    document.querySelectorAll('[data-cafq]').forEach((inp) => {
+      const q = inp.dataset.cafq;
+      wireDecimalInput(inp, () => state.cafQuarters[q], (v) => { state.cafQuarters[q] = v; }, updateDerivedUI);
+    });
+    syncCafDisabled();
+    cafChk.onchange = () => {
+      state.cafEnabled = cafChk.checked;
+      syncCafDisabled();
+      updateDerivedUI();
+      persistNow();
+    };
 
-    // TR employer pct & grocery sync mode
+    const profInp = document.getElementById('profileTitleInput');
+    profInp.value = state.profileTitle || 'Pilote Budget 2027';
+    profInp.addEventListener('input', () => {
+      state.profileTitle = profInp.value || 'Pilote Budget 2027';
+      document.getElementById('appHeaderTitle').textContent = state.profileTitle;
+      scheduleSave();
+    });
+
     const trPctSel = document.getElementById('trEmployerPct');
     trPctSel.value = String(state.trEmployerPct);
     trPctSel.onchange = () => { state.trEmployerPct = Number(trPctSel.value); updateDerivedUI(); persistNow(); };
@@ -2260,7 +2940,13 @@
     syncSel.value = state.groceryBudgetSyncMode;
     syncSel.onchange = () => { state.groceryBudgetSyncMode = syncSel.value; updateDerivedUI(); persistNow(); };
 
-    // PC controls
+    document.getElementById('btnAddStartupLine').onclick = () => {
+      state.startupBreakdown.push({ id: 'st_' + Date.now(), label: 'Nouvelle ligne', amount: 0, type: 'out' });
+      renderStartupLines();
+      updateDerivedUI();
+      persistNow();
+    };
+
     const pcMonthSel = document.getElementById('pcStartMonth');
     pcMonthSel.innerHTML = MONTHS.map((m) => `<option value="${m.idx}">${m.name}</option>`).join('');
     pcMonthSel.value = String(state.pcStartMonth);
@@ -2272,26 +2958,14 @@
     document.getElementById('btnPcApril').onclick = () => {
       state.pcStartMonth = 4; state.pcInstallments = 4;
       pcMonthSel.value = '4';
-      updateDerivedUI(); persistNow(); showToast('Scénario PC Avril (4x sans frais) activé');
+      updateDerivedUI(); persistNow(); showToast('Scénario Avril (4x sans frais) activé');
     };
     document.getElementById('btnPcBf').onclick = () => {
       state.pcStartMonth = 11; state.pcInstallments = 1;
       pcMonthSel.value = '11';
-      updateDerivedUI(); persistNow(); showToast('Scénario PC Black Friday activé');
+      updateDerivedUI(); persistNow(); showToast('Scénario Novembre (1x) activé');
     };
 
-    document.getElementById('btnPermit500').onclick = () => {
-      state.residencePermit = 500;
-      document.querySelector('[data-field="residencePermit"]').value = '500';
-      updateDerivedUI(); persistNow();
-    };
-    document.getElementById('btnPermit360').onclick = () => {
-      state.residencePermit = 360;
-      document.querySelector('[data-field="residencePermit"]').value = '360';
-      updateDerivedUI(); persistNow();
-    };
-
-    // Cashier journal quick form
     const jDate = document.getElementById('jDate');
     jDate.value = new Date().toISOString().slice(0, 10);
     const jTr = document.getElementById('jTr');
@@ -2334,15 +3008,46 @@
       showToast('Passage en caisse enregistré');
     };
 
-    // Buttons for groceries, checklist, custom events
-    document.getElementById('btnAddGrocery').onclick = openAddGroceryModal;
-    document.getElementById('btnResetGroceryChecks').onclick = () => {
-      state.groceryItems.forEach((it) => { it.checked = false; });
+    document.getElementById('btnCheckoutCart').onclick = openCheckoutCartModal;
+    document.getElementById('btnClearCart').onclick = () => {
+      state.groceryItems.forEach((it) => { it.inCart = false; });
       renderGroceryList();
+      updateDerivedUI();
       persistNow();
-      showToast('Cases décochées pour le nouveau mois');
+      showToast('Caddie vidé');
     };
 
+    document.getElementById('grocerySearch').addEventListener('input', (e) => {
+      grocerySearchTerm = e.target.value;
+      renderGroceryList();
+    });
+    const btnGRem = document.getElementById('btnGroceryOnlyRemaining');
+    btnGRem.onclick = () => {
+      groceryOnlyRemaining = !groceryOnlyRemaining;
+      btnGRem.classList.toggle('btn-primary', groceryOnlyRemaining);
+      btnGRem.textContent = groceryOnlyRemaining ? '☑️ Restant uniquement' : '⬜ Restant à acheter';
+      renderGroceryList();
+    };
+    document.getElementById('btnAddGrocery').onclick = openAddGroceryModal;
+    document.getElementById('btnResetGroceryChecks').onclick = () => {
+      state.groceryItems.forEach((it) => { it.checked = false; it.inCart = false; });
+      renderGroceryList();
+      updateDerivedUI();
+      persistNow();
+      showToast('Liste réinitialisée pour le nouveau mois');
+    };
+
+    document.getElementById('checklistSearch').addEventListener('input', (e) => {
+      checklistSearchTerm = e.target.value;
+      renderChecklist();
+    });
+    const btnCRem = document.getElementById('btnChecklistOnlyRemaining');
+    btnCRem.onclick = () => {
+      checklistOnlyRemaining = !checklistOnlyRemaining;
+      btnCRem.classList.toggle('btn-primary', checklistOnlyRemaining);
+      btnCRem.textContent = checklistOnlyRemaining ? '☑️ Restant uniquement' : '⬜ Restant à acheter';
+      renderChecklist();
+    };
     document.getElementById('btnAddChecklist').onclick = openAddChecklistModal;
     document.getElementById('btnMoveTechBf').onclick = () => {
       state.checklistItems.forEach((c) => { if (c.room === 'tech') c.month = 11; });
@@ -2351,24 +3056,24 @@
       persistNow();
       showToast('Périphériques Setup Tech déplacés en Novembre');
     };
-    document.getElementById('btnAddCustomEvent').onclick = openAddCustomEventModal;
 
-    // FAB quick action
+    document.getElementById('btnAddCustomEvent').onclick = openAddCustomEventModal;
+    document.getElementById('btnAddAdminStep').onclick = openAddAdminStepModal;
+
     document.getElementById('btnQuickAdd').onclick = () => {
       if (activeTab === 'groceries') openAddGroceryModal();
       else if (activeTab === 'checklist') openAddChecklistModal();
       else openAddCustomEventModal();
     };
 
-    // Close modals
     document.getElementById('btnCloseItemModal').onclick = closeItemModal;
     document.getElementById('itemModal').addEventListener('click', (e) => { if (e.target.id === 'itemModal') closeItemModal(); });
 
-    // Sync modal
     const syncModal = document.getElementById('syncModal');
     document.getElementById('btnSyncModal').onclick = () => syncModal.classList.remove('hidden');
     document.getElementById('btnCloseSync').onclick = () => syncModal.classList.add('hidden');
     syncModal.addEventListener('click', (e) => { if (e.target.id === 'syncModal') syncModal.classList.add('hidden'); });
+    document.getElementById('btnQuickImportBanner').onclick = () => document.getElementById('importFileInput').click();
 
     document.getElementById('btnExportJson').onclick = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -2378,7 +3083,6 @@
       a.click();
       showToast('Sauvegarde JSON téléchargée');
     };
-
     document.getElementById('btnImportJson').onclick = () => document.getElementById('importFileInput').click();
     document.getElementById('importFileInput').onchange = (e) => {
       const file = e.target.files[0];
@@ -2387,6 +3091,7 @@
       reader.onload = () => {
         try {
           state = mergeWithDefaults(JSON.parse(reader.result));
+          state.isNeutralTemplate = false;
           persistNow();
           location.reload();
         } catch (_) {
@@ -2398,17 +3103,34 @@
 
     document.getElementById('btnCopySyncLink').onclick = async () => {
       try {
-        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-        const url = `${location.origin}${location.pathname}#data=${encodeURIComponent(encoded)}`;
+        const jsonStr = JSON.stringify(state);
+        const gz = await compressToBase64Url(jsonStr);
+        const hash = gz
+          ? `#gz=${encodeURIComponent(gz)}`
+          : `#data=${encodeURIComponent(utf8ToBase64(jsonStr))}`;
+        const url = `${location.origin}${location.pathname}${hash}`;
         await navigator.clipboard.writeText(url);
-        showToast('Lien de synchro copié dans le presse-papiers !');
+        showToast(gz ? 'Lien de synchro compressé copié !' : 'Lien de synchro copié !');
       } catch (_) {
         showToast('Utilise Exporter JSON si le navigateur bloque le presse-papiers');
       }
     };
 
+    const gcfg = loadGistCfg();
+    if (gcfg.token) document.getElementById('gistToken').value = gcfg.token;
+    if (gcfg.gistId) document.getElementById('gistId').value = gcfg.gistId;
+    if (gcfg.lastSync) document.getElementById('gistStatusText').textContent = `Dernière synchro : ${gcfg.lastSync}`;
+    document.getElementById('btnGistPush').onclick = gistPush;
+    document.getElementById('btnGistPull').onclick = gistPull;
+    document.getElementById('btnGistClear').onclick = () => {
+      localStorage.removeItem(GIST_CFG_KEY);
+      document.getElementById('gistToken').value = '';
+      document.getElementById('gistId').value = '';
+      document.getElementById('gistStatusText').textContent = 'Configuration effacée de cet appareil';
+    };
+
     document.getElementById('btnResetAll').onclick = () => {
-      if (!confirm('Réinitialiser toutes les données aux valeurs par défaut ?')) return;
+      if (!confirm('Réinitialiser toutes les données locales (profil neutre à 0 €) ?')) return;
       state = createDefaultState();
       persistNow();
       location.reload();
@@ -2428,13 +3150,17 @@
       showToast('CSV exporté');
     };
 
-    // Save aggressively when app goes to background or closes (Android Opera / Chrome)
+    document.getElementById('btnReloadUpdate').onclick = () => {
+      if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      else location.reload();
+    };
+
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistNow(); });
     window.addEventListener('pagehide', persistNow);
     window.addEventListener('beforeunload', persistNow);
   }
 
-  // ==================== PWA REGISTRATION & PERSISTENCE ====================
+  // ==================== PWA REGISTRATION & LIVE UPDATE DETECTION ====================
   function setupPwa() {
     if (location.protocol === 'file:' || location.protocol === 'content:') {
       document.getElementById('localFileWarn').classList.remove('hidden');
@@ -2442,10 +3168,29 @@
       return;
     }
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then(() => {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
         const el = document.getElementById('saveText');
-        if (el) el.textContent = 'Prêt hors ligne · Sauvegarde auto active';
+        if (el) el.textContent = 'Prêt hors ligne · V5 active';
+        if (reg.waiting) {
+          waitingWorker = reg.waiting;
+          document.getElementById('swUpdateBanner').classList.remove('hidden');
+        }
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              waitingWorker = nw;
+              document.getElementById('swUpdateBanner').classList.remove('hidden');
+            }
+          });
+        });
       }).catch(() => {});
+
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) { refreshing = true; location.reload(); }
+      });
     }
     if (navigator.storage && navigator.storage.persist) {
       navigator.storage.persist().catch(() => {});
@@ -2469,6 +3214,7 @@
   async function boot() {
     await loadInitialState();
     buildBudgetFields();
+    renderStartupLines();
     renderGroceryChips();
     renderGroceryList();
     initJournalMonthSelect();

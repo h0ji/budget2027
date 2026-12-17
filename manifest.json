@@ -1,7 +1,7 @@
 {
-  "name": "Pilote Budget 2027 — Ortec Tours",
+  "name": "Pilote Budget 2027",
   "short_name": "Budget 2027",
-  "description": "Pilotage budget mensuel, courses & tickets-restaurant, projets 2027 (PC, Permis B, Black Friday) — fonctionne hors ligne.",
+  "description": "Pilotage budget mensuel, courses & tickets-restaurant, projets et épargne — fonctionne hors ligne.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
