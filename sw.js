@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pilote-budget-2027-v5';
+const CACHE_NAME = 'pilote-budget-2027-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',

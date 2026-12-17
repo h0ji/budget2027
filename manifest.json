@@ -1,13 +1,13 @@
 {
   "name": "Pilote Budget 2027",
   "short_name": "Budget 2027",
-  "description": "Pilotage budget mensuel, courses & tickets-restaurant, projets et épargne — fonctionne hors ligne.",
+  "description": "Pilotage budget mensuel dynamique, courses mois par mois & carte TR, projets et épargne — hors ligne.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b1120",
-  "theme_color": "#1d4ed8",
+  "background_color": "#090d1a",
+  "theme_color": "#4f46e5",
   "lang": "fr",
   "icons": [
     {
