@@ -1,10 +1,7 @@
-# Pilote Budget 2027 (PWA V7 — Mobile-First, Dynamique & 100 % neutre)
+# Pilote Budget 2027 (PWA V8 — Fluide 60fps, Avancer/Reculer & 100 % neutre)
 
-Application web hors ligne (PWA) pour piloter un budget mensuel (protégé contre les fausses manips au scroll), les dépenses & courses mois par mois avec carte Tickets-Restaurant, un simulateur d'achat, le mode discrétion, 4 palettes de couleurs et un bouton Retour global.
+Application web hors ligne (PWA) optimisée pour mobile : animations fluides 60fps sans lag, boutons Reculer / Avancer (↩️ ↪️), navigation par swipe horizontal + pilule glissante, modales tiroir mobile, dépenses mois par mois & carte TR, simulateur et mode discrétion.
 
 ## Mettre à jour sur GitHub Pages
-1. Ouvre ton dépôt sur GitHub puis clique sur **Add file → Upload files**.
-2. Glisse les 6 fichiers (`index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon.svg`) à la racine du dépôt.
-   *(Ne dépose jamais ton fichier privé `mes-donnees-privees-2027-v7.json` sur GitHub.)*
-3. Clique sur **Commit changes**.
-4. Après ~1 minute, recharge ton lien GitHub Pages puis importe ton JSON privé (ou synchronise ton Gist privé).
+1. Décompresse ce zip puis glisse les 6 fichiers (`index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon.svg`) à la racine de ton dépôt GitHub (**Add file → Upload files → Commit changes**).
+2. Attends ~1 minute puis recharge ton lien GitHub Pages : tes données locales V7 sont migrées automatiquement vers V8 !
