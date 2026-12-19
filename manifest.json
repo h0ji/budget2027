@@ -1,7 +1,7 @@
 {
   "name": "Pilote Budget 2027",
   "short_name": "Budget 2027",
-  "description": "Pilotage budget mensuel dynamique, courses mois par mois & carte TR, projets et épargne — hors ligne.",
+  "description": "Pilotage budget mensuel dynamique, dépenses mois par mois & carte TR, simulateur et épargne — hors ligne.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

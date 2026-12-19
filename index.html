@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark" data-palette="ocean">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -12,54 +12,75 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
-    :root {
-      --bg: #090d1a;
-      --bg-elev: rgba(15, 23, 42, 0.86);
-      --card: rgba(20, 29, 52, 0.88);
-      --card-solid: #141d34;
-      --card-2: rgba(30, 41, 70, 0.72);
-      --border: rgba(99, 132, 198, 0.24);
-      --text: #f8fafc;
-      --muted: #94a3b8;
+    /* ==================== COLOR PALETTES (4 AMBIANCES) ==================== */
+    :root, [data-palette="ocean"] {
       --primary: #6366f1;
       --primary-2: #38bdf8;
       --primary-soft: rgba(99, 102, 241, 0.18);
+      --accent-grad: linear-gradient(135deg, #6366f1, #0ea5e9);
+      --orb-a: #6366f1; --orb-b: #06b6d4; --orb-c: #3b82f6;
+    }
+    [data-palette="emerald"] {
+      --primary: #10b981;
+      --primary-2: #2dd4bf;
+      --primary-soft: rgba(16, 185, 129, 0.18);
+      --accent-grad: linear-gradient(135deg, #059669, #06b6d4);
+      --orb-a: #10b981; --orb-b: #06b6d4; --orb-c: #34d399;
+    }
+    [data-palette="neon"] {
+      --primary: #a855f7;
+      --primary-2: #f472b6;
+      --primary-soft: rgba(168, 85, 247, 0.20);
+      --accent-grad: linear-gradient(135deg, #9333ea, #ec4899);
+      --orb-a: #a855f7; --orb-b: #ec4899; --orb-c: #6366f1;
+    }
+    [data-palette="gold"] {
+      --primary: #f59e0b;
+      --primary-2: #fbbf24;
+      --primary-soft: rgba(245, 158, 11, 0.20);
+      --accent-grad: linear-gradient(135deg, #d97706, #f59e0b);
+      --orb-a: #f59e0b; --orb-b: #f97316; --orb-c: #eab308;
+    }
+
+    :root {
+      --bg: #080c18;
+      --bg-elev: rgba(13, 19, 36, 0.90);
+      --card: rgba(19, 28, 50, 0.90);
+      --card-solid: #131c32;
+      --card-2: rgba(29, 41, 70, 0.78);
+      --border: rgba(110, 142, 206, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --green: #10b981;
       --green-2: #34d399;
-      --green-soft: rgba(16, 185, 129, 0.16);
+      --green-soft: rgba(16, 185, 129, 0.17);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.18);
       --red: #f43f5e;
-      --red-soft: rgba(244, 63, 94, 0.17);
+      --red-soft: rgba(244, 63, 94, 0.18);
       --purple: #a855f7;
       --pink: #ec4899;
       --cyan: #06b6d4;
       --radius: 16px;
-      --shadow: 0 10px 30px rgba(2, 6, 23, 0.42);
+      --shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
     [data-theme="light"] {
-      --bg: #f0f4ff;
-      --bg-elev: rgba(255, 255, 255, 0.88);
-      --card: rgba(255, 255, 255, 0.92);
+      --bg: #eef2ff;
+      --bg-elev: rgba(255, 255, 255, 0.90);
+      --card: rgba(255, 255, 255, 0.94);
       --card-solid: #ffffff;
       --card-2: #f1f5fe;
-      --border: rgba(99, 102, 241, 0.18);
+      --border: rgba(79, 70, 229, 0.18);
       --text: #0f172a;
       --muted: #475569;
-      --primary: #4f46e5;
-      --primary-2: #0284c7;
-      --primary-soft: rgba(79, 70, 229, 0.11);
       --green: #059669;
-      --green-2: #10b981;
+      --green-2: #059669;
       --green-soft: rgba(5, 150, 105, 0.12);
       --amber: #d97706;
       --amber-soft: rgba(217, 119, 6, 0.14);
       --red: #e11d48;
       --red-soft: rgba(225, 29, 72, 0.12);
-      --purple: #7c3aed;
-      --pink: #db2777;
-      --cyan: #0891b2;
       --shadow: 0 8px 24px rgba(30, 41, 59, 0.08);
     }
 
@@ -68,41 +89,50 @@
       margin: 0; padding: 0;
       background: var(--bg); color: var(--text);
       font-family: var(--font); font-size: 15px; line-height: 1.45;
-      min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100vh; overflow-x: hidden;
     }
-    body { padding-bottom: 94px; position: relative; }
+    body { padding-bottom: 96px; position: relative; }
     @media (min-width: 860px) { body { padding-bottom: 44px; } }
 
-    /* Animated Aurora Mesh Background */
-    .aurora-bg {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-    }
+    /* ==================== MIX C ANIMATIONS (VISIBLE & FLUID ON MOBILE) ==================== */
+    .aurora-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.26;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.28;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+      transition: background 0.5s ease;
     }
     [data-theme="light"] .orb { opacity: 0.18; }
-    .orb-1 { width: 380px; height: 380px; top: -110px; left: -90px; background: #6366f1; }
-    .orb-2 { width: 340px; height: 340px; top: 30%; right: -110px; background: #06b6d4; animation-delay: -6s; }
-    .orb-3 { width: 320px; height: 320px; bottom: -100px; left: 28%; background: #ec4899; animation-delay: -11s; }
+    .orb-1 { width: 340px; height: 340px; top: -90px; left: -80px; background: var(--orb-a); }
+    .orb-2 { width: 300px; height: 300px; top: 32%; right: -90px; background: var(--orb-b); animation-delay: -5s; }
+    .orb-3 { width: 280px; height: 280px; bottom: -90px; left: 22%; background: var(--orb-c); animation-delay: -9s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(26px, -22px) scale(1.08); }
-      100% { transform: translate(-18px, 24px) scale(0.95); }
+      50% { transform: translate(24px, -20px) scale(1.1); }
+      100% { transform: translate(-18px, 22px) scale(0.95); }
     }
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+    @keyframes viewSlideIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes cardCascade {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes shimmer {
       0% { transform: translateX(-100%); }
-      100% { transform: translateX(200%); }
+      100% { transform: translateX(220%); }
+    }
+    @keyframes drawLine {
+      from { stroke-dashoffset: var(--path-len, 1200); }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes rippleEffect {
+      to { transform: scale(3.5); opacity: 0; }
     }
     @keyframes pulseDot {
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
@@ -110,11 +140,29 @@
     }
     @keyframes confettiFall {
       0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.35); opacity: 0; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    @keyframes valuePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1); }
     }
+
+    .view.active { display: block; animation: viewSlideIn 0.28s cubic-bezier(.22,1,.36,1); }
+    .view.active .cascade {
+      animation: cardCascade 0.36s cubic-bezier(.22,1,.36,1) both;
+      animation-delay: calc(var(--stagger, 0) * 45ms);
+    }
+    .val-pop { animation: valuePop 0.26s ease; }
+
+    /* Discretion Mode (Blur all amounts) */
+    body.privacy-mode .money-val,
+    body.privacy-mode .num-input {
+      filter: blur(7px) !important;
+      user-select: none;
+      transition: filter 0.22s ease;
+    }
+    body.privacy-mode .num-input:focus { filter: none !important; }
 
     .container { max-width: 1160px; margin: 0 auto; padding: 0 14px; }
 
@@ -127,73 +175,82 @@
     }
     .topbar-inner {
       max-width: 1160px; margin: 0 auto;
-      padding: 10px 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(135deg, #6366f1, #06b6d4, #10b981);
-      background-size: 200% 200%;
-      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 17px;
-      flex-shrink: 0; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.42);
+      width: 34px; height: 34px; border-radius: 11px;
+      background: var(--accent-grad);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 16px;
+      flex-shrink: 0; box-shadow: 0 4px 14px var(--primary-soft);
     }
-    .brand h1 {
-      margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em;
-      background: linear-gradient(90deg, var(--text), var(--primary-2));
-      -webkit-background-clip: text; background-clip: text;
-    }
-    .save-status { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .save-status { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
     .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
       display: inline-block; flex-shrink: 0; animation: pulseDot 2.4s infinite;
     }
     .dot.warn { background: var(--amber); animation: none; }
 
-    .sticky-kpis { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sticky-kpis { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .pill {
       background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 5px 11px;
-      display: flex; flex-direction: column; min-width: 96px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      border-radius: 11px; padding: 4px 10px;
+      display: flex; flex-direction: column; min-width: 88px;
     }
-    .pill:hover { transform: translateY(-1px); border-color: var(--primary); }
-    .pill-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
-    .pill-val { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pill-label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .pill-val { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .pill-val.pos { color: var(--green-2); }
     .pill-val.neg { color: var(--red); }
     .pill-val.info { color: var(--primary-2); }
 
-    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .top-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 
-    /* Buttons */
+    /* Buttons with Touch Ripple */
     button, .btn {
-      font-family: inherit; font-size: 13.5px; font-weight: 700;
+      position: relative; overflow: hidden;
+      font-family: inherit; font-size: 13px; font-weight: 700;
       border-radius: 11px; border: 1px solid var(--border);
       background: var(--card-2); color: var(--text);
-      padding: 8px 13px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 12px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       transition: transform 0.14s cubic-bezier(.2,.8,.2,1), box-shadow 0.18s, border-color 0.15s, background 0.15s;
     }
-    button:hover { border-color: var(--primary); transform: translateY(-1px); }
-    button:active { transform: scale(0.96); }
-    .btn-primary {
-      background: linear-gradient(135deg, #6366f1, #3b82f6);
-      border-color: transparent; color: #fff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    button:hover { border-color: var(--primary); }
+    button:active { transform: scale(0.95); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; transform: none !important; }
+    .ripple-span {
+      position: absolute; border-radius: 50%; transform: scale(0);
+      background: rgba(255, 255, 255, 0.35);
+      pointer-events: none; animation: rippleEffect 0.52s ease-out;
     }
-    .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 6px 18px rgba(99, 102, 241, 0.5); }
+    .btn-primary {
+      background: var(--accent-grad);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 4px 14px var(--primary-soft);
+    }
     .btn-green { background: var(--green-soft); border-color: var(--green); color: var(--green-2); }
     .btn-amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
     .btn-danger { background: var(--red-soft); border-color: var(--red); color: var(--red); }
-    .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 9px; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 9px; }
     .btn-xs { padding: 4px 7px; font-size: 11.5px; border-radius: 7px; }
-    .btn-icon { padding: 7px 10px; }
+    .btn-icon { padding: 6px 9px; }
+    .btn-active-pill { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-2); }
 
-    /* Desktop Tabs (4 vibrant tabs) */
+    /* Palette dots */
+    .palette-picker { display: inline-flex; gap: 5px; align-items: center; padding: 3px 6px; border-radius: 99px; background: var(--card-2); border: 1px solid var(--border); }
+    .pal-dot {
+      width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent; padding: 0;
+      cursor: pointer; transition: transform 0.16s, border-color 0.16s;
+    }
+    .pal-dot.active { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 8px currentColor; }
+    [data-theme="light"] .pal-dot.active { border-color: #0f172a; }
+
+    /* Desktop Tabs */
     .desktop-nav {
       display: none; gap: 8px; padding: 14px 0 6px;
-      border-bottom: 1px solid var(--border); margin-bottom: 16px;
+      border-bottom: 1px solid var(--border); margin-bottom: 14px;
       overflow-x: auto;
     }
     @media (min-width: 860px) { .desktop-nav { display: flex; } }
@@ -201,12 +258,9 @@
       background: transparent; border: 1px solid transparent; color: var(--muted);
       padding: 9px 16px; border-radius: 12px; font-weight: 700; white-space: nowrap;
     }
-    .nav-tab[data-tab="dashboard"].active { background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(56,189,248,0.2)); color: var(--primary-2); border-color: var(--primary); }
-    .nav-tab[data-tab="groceries"].active { background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(6,182,212,0.2)); color: var(--green-2); border-color: var(--green); }
-    .nav-tab[data-tab="budget"].active { background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(236,72,153,0.2)); color: var(--pink); border-color: var(--purple); }
-    .nav-tab[data-tab="projects"].active { background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(99,102,241,0.2)); color: var(--amber); border-color: var(--amber); }
+    .nav-tab.active { background: var(--primary-soft); color: var(--primary-2); border-color: var(--primary); }
 
-    /* Mobile Bottom Nav (4 tabs) */
+    /* Mobile Bottom Nav */
     .mobile-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: var(--bg-elev); border-top: 1px solid var(--border);
@@ -220,16 +274,13 @@
       padding: 6px 2px; border-radius: 11px;
       flex-direction: column; gap: 2px; font-size: 11px; font-weight: 700;
     }
-    .m-tab span.ico { font-size: 18px; line-height: 1; transition: transform 0.2s; }
-    .m-tab.active span.ico { transform: scale(1.16) translateY(-1px); }
-    .m-tab[data-tab="dashboard"].active { color: var(--primary-2); background: rgba(99,102,241,0.18); border-color: rgba(99,102,241,0.4); }
-    .m-tab[data-tab="groceries"].active { color: var(--green-2); background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.4); }
-    .m-tab[data-tab="budget"].active { color: var(--pink); background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.4); }
-    .m-tab[data-tab="projects"].active { color: var(--amber); background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.4); }
+    .m-tab span.ico { font-size: 18px; line-height: 1; transition: transform 0.22s cubic-bezier(.22,1,.36,1); }
+    .m-tab.active span.ico { transform: scale(1.18) translateY(-1px); }
+    .m-tab.active { color: var(--primary-2); background: var(--primary-soft); border-color: var(--primary); }
 
     /* Banners */
     .alert-banner {
-      margin: 12px 0; padding: 12px 15px; border-radius: 13px;
+      margin: 10px 0; padding: 11px 14px; border-radius: 13px;
       font-size: 13px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
       border: 1px solid var(--amber); background: var(--amber-soft); color: var(--text);
       animation: popIn 0.25s ease;
@@ -240,10 +291,8 @@
     .hidden { display: none !important; }
 
     /* Sections & Cards */
-    .view { display: none; padding-top: 14px; }
-    .view.active { display: block; animation: viewEnter 0.28s cubic-bezier(.2,.8,.2,1); }
-
-    .grid { display: grid; gap: 14px; }
+    .view { display: none; padding-top: 12px; }
+    .grid { display: grid; gap: 13px; }
     .grid-2 { grid-template-columns: 1fr; }
     .grid-3 { grid-template-columns: 1fr; }
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -255,11 +304,9 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .card:hover { border-color: rgba(99, 102, 241, 0.42); }
     .card-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
@@ -267,25 +314,23 @@
     .card-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
     .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Vibrant KPI Cards with Gradient Accent Strips */
+    /* KPI Cards */
     .kpi-card {
       position: relative; overflow: hidden;
       background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px 15px;
+      border-radius: var(--radius); padding: 13px 14px;
       box-shadow: var(--shadow); backdrop-filter: blur(10px);
-      transition: transform 0.2s cubic-bezier(.2,.8,.2,1), border-color 0.2s;
     }
     .kpi-card::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: var(--kpi-grad, linear-gradient(90deg, #6366f1, #38bdf8));
+      background: var(--kpi-grad, var(--accent-grad));
     }
-    .kpi-card:hover { transform: translateY(-3px); border-color: rgba(148, 163, 184, 0.45); }
     .kpi-card.k-green { --kpi-grad: linear-gradient(90deg, #10b981, #34d399, #06b6d4); }
-    .kpi-card.k-blue { --kpi-grad: linear-gradient(90deg, #6366f1, #3b82f6, #38bdf8); }
+    .kpi-card.k-blue { --kpi-grad: var(--accent-grad); }
     .kpi-card.k-amber { --kpi-grad: linear-gradient(90deg, #f59e0b, #fbbf24, #f97316); }
     .kpi-card.k-pink { --kpi-grad: linear-gradient(90deg, #a855f7, #ec4899, #f43f5e); }
-    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 22px; font-weight: 900; margin: 4px 0 2px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 21px; font-weight: 900; margin: 4px 0 2px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .kpi-note { font-size: 11.5px; color: var(--muted); }
 
     /* Animated Progress Bars */
@@ -299,37 +344,42 @@
     }
     .prog-fill {
       height: 100%; position: relative; overflow: hidden;
-      transition: width 0.55s cubic-bezier(.22,1,.36,1);
+      transition: width 0.65s cubic-bezier(.34,1.56,.64,1);
     }
     .prog-fill::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-      animation: shimmer 2.8s infinite;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2.6s infinite;
     }
 
-    /* Inputs */
+    /* Inputs (Swipe-safe stepper, NO sliders) */
     input[type="text"], input[type="password"], input[type="date"], input[type="search"], select {
       font-family: inherit; font-size: 14px; color: var(--text);
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 10px; width: 100%;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input[type="text"]:focus, input[type="password"]:focus, input[type="date"]:focus, input[type="search"]:focus, select:focus {
+    input:focus, select:focus {
       outline: none; border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
-    input:disabled { opacity: 0.6; cursor: not-allowed; }
+    input:disabled { opacity: 0.58; cursor: not-allowed; }
     .num-input {
       text-align: right; font-weight: 800; font-variant-numeric: tabular-nums;
-      max-width: 114px;
+      max-width: 110px;
     }
+    .num-input.neg-val { color: var(--red); border-color: var(--red); }
     .euro-wrap { position: relative; display: inline-flex; align-items: center; }
     .euro-wrap input { padding-right: 24px; }
     .euro-wrap::after {
       content: "€"; position: absolute; right: 9px;
       color: var(--muted); font-size: 13px; pointer-events: none;
     }
-    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .stepper-group { display: inline-flex; align-items: center; gap: 5px; }
+    .step-btn {
+      width: 30px; height: 34px; padding: 0; border-radius: 9px;
+      font-size: 16px; font-weight: 800; flex-shrink: 0;
+    }
     input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
     /* Badges & Chips */
@@ -337,14 +387,14 @@
       display: inline-flex; align-items: center; gap: 4px;
       padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
       border: 1px solid transparent; white-space: nowrap;
-      transition: transform 0.12s, background 0.15s;
     }
-    .badge:active { transform: scale(0.94); }
     .badge-tr { background: var(--green-soft); color: var(--green-2); border-color: var(--green); cursor: pointer; }
     .badge-cb { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); cursor: pointer; }
     .badge-info { background: var(--primary-soft); color: var(--primary-2); border-color: var(--primary); }
+    .badge-pos { background: var(--green-soft); color: var(--green-2); border-color: var(--green); }
+    .badge-neg { background: var(--red-soft); color: var(--red); border-color: var(--red); }
     .badge-cart { background: var(--card); color: var(--muted); border-color: var(--border); cursor: pointer; }
-    .badge-cart.on { background: linear-gradient(135deg, #6366f1, #06b6d4); color: #fff; border-color: transparent; }
+    .badge-cart.on { background: var(--accent-grad); color: #fff; border-color: transparent; }
     .badge-stock { background: var(--card); color: var(--muted); border-color: var(--border); cursor: pointer; }
     .badge-stock.on { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border-color: var(--purple); }
     [data-theme="light"] .badge-stock.on { color: var(--purple); }
@@ -352,60 +402,46 @@
 
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .chip {
-      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
       background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
-      cursor: pointer; transition: all 0.16s;
+      cursor: pointer;
     }
-    .chip.active {
-      background: linear-gradient(135deg, #6366f1, #0ea5e9);
-      border-color: transparent; color: #fff;
-      box-shadow: 0 3px 10px rgba(99, 102, 241, 0.35);
-    }
+    .chip.active { background: var(--accent-grad); border-color: transparent; color: #fff; }
 
-    /* Month Strip in Groceries */
-    .month-strip {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
-      scrollbar-width: thin;
-    }
+    /* Month Strip */
+    .month-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 4px; scrollbar-width: thin; }
     .month-pill {
       padding: 7px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 800;
       background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
       white-space: nowrap; flex-shrink: 0;
     }
-    .month-pill.active {
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      border-color: transparent; color: #fff;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-    }
+    .month-pill.active { background: var(--accent-grad); border-color: transparent; color: #fff; }
 
-    /* Filter toolbar */
     .filter-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
     .filter-bar .search-box { flex: 1; min-width: 170px; }
 
     /* Live Cart Banner */
     .cart-banner {
-      position: sticky; top: 70px; z-index: 25;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(16, 185, 129, 0.22));
+      position: sticky; top: 68px; z-index: 25;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.30), rgba(16, 185, 129, 0.24));
       border: 1px solid var(--primary-2);
-      border-radius: 14px; padding: 12px 15px; margin-bottom: 14px;
+      border-radius: 14px; padding: 11px 14px; margin-bottom: 14px;
       backdrop-filter: blur(14px);
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.32);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
       animation: popIn 0.22s ease;
     }
     .cart-banner.warn {
       border-color: var(--red);
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(245, 158, 11, 0.22));
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.30), rgba(245, 158, 11, 0.24));
     }
 
     /* Tables & Responsive Month Cards */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    tbody tr { transition: background 0.14s; }
-    tbody tr:hover { background: rgba(99, 102, 241, 0.08); }
     tr.real-row { background: var(--primary-soft); }
 
     .month-cards { display: grid; gap: 10px; }
@@ -413,20 +449,17 @@
     .month-table-desktop { display: none; }
     @media (min-width: 820px) { .month-table-desktop { display: block; } }
 
-    .m-card {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 13px; padding: 12px;
-    }
+    .m-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 12px; }
     .m-card.real { border-color: var(--primary); }
-    .m-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .m-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
 
-    /* Clean Mobile-First Item Card Rows */
+    /* Item Cards */
     .item-list { display: grid; gap: 8px; }
     .item-card {
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 13px; padding: 9px 11px;
       display: flex; flex-direction: column; gap: 7px;
-      transition: border-color 0.16s, opacity 0.18s, transform 0.14s;
+      transition: border-color 0.16s, opacity 0.18s;
     }
     .item-card.in-cart { border-color: var(--primary-2); box-shadow: 0 0 0 1px var(--primary-2); }
     .item-card.skipped { opacity: 0.52; border-style: dashed; }
@@ -434,10 +467,7 @@
     .item-card.checked .item-name, .item-card.skipped .item-name { text-decoration: line-through; }
     .item-top { display: flex; align-items: center; gap: 8px; width: 100%; }
     .item-top .item-name { flex: 1; min-width: 0; padding: 5px 8px; font-weight: 700; }
-    .item-bottom {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding-left: 26px;
-    }
+    .item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-left: 26px; }
     .item-bottom-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 140px; }
     .item-bottom-right { display: flex; align-items: center; gap: 6px; }
 
@@ -445,28 +475,26 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 9px 11px;
-      transition: border-color 0.15s, opacity 0.15s;
     }
     .simple-row.checked { opacity: 0.58; }
     .simple-row.checked .item-name { text-decoration: line-through; }
 
     .budget-field {
-      display: grid; grid-template-columns: 1fr auto; gap: 6px 12px;
-      align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
     .budget-field:last-child { border-bottom: none; }
-    .budget-field .range-line { grid-column: 1 / -1; }
 
     /* Charts */
     .chart-box { position: relative; width: 100%; overflow: hidden; }
     .chart-svg { width: 100%; height: auto; display: block; }
+    .chart-line-anim { stroke-dasharray: var(--path-len, 1200); animation: drawLine 0.9s cubic-bezier(.22,1,.36,1) forwards; }
     .chart-tooltip {
       position: absolute; pointer-events: none;
       background: var(--card-solid); border: 1px solid var(--primary-2);
       border-radius: 11px; padding: 9px 11px; font-size: 12px;
-      box-shadow: var(--shadow); z-index: 10; min-width: 170px;
+      box-shadow: var(--shadow); z-index: 10; min-width: 175px;
     }
-
     .donut-layout { display: grid; grid-template-columns: 155px 1fr; gap: 14px; align-items: center; }
     @media (max-width: 520px) { .donut-layout { grid-template-columns: 1fr; justify-items: center; } }
     .legend-list { width: 100%; display: grid; gap: 6px; font-size: 12.5px; }
@@ -484,8 +512,7 @@
       background: var(--card-solid); border: 1px solid var(--border);
       border-radius: 18px; max-width: 540px; width: 100%;
       max-height: 90vh; overflow-y: auto; padding: 18px;
-      box-shadow: var(--shadow);
-      animation: popIn 0.2s cubic-bezier(.2,.8,.2,1);
+      box-shadow: var(--shadow); animation: popIn 0.2s cubic-bezier(.2,.8,.2,1);
     }
     .form-grid { display: grid; gap: 10px; }
     .form-row { display: grid; gap: 4px; }
@@ -494,19 +521,16 @@
     .form-4col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 540px) { .form-4col { grid-template-columns: repeat(4, 1fr); } }
 
-    /* Floating Quick Action Button */
+    /* FAB */
     .fab {
       position: fixed; right: 16px; bottom: 78px; z-index: 45;
-      width: 54px; height: 54px; border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
-      color: #fff; border: none;
-      font-size: 27px; font-weight: 800;
-      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.48);
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--accent-grad); color: #fff; border: none;
+      font-size: 26px; font-weight: 800; box-shadow: 0 10px 26px var(--primary-soft);
     }
-    .fab:hover { transform: scale(1.08) rotate(90deg); }
     @media (min-width: 860px) { .fab { bottom: 24px; right: 24px; } }
 
-    /* Toast with Undo */
+    /* Toast */
     .toast {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: 84px; z-index: 95;
@@ -518,7 +542,7 @@
       animation: popIn 0.2s ease;
     }
     .toast-undo {
-      background: linear-gradient(135deg, #6366f1, #3b82f6); color: #fff; border: none;
+      background: var(--accent-grad); color: #fff; border: none;
       border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700;
     }
     .cat-header {
@@ -530,13 +554,18 @@
     .muted { color: var(--muted); font-size: 12.5px; }
     .divider { height: 1px; background: var(--border); margin: 12px 0; }
     details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; }
-
-    /* Confetti Layer */
     .confetti-piece {
       position: fixed; width: 9px; height: 9px; border-radius: 2px;
       pointer-events: none; z-index: 120;
       animation: confettiFall 0.9s cubic-bezier(.15,.85,.35,1) forwards;
     }
+    .sim-verdict {
+      border-radius: 12px; padding: 12px 14px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card-2);
+    }
+    .sim-verdict.ok { border-color: var(--green); background: var(--green-soft); }
+    .sim-verdict.warn { border-color: var(--amber); background: var(--amber-soft); }
+    .sim-verdict.no { border-color: var(--red); background: var(--red-soft); }
   </style>
 </head>
 <body>
@@ -563,27 +592,36 @@
       <div class="sticky-kpis">
         <div class="pill">
           <span class="pill-label">Épargne / mois</span>
-          <span class="pill-val pos" data-bind="stickySavings">--</span>
+          <span class="pill-val pos money-val" data-bind="stickySavings">--</span>
         </div>
         <div class="pill">
           <span class="pill-label">Reste Carte TR</span>
-          <span class="pill-val info" data-bind="stickyTrLeft">--</span>
+          <span class="pill-val info money-val" data-bind="stickyTrLeft">--</span>
         </div>
         <div class="pill">
           <span class="pill-label">Solde fin 2027</span>
-          <span class="pill-val pos" data-bind="stickyEndBalance">--</span>
+          <span class="pill-val pos money-val" data-bind="stickyEndBalance">--</span>
         </div>
       </div>
 
       <div class="top-actions">
-        <button class="btn-sm" id="btnSyncModal" title="Sauvegarde, Export, Synchro Cloud">💾 Synchro</button>
+        <button class="btn-icon btn-sm" id="btnGlobalUndo" title="Annuler la dernière action (Retour)" disabled>↩️</button>
+        <button class="btn-icon btn-sm" id="btnPrivacy" title="Mode Discrétion (masquer les montants)">👁️</button>
+        <button class="btn-icon btn-sm" id="btnSimModal" title="Simulateur : Est-ce que je peux acheter ça ?">🧮</button>
+        <div class="palette-picker" title="Choisir la palette de couleurs">
+          <button class="pal-dot active" data-pal="ocean" style="background:linear-gradient(135deg,#6366f1,#38bdf8)" aria-label="Océan"></button>
+          <button class="pal-dot" data-pal="emerald" style="background:linear-gradient(135deg,#10b981,#06b6d4)" aria-label="Émeraude"></button>
+          <button class="pal-dot" data-pal="neon" style="background:linear-gradient(135deg,#a855f7,#ec4899)" aria-label="Néon"></button>
+          <button class="pal-dot" data-pal="gold" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)" aria-label="Or"></button>
+        </div>
+        <button class="btn-sm" id="btnSyncModal" title="Sauvegarde, Export, Synchro Cloud">💾</button>
         <button class="btn-icon btn-sm" id="btnTheme" title="Thème clair / sombre">🌓</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- SW Update Available Banner -->
+    <!-- SW Update Banner -->
     <div id="swUpdateBanner" class="alert-banner info hidden">
       <span>✨ <strong>Nouvelle version disponible !</strong> Recharge pour profiter des dernières améliorations.</span>
       <button class="btn-sm btn-primary" id="btnReloadUpdate">Actualiser</button>
@@ -594,41 +632,48 @@
       <span>⚠️ <strong>Fichier ouvert en local :</strong> déploie ce dossier sur <strong>GitHub Pages</strong> pour l'ouvrir H24 en PWA hors ligne.</span>
     </div>
 
-    <!-- Neutral profile helper banner -->
+    <!-- Neutral profile banner -->
     <div id="neutralHintBanner" class="alert-banner info hidden">
-      <span>🔒 <strong>Profil neutre (dépôt public sécurisé) :</strong> importe ton fichier JSON privé via <strong>💾 Synchro → Importer JSON</strong> ou récupère-le depuis ton Gist privé.</span>
+      <span>🔒 <strong>Profil neutre (dépôt public sécurisé) :</strong> importe ton fichier JSON privé via <strong>💾 → Importer JSON</strong> ou récupère-le depuis ton Gist privé.</span>
       <button class="btn-sm btn-primary" id="btnQuickImportBanner">⬆️ Importer mon JSON</button>
     </div>
 
-    <!-- Desktop Navigation (4 tabs) -->
+    <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Navigation principale">
-      <button class="nav-tab active" data-tab="dashboard">📊 Tableau de bord</button>
-      <button class="nav-tab" data-tab="groceries">🛒 Courses & Carte TR</button>
+      <button class="nav-tab active" data-tab="dashboard">📊 Bilan</button>
+      <button class="nav-tab" data-tab="groceries">🛒 Dépenses & Courses</button>
       <button class="nav-tab" data-tab="budget">💳 Budget mensuel</button>
       <button class="nav-tab" data-tab="projects">💻 Projets & Permis</button>
     </nav>
 
-    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <!-- ==================== TAB 1: DASHBOARD (BILAN) ==================== -->
     <section id="view-dashboard" class="view active">
-      <div class="grid grid-4" style="margin-bottom: 14px;">
-        <div class="kpi-card k-green">
+      <!-- NEW: Upcoming Deadlines Reminder Strip -->
+      <div id="upcomingRemindersBanner" class="alert-banner info hidden" style="margin-top:0;">
+        <span data-bind="upcomingRemindersText"></span>
+        <button class="btn-xs btn-primary" id="btnOpenSimFromDash">🧮 Simuler un achat</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-4" style="margin-bottom: 13px;">
+        <div class="kpi-card k-green cascade" style="--stagger:0">
           <div class="kpi-label">Épargne mensuelle moy.</div>
-          <div class="kpi-value" style="color:var(--green-2)" data-bind="kpiSavings">--</div>
+          <div class="kpi-value money-val" style="color:var(--green-2)" data-bind="kpiSavings" data-anim-num="kpiSavings">--</div>
           <div class="kpi-note" data-bind="kpiSavingsRate">--</div>
         </div>
-        <div class="kpi-card k-blue">
+        <div class="kpi-card k-blue cascade" style="--stagger:1">
           <div class="kpi-label">Solde fin déc. 2027</div>
-          <div class="kpi-value" style="color:var(--primary-2)" data-bind="kpiEndBalance">--</div>
-          <div class="kpi-note" data-bind="kpiMinBalance">--</div>
+          <div class="kpi-value money-val" style="color:var(--primary-2)" data-bind="kpiEndBalance" data-anim-num="kpiEndBalance">--</div>
+          <div class="kpi-note money-val" data-bind="kpiMinBalance">--</div>
         </div>
-        <div class="kpi-card k-amber">
-          <div class="kpi-label">Réserve de secours</div>
-          <div class="kpi-value" style="color:var(--amber)" data-bind="kpiReserveMonth">--</div>
-          <div class="kpi-note">Objectif : <span data-bind="kpiReserveTarget">1 500 €</span></div>
+        <div class="kpi-card k-amber cascade" style="--stagger:2">
+          <div class="kpi-label">Reste à vivre / semaine</div>
+          <div class="kpi-value money-val" style="color:var(--amber)" data-bind="kpiWeeklyBudget" data-anim-num="kpiWeeklyBudget">--</div>
+          <div class="kpi-note" data-bind="kpiWeeklySub">--</div>
         </div>
-        <div class="kpi-card k-pink">
+        <div class="kpi-card k-pink cascade" style="--stagger:3">
           <div class="kpi-label">Enveloppe Permis (1 fois)</div>
-          <div class="kpi-value" style="color:var(--pink)" data-bind="kpiPermisTotal">--</div>
+          <div class="kpi-value money-val" style="color:var(--pink)" data-bind="kpiPermisTotal" data-anim-num="kpiPermisTotal">--</div>
           <div class="kpi-note" data-bind="kpiPermisSub">--</div>
         </div>
       </div>
@@ -637,13 +682,13 @@
         <span>📅 <span data-bind="pcOverflowText"></span></span>
       </div>
 
-      <div class="grid grid-2" style="margin-bottom: 14px;">
+      <div class="grid grid-2" style="margin-bottom: 13px;">
         <!-- Trajectory Chart -->
-        <div class="card">
+        <div class="card cascade" style="--stagger:4">
           <div class="card-header">
             <div>
               <h2 class="card-title">📈 Trajectoire de trésorerie 2027</h2>
-              <div class="card-sub">Bande indigo = paiement PC · Ligne orange = réserve de secours</div>
+              <div class="card-sub">Bande colorée = paiement PC · Ligne orange = réserve de secours</div>
             </div>
           </div>
           <div class="chart-box" id="chartBox">
@@ -653,32 +698,33 @@
         </div>
 
         <!-- 4 Goals Progress -->
-        <div class="card">
+        <div class="card cascade" style="--stagger:5">
           <div class="card-header">
             <div>
               <h2 class="card-title">🎯 Avancement des 4 priorités 2027</h2>
               <div class="card-sub" data-bind="goalsSub">--</div>
             </div>
+            <span class="badge badge-info" data-bind="kpiReserveMonth">--</span>
           </div>
           <div id="goalsProgress"></div>
         </div>
       </div>
 
-      <!-- Compte courant vs Épargne placée + Transition Février -->
-      <div class="grid grid-2" style="margin-bottom: 14px;">
-        <div class="card">
+      <!-- Compte courant (accepts negative!) vs Épargne placée + Transition Février -->
+      <div class="grid grid-2" style="margin-bottom: 13px;">
+        <div class="card cascade" style="--stagger:6">
           <div class="card-header">
             <div>
               <h2 class="card-title">🏦 Compte courant vs Épargne placée</h2>
-              <div class="card-sub">Distingue ton cash disponible de tes livrets (LEP / Livret A)</div>
+              <div class="card-sub">Compte courant accepte les soldes négatifs (ex : -120)</div>
             </div>
-            <strong style="color:var(--green-2); font-size:15px;" data-bind="realLiquiditiesTotal">--</strong>
+            <strong class="money-val" style="color:var(--green-2); font-size:15px;" data-bind="realLiquiditiesTotal">--</strong>
           </div>
 
           <div class="grid grid-3" style="gap: 8px; margin-bottom: 12px;">
             <div class="form-row">
-              <label>Compte courant</label>
-              <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-wallet="checking" style="max-width:100%" /></div>
+              <label>Compte courant (±)</label>
+              <div class="euro-wrap"><input type="text" inputmode="text" class="num-input" data-wallet="checking" data-allow-neg="1" style="max-width:100%" placeholder="ex: -50" /></div>
             </div>
             <div class="form-row">
               <label>LEP (prioritaire)</label>
@@ -690,24 +736,28 @@
             </div>
           </div>
 
+          <div id="overdraftAlert" class="alert-banner red hidden" style="margin: 0 0 10px 0; padding: 8px 11px;">
+            <span>🚨 Découvert détecté sur le compte courant (<strong class="money-val" data-bind="overdraftAmt"></strong>).</span>
+          </div>
+
           <div class="prog-row">
             <div class="prog-head">
               <span>Répartition réelle actuelle</span>
-              <span class="muted" data-bind="walletSplitLabel">--</span>
+              <span class="muted money-val" data-bind="walletSplitLabel">--</span>
             </div>
             <div class="prog-track" id="walletSplitBar"></div>
           </div>
 
           <div class="divider"></div>
-          <div class="muted" data-bind="envelopeSuggestion">--</div>
+          <div class="muted money-val" data-bind="envelopeSuggestion">--</div>
         </div>
 
         <!-- Mini-tableau démarrage Février -->
-        <div class="card">
+        <div class="card cascade" style="--stagger:7">
           <div class="card-header">
             <div>
               <h2 class="card-title">🚆 Détail transition & démarrage (Février)</h2>
-              <div class="card-sub">Solde net reporté en mars : <strong style="color:var(--amber)" data-bind="febBridgeTotal">--</strong></div>
+              <div class="card-sub">Solde net reporté en mars : <strong class="money-val" style="color:var(--amber)" data-bind="febBridgeTotal">--</strong></div>
             </div>
             <button class="btn-sm btn-primary" id="btnAddStartupLine">+ Ligne</button>
           </div>
@@ -715,12 +765,12 @@
         </div>
       </div>
 
-      <!-- Monthly Table & Mobile Cards -->
-      <div class="card">
+      <!-- Monthly Table & Mobile Cards (with Prévu vs Réel delta badges) -->
+      <div class="card cascade" style="--stagger:8">
         <div class="card-header">
           <div>
-            <h2 class="card-title">📅 Suivi mois par mois · Mode Prévu vs Réel</h2>
-            <div class="card-sub">Chaque mois intègre ses propres courses (articles actifs du mois ou tickets réels).</div>
+            <h2 class="card-title">📅 Suivi mois par mois · Prévu vs Réel</h2>
+            <div class="card-sub">Active « Réel » en fin de mois pour voir immédiatement ton avance ou ton retard sur le plan.</div>
           </div>
           <button class="btn-sm" id="btnExportCsv">📄 Export CSV</button>
         </div>
@@ -731,11 +781,11 @@
               <tr>
                 <th>Mois</th>
                 <th>Mouvements prévus</th>
-                <th class="num">Courses CB</th>
+                <th class="num">Dép. var. CB</th>
                 <th class="num">Épargne</th>
                 <th class="num">Flux</th>
                 <th class="num">Solde fin mois</th>
-                <th>Mode Réel</th>
+                <th>Mode Réel & Écart</th>
               </tr>
             </thead>
             <tbody id="monthTableBody"></tbody>
@@ -746,14 +796,14 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: GROCERIES & TICKETS RESTAURANT (MONTH-BY-MONTH) ==================== -->
+    <!-- ==================== TAB 2: DÉPENSES & COURSES (MONTH-BY-MONTH) ==================== -->
     <section id="view-groceries" class="view">
       <!-- Month-by-Month Selector Strip -->
-      <div class="card" style="margin-bottom: 14px; padding: 12px 14px;">
+      <div class="card cascade" style="--stagger:0; margin-bottom: 13px; padding: 12px 14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
           <div>
-            <strong style="font-size:14.5px;">📆 Planning courses mois par mois</strong>
-            <div class="muted">Choisis un mois puis marque « 📦 En stock » les produits déjà chez toi (0 € pour ce mois-là). Ajoute tes achats ponctuels dans <strong>📦 Autres</strong>.</div>
+            <strong style="font-size:14.5px;">📆 Planning des dépenses mois par mois</strong>
+            <div class="muted">Courses, sorties, loisirs, trains et achats divers. Marque « 📦 En stock / Pas ce mois » pour passer un poste à 0 € sur ce mois.</div>
           </div>
           <span class="badge badge-info" data-bind="activeGroceryMonthBadge">Mars 2027</span>
         </div>
@@ -764,9 +814,9 @@
       <div id="liveCartBanner" class="cart-banner hidden">
         <div>
           <div style="font-weight:800; font-size:14px;">
-            🛒 Caddie en direct (<span data-bind="cartCount">0</span> article(s)) ·
-            TR : <strong style="color:var(--green-2)" data-bind="cartTr">0 €</strong> ·
-            CB : <strong style="color:var(--amber)" data-bind="cartCb">0 €</strong>
+            🛒 Caddie en direct (<span data-bind="cartCount">0</span>) ·
+            TR : <strong class="money-val" style="color:var(--green-2)" data-bind="cartTr">0 €</strong> ·
+            CB : <strong class="money-val" style="color:var(--amber)" data-bind="cartCb">0 €</strong>
           </div>
           <div class="muted" id="cartLimitMsg"></div>
         </div>
@@ -777,8 +827,8 @@
       </div>
 
       <!-- TR Gauge & Cashier Journal -->
-      <div class="grid grid-2" style="margin-bottom: 14px;">
-        <div class="card">
+      <div class="grid grid-2" style="margin-bottom: 13px;">
+        <div class="card cascade" style="--stagger:1">
           <div class="card-header">
             <div>
               <h2 class="card-title">🎟️ Carte Tickets-Restaurant</h2>
@@ -807,12 +857,12 @@
 
           <div class="prog-row">
             <div class="prog-head">
-              <span><strong>Crédit TR mensuel :</strong> <span data-bind="trCredit">--</span></span>
-              <span class="muted">Retenu paie : <strong data-bind="trEmployeeCost">--</strong></span>
+              <span><strong>Crédit TR mensuel :</strong> <span class="money-val" data-bind="trCredit">--</span></span>
+              <span class="muted">Retenu paie : <strong class="money-val" data-bind="trEmployeeCost">--</strong></span>
             </div>
             <div class="prog-head">
-              <span>Dépensé en caisse (TR) : <strong data-bind="trSpentCashier">--</strong></span>
-              <span>Restant carte TR : <strong style="color:var(--green-2)" data-bind="trRemainingCashier">--</strong></span>
+              <span>Dépensé en caisse (TR) : <strong class="money-val" data-bind="trSpentCashier">--</strong></span>
+              <span>Restant carte TR : <strong class="money-val" style="color:var(--green-2)" data-bind="trRemainingCashier">--</strong></span>
             </div>
             <div class="prog-track">
               <div class="prog-fill" id="trGaugeBar" style="width:0%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
@@ -821,10 +871,10 @@
 
           <div class="divider"></div>
           <div class="form-row">
-            <label>Calcul « Courses hors carte TR » dans la trajectoire 2027</label>
+            <label>Calcul « Dépenses variables CB » dans la trajectoire 2027</label>
             <select id="groceryBudgetSyncMode">
-              <option value="journal">Hybride · Tickets réels du mois (sinon liste du mois)</option>
-              <option value="template">Liste mois par mois uniquement (avec produits en stock)</option>
+              <option value="journal">Hybride · Tickets réels du mois (sinon planning du mois)</option>
+              <option value="template">Planning mois par mois uniquement</option>
               <option value="manual">Manuel · saisie fixe dans Budget mensuel</option>
             </select>
           </div>
@@ -832,10 +882,10 @@
         </div>
 
         <!-- Cashier Journal -->
-        <div class="card">
+        <div class="card cascade" style="--stagger:2">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🧾 Journal de caisse · <span data-bind="journalMonthLabel">--</span></h2>
+              <h2 class="card-title">🧾 Journal des dépenses · <span data-bind="journalMonthLabel">--</span></h2>
               <div class="card-sub">Synchronisé avec le mois sélectionné ci-dessus</div>
             </div>
           </div>
@@ -847,8 +897,8 @@
                 <input type="date" id="jDate" />
               </div>
               <div class="form-row">
-                <label>Enseigne</label>
-                <input type="text" id="jStore" placeholder="Lidl, Carrefour, Auchan…" />
+                <label>Enseigne / Lieu</label>
+                <input type="text" id="jStore" placeholder="Lidl, SNCF, Ciné, Resto…" />
               </div>
             </div>
             <div class="form-2col">
@@ -862,7 +912,7 @@
               </div>
             </div>
             <div style="display:flex; gap:8px;">
-              <input type="text" id="jNote" placeholder="Note rapide (ex : poulet + légumes + achat divers)" />
+              <input type="text" id="jNote" placeholder="Note rapide (ex : courses + billet train)" />
               <button class="btn-primary" id="btnAddJournal" style="white-space:nowrap;">+ Ajouter</button>
             </div>
           </div>
@@ -872,47 +922,47 @@
           </div>
 
           <div style="display:flex; justify-content:space-between; font-size:13px; margin:8px 0; padding:8px 11px; background:var(--card-2); border-radius:10px;">
-            <span>Total mois TR : <strong style="color:var(--green-2)" data-bind="journalMonthTr">0 €</strong></span>
-            <span>Total mois CB : <strong style="color:var(--amber)" data-bind="journalMonthCb">0 €</strong></span>
+            <span>Total mois TR : <strong class="money-val" style="color:var(--green-2)" data-bind="journalMonthTr">0 €</strong></span>
+            <span>Total mois CB : <strong class="money-val" style="color:var(--amber)" data-bind="journalMonthCb">0 €</strong></span>
           </div>
 
           <div id="journalList" class="item-list" style="max-height:210px; overflow-y:auto;"></div>
         </div>
       </div>
 
-      <!-- Grocery Category Chart -->
-      <div class="card" style="margin-bottom: 14px;">
+      <!-- Category Chart -->
+      <div class="card cascade" style="--stagger:3; margin-bottom: 13px;">
         <div class="card-header">
           <div>
-            <h2 class="card-title">📊 Répartition des 9 catégories · <span data-bind="chartMonthLabel">--</span></h2>
-            <div class="card-sub">Vert = couvert par Carte TR · Orange = payé en CB · Les articles « En stock » valent 0 € ce mois-ci</div>
+            <h2 class="card-title">📊 Répartition des dépenses · <span data-bind="chartMonthLabel">--</span></h2>
+            <div class="card-sub">Vert = couvert par Carte TR · Orange = payé en CB</div>
           </div>
-          <strong data-bind="tplGrandTotal">--</strong>
+          <strong class="money-val" data-bind="tplGrandTotal">--</strong>
         </div>
         <div id="groceryChartContainer" class="form-grid" style="gap: 8px;"></div>
       </div>
 
-      <!-- Month-by-Month Grocery List (9 categories + Autres for personal purchases) -->
-      <div class="card">
+      <!-- Month-by-Month Variable Expenses & Groceries List -->
+      <div class="card cascade" style="--stagger:4">
         <div class="card-header">
           <div>
-            <h2 class="card-title">📋 Liste de courses · <span data-bind="listMonthLabel">--</span></h2>
+            <h2 class="card-title">📋 Liste du mois · <span data-bind="listMonthLabel">--</span></h2>
             <div class="card-sub">
-              Prévu TR : <strong style="color:var(--green-2)" data-bind="tplTrTotal">--</strong> ·
-              Prévu CB : <strong style="color:var(--amber)" data-bind="tplCbTotal">--</strong> ·
-              Surplus TR → CB : <strong data-bind="tplTrOverflow">--</strong> ·
-              <strong>Impact CB ce mois : <span style="color:var(--primary-2)" data-bind="tplBankImpact">--</span></strong>
+              TR : <strong class="money-val" style="color:var(--green-2)" data-bind="tplTrTotal">--</strong> ·
+              CB : <strong class="money-val" style="color:var(--amber)" data-bind="tplCbTotal">--</strong> ·
+              Surplus TR → CB : <strong class="money-val" data-bind="tplTrOverflow">--</strong> ·
+              <strong>Impact CB : <span class="money-val" style="color:var(--primary-2)" data-bind="tplBankImpact">--</span></strong>
             </div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn-sm btn-primary" id="btnAddGrocery">+ Article / Achat</button>
+            <button class="btn-sm btn-primary" id="btnAddGrocery">+ Article / Dépense</button>
             <button class="btn-sm" id="btnResetMonthGroceries">🔄 Réinit. ce mois</button>
           </div>
         </div>
 
         <div class="filter-bar">
-          <input type="search" id="grocerySearch" class="search-box" placeholder="🔍 Rechercher un article ou un achat divers…" />
-          <button class="btn-sm" id="btnGroceryOnlyRemaining">⬜ Restant à acheter</button>
+          <input type="search" id="grocerySearch" class="search-box" placeholder="🔍 Rechercher (poulet, train, resto, loisirs…)" />
+          <button class="btn-sm" id="btnGroceryOnlyRemaining">⬜ Restant uniquement</button>
         </div>
 
         <div class="chips" id="groceryCatChips"></div>
@@ -920,11 +970,11 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: MONTHLY BUDGET ==================== -->
+    <!-- ==================== TAB 3: MONTHLY BUDGET (SWIPE-SAFE, NO SLIDERS) ==================== -->
     <section id="view-budget" class="view">
-      <div class="grid grid-2" style="margin-bottom: 14px;">
+      <div class="grid grid-2" style="margin-bottom: 13px;">
         <div class="grid" style="align-content: start;">
-          <div class="card">
+          <div class="card cascade" style="--stagger:0">
             <div class="card-header">
               <div>
                 <h2 class="card-title">💰 Revenus mensuels & Aides CAF trimestrielles</h2>
@@ -970,20 +1020,20 @@
             <div class="divider"></div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:14.5px;">
               <span>Revenu mensuel moyen (Mar–Déc) :</span>
-              <strong style="color:var(--green-2); font-size:17px;" data-bind="totalIncomeDisplay">--</strong>
+              <strong class="money-val" style="color:var(--green-2); font-size:17px;" data-bind="totalIncomeDisplay">--</strong>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-              <span class="muted">Charges bancaires mensuelles moy. :</span>
-              <strong data-bind="totalFixedExpensesDisplay">--</strong>
+              <span class="muted">Charges & dépenses moyennes / mois :</span>
+              <strong class="money-val" data-bind="totalFixedExpensesDisplay">--</strong>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:15px;">
               <span><strong>Épargne cash mensuelle moy. :</strong></span>
-              <strong style="color:var(--primary-2); font-size:18px;" data-bind="monthlySavingsDisplay">--</strong>
+              <strong class="money-val" style="color:var(--primary-2); font-size:18px;" data-bind="monthlySavingsDisplay">--</strong>
             </div>
           </div>
 
           <!-- Budget Breakdown Donut Chart -->
-          <div class="card">
+          <div class="card cascade" style="--stagger:1">
             <div class="card-header">
               <div>
                 <h2 class="card-title">🍩 Répartition des dépenses mensuelles</h2>
@@ -997,11 +1047,11 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card cascade" style="--stagger:2">
           <div class="card-header">
             <div>
-              <h2 class="card-title">💳 Dépenses mensuelles bancaires</h2>
-              <div class="card-sub">Saisie directe au clavier (virgule ou point) ou au curseur</div>
+              <h2 class="card-title">💳 Charges fixes mensuelles (protégé au scroll)</h2>
+              <div class="card-sub">Zéro curseur glissant : saisie directe ou boutons − / + (±5 €). Sorties, loisirs & trains sont gérés mois par mois dans Dépenses & Courses.</div>
             </div>
           </div>
           <div id="budgetFieldsContainer"></div>
@@ -1011,20 +1061,20 @@
 
     <!-- ==================== TAB 4: PROJECTS, PERMIS & ADMIN ==================== -->
     <section id="view-projects" class="view">
-      <div class="grid grid-2" style="margin-bottom: 14px;">
-        <!-- PC / Main Equipment Financing -->
-        <div class="card">
+      <div class="grid grid-2" style="margin-bottom: 13px;">
+        <!-- PC Financing (1x / 3x / 4x / 8x + With/Without Fees) -->
+        <div class="card cascade" style="--stagger:0">
           <div class="card-header">
             <div>
               <h2 class="card-title">💻 Financement équipement principal (PC)</h2>
-              <div class="card-sub">Paiement comptant ou en 3x / 4x sans frais</div>
+              <div class="card-sub">Comptant, 3x, 4x ou 8x — sans frais ou avec frais</div>
             </div>
           </div>
 
           <div class="form-grid">
             <div class="form-2col">
               <div class="form-row">
-                <label>Prix total</label>
+                <label>Prix affiché (€)</label>
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="pcPrice" style="max-width:100%" /></div>
               </div>
               <div class="form-row">
@@ -1032,28 +1082,50 @@
                 <select id="pcStartMonth"></select>
               </div>
             </div>
+
             <div class="form-row">
-              <label>Nombre de mensualités sans frais</label>
-              <div style="display:flex; gap:8px;">
+              <label>Nombre de mensualités</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="btn-sm pc-inst-btn" data-inst="1">1x comptant</button>
-                <button class="btn-sm pc-inst-btn" data-inst="3">3x sans frais</button>
-                <button class="btn-sm pc-inst-btn" data-inst="4">4x sans frais</button>
+                <button class="btn-sm pc-inst-btn" data-inst="3">3x</button>
+                <button class="btn-sm pc-inst-btn" data-inst="4">4x</button>
+                <button class="btn-sm pc-inst-btn" data-inst="8">8x</button>
               </div>
             </div>
-            <div class="muted" data-bind="pcSummaryLine">--</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-sm" id="btnPcApril">⚡ Scénario Avril (4x)</button>
-              <button class="btn-sm" id="btnPcBf">🏷️ Scénario Novembre (1x)</button>
+
+            <div id="pcFeeRow" class="form-2col">
+              <div class="form-row">
+                <label>Option frais (3x / 4x / 8x)</label>
+                <select id="pcFeeMode">
+                  <option value="none">Sans frais (0 %)</option>
+                  <option value="pct">Avec frais (% du prix)</option>
+                  <option value="eur">Avec frais (montant fixe €)</option>
+                </select>
+              </div>
+              <div class="form-row" id="pcFeeValWrap">
+                <label id="pcFeeValLabel">Taux des frais (%)</label>
+                <input type="text" inputmode="decimal" class="num-input" data-field="pcFeeValue" style="max-width:100%" />
+              </div>
+            </div>
+
+            <div class="alert-banner info" style="margin:0; padding:9px 12px;">
+              <span class="money-val" data-bind="pcSummaryLine">--</span>
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-sm" id="btnPcApril">⚡ Avril 4x sans frais</button>
+              <button class="btn-sm" id="btnPcEight">📆 Avril 8x</button>
+              <button class="btn-sm" id="btnPcBf">🏷️ Nov. 1x comptant</button>
             </div>
           </div>
         </div>
 
-        <!-- Permis B (1 single realistic lump-sum envelope) & Key One-offs -->
-        <div class="card">
+        <!-- Permis B & Key One-offs with Flexible Months -->
+        <div class="card cascade" style="--stagger:1">
           <div class="card-header">
             <div>
               <h2 class="card-title">🚗 Permis B (en une fois) & Événements clés</h2>
-              <div class="card-sub">Enveloppe unique tout compris (code + forfait + heures supp.)</div>
+              <div class="card-sub">Mois d'affectation libre pour le Permis, la caution et les frais admin.</div>
             </div>
           </div>
 
@@ -1064,10 +1136,33 @@
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="permisBudget" style="max-width:100%" /></div>
               </div>
               <div class="form-row">
-                <label>Mois d'affectation Permis</label>
+                <label>Mois Permis B</label>
                 <select id="permisMonth"></select>
               </div>
             </div>
+
+            <div class="form-2col">
+              <div class="form-row">
+                <label>Récupération caution (+)</label>
+                <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="cautionReturn" style="max-width:100%" /></div>
+              </div>
+              <div class="form-row">
+                <label>Mois récupération caution</label>
+                <select id="cautionReturnMonth"></select>
+              </div>
+            </div>
+
+            <div class="form-2col">
+              <div class="form-row">
+                <label>Frais administratifs (-)</label>
+                <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="residencePermit" style="max-width:100%" /></div>
+              </div>
+              <div class="form-row">
+                <label>Mois frais administratifs</label>
+                <select id="residencePermitMonth"></select>
+              </div>
+            </div>
+
             <div class="form-2col">
               <div class="form-row">
                 <label>Réserve de secours cible</label>
@@ -1078,16 +1173,7 @@
                 <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="blackFriday" style="max-width:100%" /></div>
               </div>
             </div>
-            <div class="form-2col">
-              <div class="form-row">
-                <label>Récupération caution (Avr.)</label>
-                <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="cautionReturn" style="max-width:100%" /></div>
-              </div>
-              <div class="form-row">
-                <label>Frais administratifs (Mai)</label>
-                <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-field="residencePermit" style="max-width:100%" /></div>
-              </div>
-            </div>
+
             <div class="form-row">
               <label>Nom du profil (affiché localement)</label>
               <input type="text" id="profileTitleInput" placeholder="Ex : Mon budget 2027" />
@@ -1096,9 +1182,9 @@
         </div>
       </div>
 
-      <div class="grid grid-2">
+      <div class="grid grid-2" id="projectsBottomGrid">
         <!-- Custom Movements -->
-        <div class="card">
+        <div class="card cascade" style="--stagger:2">
           <div class="card-header">
             <div>
               <h2 class="card-title">➕ Mouvements exceptionnels</h2>
@@ -1109,14 +1195,17 @@
           <div id="customEventsList" class="item-list"></div>
         </div>
 
-        <!-- Admin Steps -->
-        <div class="card">
+        <!-- Admin Steps (can be completely removed/hidden!) -->
+        <div class="card cascade" id="adminStepsCard" style="--stagger:3">
           <div class="card-header">
             <div>
               <h2 class="card-title">✅ Suivi des démarches clés</h2>
-              <div class="card-sub">Coche ou ajoute tes étapes personnelles</div>
+              <div class="card-sub">Supprime ce bloc une fois tes démarches terminées</div>
             </div>
-            <button class="btn-sm btn-primary" id="btnAddAdminStep">+ Étape</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-sm btn-primary" id="btnAddAdminStep">+ Étape</button>
+              <button class="btn-sm btn-danger" id="btnRemoveAdminCard" title="Supprimer toute la case">🗑️ Supprimer bloc</button>
+            </div>
           </div>
           <div id="adminStepsList" class="item-list"></div>
         </div>
@@ -1124,10 +1213,10 @@
     </section>
   </main>
 
-  <!-- Mobile Bottom Bar (4 vibrant tabs) -->
+  <!-- Mobile Bottom Bar -->
   <nav class="mobile-nav" aria-label="Navigation mobile">
     <button class="m-tab active" data-tab="dashboard"><span class="ico">📊</span><span>Bilan</span></button>
-    <button class="m-tab" data-tab="groceries"><span class="ico">🛒</span><span>Courses</span></button>
+    <button class="m-tab" data-tab="groceries"><span class="ico">🛒</span><span>Dépenses</span></button>
     <button class="m-tab" data-tab="budget"><span class="ico">💳</span><span>Budget</span></button>
     <button class="m-tab" data-tab="projects"><span class="ico">💻</span><span>Projets</span></button>
   </nav>
@@ -1135,16 +1224,48 @@
   <!-- Floating Quick Add Button -->
   <button class="fab" id="btnQuickAdd" title="Ajout rapide">+</button>
 
-  <!-- Sync / Backup / Private Gist Modal -->
+  <!-- SIMULATOR MODAL: "Est-ce que je peux acheter ça ?" -->
+  <div id="simModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="card-header">
+        <h3 class="card-title">🧮 Simulateur : Est-ce que je peux acheter ça ?</h3>
+        <button class="btn-sm" id="btnCloseSim">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="muted">Teste l'impact d'un achat sur ta trésorerie 2027 <strong>sans modifier ton vrai budget</strong>.</div>
+        <div class="form-2col">
+          <div class="form-row">
+            <label>Montant de l'achat (€)</label>
+            <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="simAmount" style="max-width:100%" value="250" /></div>
+          </div>
+          <div class="form-row">
+            <label>Mois envisagé</label>
+            <select id="simMonth"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Étaler sur plusieurs mois ?</label>
+          <select id="simInst">
+            <option value="1">1x comptant</option>
+            <option value="3">3x sans frais</option>
+            <option value="4">4x sans frais</option>
+          </select>
+        </div>
+        <div id="simResultBox" class="sim-verdict"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYNC / BACKUP / PRIVATE GIST MODAL -->
   <div id="syncModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="card-header">
-        <h3 class="card-title">💾 Sauvegarde, Synchro & Cloud privé</h3>
+        <h3 class="card-title">💾 Sauvegarde, Synchro & Options</h3>
         <button class="btn-sm" id="btnCloseSync">✕</button>
       </div>
       <div class="form-grid">
         <div class="alert-banner green" style="margin:0;">
-          <span>🔒 Stockage local + IndexedDB actif. Le code public sur GitHub ne contient aucune donnée personnelle.</span>
+          <span>🔒 Stockage local + IndexedDB actif. Code public GitHub 100 % neutre.</span>
         </div>
 
         <button class="btn-primary" id="btnInstallPwa" style="display:none;">📲 Installer l'appli sur l'écran d'accueil</button>
@@ -1156,13 +1277,15 @@
         <input type="file" id="importFileInput" accept="application/json" class="hidden" />
         <button id="btnCopySyncLink">🔗 Copier un lien de synchro compressé</button>
 
+        <button class="btn-sm hidden" id="btnRestoreAdminCard">♻️ Réafficher le bloc « Suivi des démarches clés »</button>
+
         <div class="divider"></div>
 
         <details id="gistDetails">
           <summary>☁️ Synchro 1 clic PC ↔ Téléphone (GitHub Gist privé)</summary>
           <div class="form-grid" style="margin-top: 10px;">
             <div class="muted">
-              Ton jeton GitHub (scope <code>gist</code> uniquement) reste stocké <strong>uniquement sur cet appareil</strong> et n'est jamais inclus dans les exports JSON.
+              Ton jeton GitHub (scope <code>gist</code> uniquement) reste stocké <strong>uniquement sur cet appareil</strong>.
             </div>
             <div class="form-row">
               <label>GitHub Personal Access Token (scope gist)</label>
@@ -1189,7 +1312,7 @@
     </div>
   </div>
 
-  <!-- Generic Add / Checkout Modal -->
+  <!-- GENERIC ADD / CHECKOUT MODAL -->
   <div id="itemModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="card-header">
@@ -1200,7 +1323,7 @@
     </div>
   </div>
 
-  <!-- Toast with optional Undo -->
+  <!-- TOAST -->
   <div id="toast" class="toast hidden">
     <span id="toastMsg"></span>
     <button id="toastUndoBtn" class="toast-undo hidden">Annuler</button>
@@ -1210,6 +1333,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V7 = 'pilote_budget_2027_v7_pwa';
   const STORAGE_KEY_V6 = 'pilote_budget_2027_v6_pwa';
   const STORAGE_KEY_V5 = 'pilote_budget_2027_v5_pwa';
   const STORAGE_KEY_V4 = 'pilote_budget_2027_v4_pwa';
@@ -1237,33 +1361,36 @@
     { id: 'fruits', label: '🍎 Fruits', defaultTr: true },
     { id: 'laitiers', label: '🥛 Produits laitiers', defaultTr: true },
     { id: 'epices', label: '🧂 Épices & condiments', defaultTr: true },
-    { id: 'boissons_snacks', label: '☕ Boissons & petit-déj / snacks', defaultTr: true },
+    { id: 'boissons_snacks', label: '☕ Boissons & snacks', defaultTr: true },
     { id: 'hygiene_entretien', label: '🧴 Hygiène & entretien', defaultTr: false },
+    { id: 'sorties_loisirs', label: '🎉 Sorties, Loisirs & Trajets', defaultTr: false },
     { id: 'autres', label: '📦 Autres & achats divers', defaultTr: false }
   ];
 
+  // Cleaned fixed bank expenses (Repas/sorties, Trajets/trains & Loisirs/jeux moved to month-by-month tab!)
   const BUDGET_FIELDS_META = [
-    { key: 'loyer', label: 'Loyer / colocation (charges comprises)', max: 1000, group: 'housing' },
-    { key: 'energie', label: 'Électricité, eau & chauffage', max: 250, group: 'housing' },
-    { key: 'assurance_hab', label: 'Assurance habitation', max: 60, group: 'housing' },
-    { key: 'courses_cb', label: 'Courses hors carte TR (lié aux Courses)', max: 600, group: 'food' },
-    { key: 'repas_ext', label: 'Repas midi / sorties hors carte TR', max: 250, group: 'food' },
-    { key: 'transport_commun', label: 'Transports en commun', max: 120, group: 'transport' },
-    { key: 'telecoms', label: 'Forfait mobile + Box internet', max: 100, group: 'transport' },
-    { key: 'trajets_trains', label: 'Trajets occasionnels / trains', max: 250, group: 'transport' },
-    { key: 'mutuelle_sante', label: 'Mutuelle & santé', max: 120, group: 'life' },
-    { key: 'loisirs', label: 'Loisirs, jeux & abonnements', max: 300, group: 'life' },
-    { key: 'divers', label: 'Vêtements, hygiène & imprévus', max: 300, group: 'life' },
-    { key: 'pret_logement', label: 'Remboursement prêt logement (0 %)', max: 120, group: 'loans' }
+    { key: 'loyer', label: 'Loyer / colocation (charges comprises)', group: 'housing' },
+    { key: 'energie', label: 'Électricité, eau & chauffage', group: 'housing' },
+    { key: 'assurance_hab', label: 'Assurance habitation', group: 'housing' },
+    { key: 'courses_cb', label: 'Dépenses variables CB (lié à Dépenses & Courses)', group: 'food' },
+    { key: 'transport_commun', label: 'Transports en commun', group: 'transport' },
+    { key: 'telecoms', label: 'Forfait mobile + Box internet', group: 'transport' },
+    { key: 'mutuelle_sante', label: 'Mutuelle & santé', group: 'life' },
+    { key: 'abonnements', label: 'Abonnements', group: 'life' },
+    { key: 'divers', label: 'Vêtements, hygiène & imprévus', group: 'life' },
+    { key: 'pret_logement', label: 'Remboursement prêt logement (0 %)', group: 'loans' }
   ];
 
   // 100% NEUTRAL PUBLIC DEFAULTS (zero personal data in source code)
   function createDefaultState() {
     return {
-      version: 6,
+      version: 7,
       isNeutralTemplate: true,
       profileTitle: 'Pilote Budget 2027',
       theme: 'dark',
+      palette: 'ocean',
+      privacyMode: false,
+      hideAdminSteps: false,
       netIncome: 0,
       cafEnabled: false,
       cafQuarters: { q1: 0, q2: 0, q3: 0, q4: 0 },
@@ -1273,9 +1400,8 @@
       groceryBudgetSyncMode: 'journal',
       fixedExpenses: {
         loyer: 0, energie: 0, assurance_hab: 0,
-        courses_cb: 0, repas_ext: 0,
-        transport_commun: 0, telecoms: 0, trajets_trains: 0,
-        mutuelle_sante: 0, loisirs: 0, divers: 0,
+        courses_cb: 0, transport_commun: 0, telecoms: 0,
+        mutuelle_sante: 0, abonnements: 0, divers: 0,
         pret_logement: 0
       },
       wallet: { checking: 0, lep: 0, livretA: 0 },
@@ -1284,18 +1410,22 @@
         { id: 'st2', label: 'Frais d\'installation / entrée', amount: 0, type: 'out' }
       ],
       cautionReturn: 0,
+      cautionReturnMonth: 4,
       residencePermit: 0,
+      residencePermitMonth: 5,
       permisBudget: 0,
-      permisMonth: 7,
+      permisMonth: 9,
       reserveTarget: 1500,
       pcPrice: 0,
       pcStartMonth: 4,
       pcInstallments: 4,
+      pcFeeMode: 'none', // 'none' | 'pct' | 'eur'
+      pcFeeValue: 0,
       blackFriday: 0,
       realMonths: {},
       customEvents: [],
       groceryItems: [],
-      groceryMonthState: {}, // { '2027-03': { skipped: { id: true }, checked: { id: true } } }
+      groceryMonthState: {},
       cashierJournal: [],
       adminSteps: []
     };
@@ -1312,9 +1442,54 @@
   let lastUndoFn = null;
   let waitingWorker = null;
 
-  // ==================== CONFETTI MICRO-ANIMATION ====================
+  // Global Undo History Stack (up to 20 snapshots)
+  const undoStack = [];
+  const MAX_UNDO = 20;
+  let lastNumericAnimVals = {};
+
+  function pushUndoSnapshot(label = 'Modification') {
+    try {
+      undoStack.push({ label, snap: JSON.stringify(state) });
+      if (undoStack.length > MAX_UNDO) undoStack.shift();
+      updateUndoButton();
+    } catch (_) {}
+  }
+
+  function updateUndoButton() {
+    const btn = document.getElementById('btnGlobalUndo');
+    if (!btn) return;
+    btn.disabled = undoStack.length === 0;
+    btn.title = undoStack.length ? `Annuler (${undoStack[undoStack.length - 1].label})` : 'Aucune action à annuler';
+  }
+
+  function performGlobalUndo() {
+    if (!undoStack.length) return;
+    const prev = undoStack.pop();
+    try {
+      state = mergeWithDefaults(JSON.parse(prev.snap));
+      persistNow();
+      refreshEntireUI();
+      updateUndoButton();
+      showToast(`↩️ Retour effectué (${prev.label})`);
+    } catch (_) {}
+  }
+
+  // ==================== TOUCH RIPPLE + CONFETTI + ANIMATED COUNTERS ====================
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn || btn.disabled || btn.classList.contains('pal-dot')) return;
+    const rect = btn.getBoundingClientRect();
+    const d = Math.max(rect.width, rect.height);
+    const r = document.createElement('span');
+    r.className = 'ripple-span';
+    r.style.width = r.style.height = `${d}px`;
+    r.style.left = `${(e.clientX || rect.left + rect.width / 2) - rect.left - d / 2}px`;
+    r.style.top = `${(e.clientY || rect.top + rect.height / 2) - rect.top - d / 2}px`;
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 550);
+  });
+
   function fireConfetti(x = window.innerWidth / 2, y = window.innerHeight / 2) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const colors = ['#6366f1', '#38bdf8', '#10b981', '#facc15', '#ec4899', '#a855f7'];
     for (let i = 0; i < 22; i++) {
       const p = document.createElement('div');
@@ -1332,41 +1507,62 @@
     }
   }
 
-  // ==================== STORAGE (localStorage + IndexedDB + Migration) ====================
+  function animateNumericBind(key, targetVal) {
+    const els = document.querySelectorAll(`[data-anim-num="${key}"]`);
+    if (!els.length) return;
+    const fromVal = Number.isFinite(lastNumericAnimVals[key]) ? lastNumericAnimVals[key] : targetVal;
+    lastNumericAnimVals[key] = targetVal;
+    if (Math.abs(targetVal - fromVal) < 0.01) {
+      els.forEach((el) => { el.textContent = fmtEur(targetVal); });
+      return;
+    }
+    const dur = 340;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = fromVal + (targetVal - fromVal) * eased;
+      els.forEach((el) => { el.textContent = fmtEur(cur); });
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        els.forEach((el) => {
+          el.textContent = fmtEur(targetVal);
+          el.classList.remove('val-pop');
+          void el.offsetWidth;
+          el.classList.add('val-pop');
+        });
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ==================== STORAGE & MIGRATION ====================
   function openIdb() {
     return new Promise((resolve, reject) => {
       if (!('indexedDB' in window)) return reject('no idb');
       const req = indexedDB.open(IDB_NAME, 1);
       req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains(IDB_STORE)) {
-          req.result.createObjectStore(IDB_STORE);
-        }
+        if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
   }
-
   async function writeIdb(key, data) {
     try {
       const db = await openIdb();
-      const tx = db.transaction(IDB_STORE, 'readwrite');
-      tx.objectStore(IDB_STORE).put(data, key);
+      db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(data, key);
     } catch (_) {}
   }
-
   async function readIdb(key) {
     try {
       const db = await openIdb();
       return await new Promise((resolve) => {
-        const tx = db.transaction(IDB_STORE, 'readonly');
-        const req = tx.objectStore(IDB_STORE).get(key);
+        const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => resolve(null);
       });
-    } catch (_) {
-      return null;
-    }
+    } catch (_) { return null; }
   }
 
   function mergeWithDefaults(loaded) {
@@ -1393,6 +1589,10 @@
     for (const k of Object.keys(def.fixedExpenses)) {
       if (Number.isFinite(Number(srcFe[k]))) fixedExpenses[k] = Number(srcFe[k]);
     }
+    // Migrate legacy loisirs -> abonnements if abonnements missing
+    if (!Number.isFinite(Number(srcFe.abonnements)) && Number.isFinite(Number(srcFe.loisirs))) {
+      fixedExpenses.abonnements = Number(srcFe.loisirs);
+    }
 
     let permisBudget = Number.isFinite(Number(loaded.permisBudget)) ? Number(loaded.permisBudget) : 0;
     if (!Number.isFinite(Number(loaded.permisBudget))) {
@@ -1406,15 +1606,31 @@
       ...it
     }));
 
+    // Ensure the 3 moved categories exist when migrating from V6/V5
+    if (loaded.version && loaded.version < 7 && groceryItems.length > 0 && !groceryItems.some((x) => x.cat === 'sorties_loisirs')) {
+      groceryItems.push(
+        { id: 'g_mig_1', cat: 'sorties_loisirs', name: 'Repas midi / sorties hors carte TR', qty: 'mensuel', price: Number(srcFe.repas_ext) || 0, tr: false, onlyMonth: null, inCart: false },
+        { id: 'g_mig_2', cat: 'sorties_loisirs', name: 'Trajets occasionnels / trains', qty: 'selon mois', price: Number(srcFe.trajets_trains) || 0, tr: false, onlyMonth: null, inCart: false },
+        { id: 'g_mig_3', cat: 'sorties_loisirs', name: 'Loisirs & jeux', qty: 'selon mois', price: 0, tr: false, onlyMonth: null, inCart: false }
+      );
+    }
+
     return {
       ...def,
       ...loaded,
-      version: 6,
+      version: 7,
       isNeutralTemplate: loaded.isNeutralTemplate === true && Number(loaded.netIncome || 0) === 0 && groceryItems.length === 0,
+      palette: loaded.palette || 'ocean',
+      privacyMode: !!loaded.privacyMode,
+      hideAdminSteps: !!loaded.hideAdminSteps,
       cafQuarters,
       startupBreakdown,
+      cautionReturnMonth: Number(loaded.cautionReturnMonth) || 4,
+      residencePermitMonth: Number(loaded.residencePermitMonth) || 5,
       permisBudget,
-      permisMonth: Number(loaded.permisMonth) || 7,
+      permisMonth: Number(loaded.permisMonth) || 9,
+      pcFeeMode: loaded.pcFeeMode || 'none',
+      pcFeeValue: Number(loaded.pcFeeValue) || 0,
       wallet: { ...def.wallet, ...(loaded.wallet || {}) },
       fixedExpenses,
       realMonths: loaded.realMonths || {},
@@ -1430,19 +1646,15 @@
     if (state.netIncome > 0 || state.groceryItems.length > 0 || state.permisBudget > 0) {
       state.isNeutralTemplate = false;
     }
-    try { localStorage.setItem(STORAGE_KEY_V6, JSON.stringify(state)); } catch (_) {}
-    writeIdb(STORAGE_KEY_V6, state);
+    try { localStorage.setItem(STORAGE_KEY_V7, JSON.stringify(state)); } catch (_) {}
+    writeIdb(STORAGE_KEY_V7, state);
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
     const el = document.getElementById('saveText');
     if (el) el.textContent = `Sauvegardé · ${hh}:${mm}`;
   }
-
-  function scheduleSave() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(persistNow, 220);
-  }
+  function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(persistNow, 220); }
 
   // ==================== UTF-8 BASE64 & GZIP HELPERS ====================
   function utf8ToBase64(str) {
@@ -1501,7 +1713,7 @@
     }
 
     let loaded = null;
-    for (const k of [STORAGE_KEY_V6, STORAGE_KEY_V5, STORAGE_KEY_V4]) {
+    for (const k of [STORAGE_KEY_V7, STORAGE_KEY_V6, STORAGE_KEY_V5, STORAGE_KEY_V4]) {
       try {
         const raw = localStorage.getItem(k);
         if (raw) { loaded = JSON.parse(raw); break; }
@@ -1512,12 +1724,13 @@
     state = mergeWithDefaults(loaded);
   }
 
-  // ==================== NUMBER PARSING & FORMATTING ====================
-  function parseDec(val) {
-    if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+  // ==================== NUMBER PARSING (WITH OPTIONAL NEGATIVES) ====================
+  function parseDec(val, allowNeg = false) {
+    if (typeof val === 'number') return Number.isFinite(val) ? (allowNeg ? val : Math.max(0, val)) : 0;
     const cleaned = String(val || '').replace(/\s+/g, '').replace(',', '.').replace(/[^0-9.\-]/g, '');
     const n = parseFloat(cleaned);
-    return Number.isFinite(n) ? n : 0;
+    if (!Number.isFinite(n)) return 0;
+    return allowNeg ? n : Math.max(0, n);
   }
 
   function fmtEur(n, decimals = 0) {
@@ -1531,21 +1744,32 @@
     return Math.abs(n % 1) > 0.001 ? String(Math.round(n * 100) / 100).replace('.', ',') : String(Math.round(n));
   }
 
-  function wireDecimalInput(input, getVal, setVal, onChangeLive) {
+  function wireDecimalInput(input, getVal, setVal, onChangeLive, allowNeg = false, undoLabel = 'Modification montant') {
     input.value = fmtInputVal(getVal());
+    input.classList.toggle('neg-val', allowNeg && getVal() < 0);
     let prevValid = getVal();
+    let pushedOnEdit = false;
 
     input.addEventListener('focus', () => {
       prevValid = getVal();
+      pushedOnEdit = false;
       requestAnimationFrame(() => input.select());
     });
     input.addEventListener('wheel', (e) => {
       if (document.activeElement === input) e.preventDefault();
     }, { passive: false });
     input.addEventListener('input', () => {
+      if (!pushedOnEdit) {
+        pushUndoSnapshot(undoLabel);
+        pushedOnEdit = true;
+      }
       const raw = input.value.trim();
-      if (raw === '' || raw === '-' || raw === ',' || raw === '.') setVal(0);
-      else setVal(Math.max(0, parseDec(raw)));
+      if (raw === '' || raw === '-' || raw === ',' || raw === '.' || raw === '-,' || raw === '-.') {
+        setVal(0);
+      } else {
+        setVal(parseDec(raw, allowNeg));
+      }
+      input.classList.toggle('neg-val', allowNeg && getVal() < 0);
       onChangeLive();
       scheduleSave();
     });
@@ -1553,43 +1777,31 @@
       if (e.key === 'Escape') {
         setVal(prevValid);
         input.value = fmtInputVal(prevValid);
+        input.classList.toggle('neg-val', allowNeg && prevValid < 0);
         onChangeLive();
         input.blur();
       } else if (e.key === 'Enter') {
         e.preventDefault();
         input.blur();
-        const inputs = Array.from(document.querySelectorAll('.view.active input[type="text"]:not([disabled])'));
-        const i = inputs.indexOf(input);
-        if (i >= 0 && inputs[i + 1]) inputs[i + 1].focus();
       }
     });
     input.addEventListener('blur', () => {
       input.value = fmtInputVal(getVal());
+      input.classList.toggle('neg-val', allowNeg && getVal() < 0);
       persistNow();
     });
   }
 
-  // ==================== MONTH-BY-MONTH GROCERY HELPERS ====================
+  // ==================== MONTH-BY-MONTH EXPENSE HELPERS ====================
   function getMonthGroceryState(ymKey) {
-    if (!state.groceryMonthState[ymKey]) {
-      state.groceryMonthState[ymKey] = { skipped: {}, checked: {} };
-    }
+    if (!state.groceryMonthState[ymKey]) state.groceryMonthState[ymKey] = { skipped: {}, checked: {} };
     if (!state.groceryMonthState[ymKey].skipped) state.groceryMonthState[ymKey].skipped = {};
     if (!state.groceryMonthState[ymKey].checked) state.groceryMonthState[ymKey].checked = {};
     return state.groceryMonthState[ymKey];
   }
-
-  function isItemVisibleInMonth(it, ymKey) {
-    return !it.onlyMonth || it.onlyMonth === ymKey;
-  }
-
-  function isItemSkipped(itId, ymKey) {
-    return !!(state.groceryMonthState[ymKey] && state.groceryMonthState[ymKey].skipped && state.groceryMonthState[ymKey].skipped[itId]);
-  }
-
-  function isItemChecked(itId, ymKey) {
-    return !!(state.groceryMonthState[ymKey] && state.groceryMonthState[ymKey].checked && state.groceryMonthState[ymKey].checked[itId]);
-  }
+  function isItemVisibleInMonth(it, ymKey) { return !it.onlyMonth || it.onlyMonth === ymKey; }
+  function isItemSkipped(itId, ymKey) { return !!(state.groceryMonthState[ymKey]?.skipped?.[itId]); }
+  function isItemChecked(itId, ymKey) { return !!(state.groceryMonthState[ymKey]?.checked?.[itId]); }
 
   function computeGroceryPlanForMonth(ymKey, trCredit) {
     let trTotal = 0, cbTotal = 0;
@@ -1597,8 +1809,7 @@
     GROCERY_CATEGORIES.forEach((c) => { catStats[c.id] = { tr: 0, cb: 0, total: 0 }; });
 
     for (const it of state.groceryItems) {
-      if (!isItemVisibleInMonth(it, ymKey)) continue;
-      if (isItemSkipped(it.id, ymKey)) continue;
+      if (!isItemVisibleInMonth(it, ymKey) || isItemSkipped(it.id, ymKey)) continue;
       const p = Number(it.price) || 0;
       if (it.tr) trTotal += p; else cbTotal += p;
       if (catStats[it.cat]) {
@@ -1618,12 +1829,23 @@
     };
   }
 
-  // ==================== CORE CALCULATIONS ====================
+  // ==================== CORE CALCULATIONS (WITH PC FEES & SIMULATOR SUPPORT) ====================
+  function computePcFinance() {
+    const base = Math.max(0, Number(state.pcPrice) || 0);
+    const inst = Math.max(1, Number(state.pcInstallments) || 1);
+    let feeEur = 0;
+    if (inst > 1 && base > 0) {
+      if (state.pcFeeMode === 'pct') feeEur = Math.round(base * (Math.max(0, Number(state.pcFeeValue) || 0) / 100) * 100) / 100;
+      else if (state.pcFeeMode === 'eur') feeEur = Math.max(0, Number(state.pcFeeValue) || 0);
+    }
+    const total = Math.round((base + feeEur) * 100) / 100;
+    const monthly = Math.round((total / inst) * 100) / 100;
+    return { base, inst, feeEur, total, monthly };
+  }
+
   function computeStartupNet() {
     let netOut = 0;
-    for (const s of state.startupBreakdown) {
-      netOut += s.type === 'in' ? -s.amount : s.amount;
-    }
+    for (const s of state.startupBreakdown) netOut += s.type === 'in' ? -s.amount : s.amount;
     return Math.round(netOut * 100) / 100;
   }
 
@@ -1631,7 +1853,6 @@
     const trCredit = Math.round(state.trValue * state.trDays * 100) / 100;
     const empPct = state.trEmployerPct / 100;
     const trEmployeeCost = Math.round(trCredit * (1 - empPct) * 100) / 100;
-
     const activePlan = computeGroceryPlanForMonth(activeGroceryMonth, trCredit);
 
     let cartCount = 0, cartTr = 0, cartCb = 0;
@@ -1686,30 +1907,30 @@
     };
   }
 
-  function computeModel() {
+  function computeModel(extraSim = null) {
     const g = computeGroceries();
     const fe = state.fixedExpenses;
     const febBridge = computeStartupNet();
+    const pc = computePcFinance();
 
     const baseFixedExclCourses =
       fe.loyer + fe.energie + fe.assurance_hab +
-      fe.repas_ext + fe.transport_commun + fe.telecoms + fe.trajets_trains +
-      fe.mutuelle_sante + fe.loisirs + fe.divers +
+      fe.transport_commun + fe.telecoms +
+      fe.mutuelle_sante + fe.abonnements + fe.divers +
       fe.pret_logement;
 
     const totalFixedDisplay = Math.round((baseFixedExclCourses + g.avgCoursesCb) * 100) / 100;
 
-    const pcInst = Math.max(1, Number(state.pcInstallments) || 4);
-    const pcMonthly = Math.round((state.pcPrice / pcInst) * 100) / 100;
     const pcMonths = [];
     let pcOverflowCount = 0;
-    for (let k = 0; k < pcInst; k++) {
-      const m = state.pcStartMonth + k;
+    for (let k = 0; k < pc.inst; k++) {
+      const m = Number(state.pcStartMonth) + k;
       if (m <= 12) pcMonths.push({ month: m, step: k + 1 });
       else pcOverflowCount++;
     }
 
     let runningBalance = 0;
+    let purePlanBalance = 0; // tracks pure planned balance without real overrides for delta display
     let minBalance = Infinity;
     let minMonthName = '';
     let reserveReachedMonth = null;
@@ -1734,11 +1955,11 @@
         events.push(`Transition fév. (${febBridge > 0 ? '-' : '+'}${fmtEur(Math.abs(febBridge))})`);
         flux -= febBridge;
       }
-      if (m.idx === 4 && state.cautionReturn > 0) {
+      if (m.idx === Number(state.cautionReturnMonth) && state.cautionReturn > 0) {
         events.push(`Caution (+${fmtEur(state.cautionReturn)})`);
         flux += state.cautionReturn;
       }
-      if (m.idx === 5 && state.residencePermit > 0) {
+      if (m.idx === Number(state.residencePermitMonth) && state.residencePermit > 0) {
         events.push(`Frais admin. (-${fmtEur(state.residencePermit)})`);
         flux -= state.residencePermit;
       }
@@ -1748,9 +1969,9 @@
       }
 
       const pcHit = pcMonths.find((p) => p.month === m.idx);
-      if (pcHit && state.pcPrice > 0) {
-        events.push(`PC ${pcHit.step}/${pcInst} (-${fmtEur(pcMonthly)})`);
-        flux -= pcMonthly;
+      if (pcHit && pc.total > 0) {
+        events.push(`PC ${pcHit.step}/${pc.inst} (-${fmtEur(pc.monthly, 'auto')})`);
+        flux -= pc.monthly;
       }
 
       if (m.idx === 11 && state.blackFriday > 0) {
@@ -1765,10 +1986,21 @@
         flux += signed;
       }
 
+      // Optional non-destructive simulator injection
+      if (extraSim && extraSim.amount > 0) {
+        const simInst = Math.max(1, extraSim.inst || 1);
+        const simPerMonth = extraSim.amount / simInst;
+        if (m.idx >= extraSim.month && m.idx < extraSim.month + simInst) {
+          flux -= simPerMonth;
+        }
+      }
+
+      purePlanBalance = Math.round((purePlanBalance + monthSavings + flux) * 100) / 100;
       const projectedEnd = Math.round((runningBalance + monthSavings + flux) * 100) / 100;
       const realRec = state.realMonths[m.idx];
-      const isReal = !!(realRec && realRec.enabled);
+      const isReal = !extraSim && !!(realRec && realRec.enabled);
       const endBalance = isReal ? Number(realRec.balance) : projectedEnd;
+      const deltaVsPlan = isReal ? Math.round((endBalance - purePlanBalance) * 100) / 100 : 0;
       runningBalance = endBalance;
 
       if (endBalance < minBalance) { minBalance = endBalance; minMonthName = m.name; }
@@ -1783,8 +2015,10 @@
         flux: Math.round(flux * 100) / 100,
         savings: monthSavings,
         projectedEnd,
+        purePlanBalance,
         endBalance,
         isReal,
+        deltaVsPlan,
         isPcMonth: !!pcHit
       };
     });
@@ -1793,12 +2027,18 @@
     const avgSavings = Math.round((sumSavings / MONTHS.length) * 100) / 100;
     const savingsRate = avgIncome > 0 ? (avgSavings / avgIncome) * 100 : 0;
 
+    // Weekly discretionary allowance ("Reste à vivre par semaine")
+    // = (active month variable budget CB + TR remaining or planned) / 4.33, plus cash margin
+    const activeRow = rows.find((r) => r.key === activeGroceryMonth) || rows[0];
+    const weeklyCashAllowance = Math.round(((activeRow.monthCoursesCb + fe.divers) / 4.33) * 100) / 100;
+    const weeklyWithTr = Math.round(((activeRow.monthCoursesCb + fe.divers + g.trCredit) / 4.33) * 100) / 100;
+
     return {
-      g, febBridge, avgIncome, totalFixedDisplay, avgSavings, savingsRate,
-      pcInst, pcMonthly, pcOverflowCount,
-      rows,
+      g, pc, febBridge, avgIncome, totalFixedDisplay, avgSavings, savingsRate,
+      pcOverflowCount, rows,
       endBalance: rows[rows.length - 1].endBalance,
-      minBalance, minMonthName, reserveReachedMonth
+      minBalance, minMonthName, reserveReachedMonth,
+      weeklyCashAllowance, weeklyWithTr, activeRow
     };
   }
 
@@ -1807,79 +2047,134 @@
     document.querySelectorAll(`[data-bind="${name}"]`).forEach((el) => { el.textContent = text; });
   }
 
+  function applyThemeAndPalette() {
+    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+    document.documentElement.setAttribute('data-palette', state.palette || 'ocean');
+    document.body.classList.toggle('privacy-mode', !!state.privacyMode);
+    const pBtn = document.getElementById('btnPrivacy');
+    if (pBtn) {
+      pBtn.classList.toggle('btn-active-pill', !!state.privacyMode);
+      pBtn.textContent = state.privacyMode ? '🙈' : '👁️';
+    }
+    document.querySelectorAll('.pal-dot').forEach((d) => {
+      d.classList.toggle('active', d.dataset.pal === (state.palette || 'ocean'));
+    });
+  }
+
   function updateDerivedUI() {
     const m = computeModel();
     const g = m.g;
+    const pc = m.pc;
     const curMObj = MONTHS.find((x) => x.key === activeGroceryMonth) || MONTHS[0];
     const curMLabel = `${curMObj.name} 2027`;
-    const permisMName = MONTHS.find((x) => x.idx === Number(state.permisMonth))?.name || 'Juillet';
+    const permisMName = MONTHS.find((x) => x.idx === Number(state.permisMonth))?.name || 'Septembre';
 
     document.getElementById('appHeaderTitle').textContent = state.profileTitle || 'Pilote Budget 2027';
     document.getElementById('neutralHintBanner').classList.toggle('hidden', !state.isNeutralTemplate);
 
+    // Admin card visibility
+    const adminCard = document.getElementById('adminStepsCard');
+    const restoreAdminBtn = document.getElementById('btnRestoreAdminCard');
+    if (adminCard) adminCard.classList.toggle('hidden', !!state.hideAdminSteps);
+    if (restoreAdminBtn) restoreAdminBtn.classList.toggle('hidden', !state.hideAdminSteps);
+
+    // Sticky KPIs
     setBind('stickySavings', fmtEur(m.avgSavings));
     setBind('stickyTrLeft', fmtEur(g.trRemainingCashier, 'auto'));
     setBind('stickyEndBalance', fmtEur(m.endBalance));
 
-    setBind('kpiSavings', fmtEur(m.avgSavings));
+    // Animated KPI Counters
+    animateNumericBind('kpiSavings', m.avgSavings);
+    animateNumericBind('kpiEndBalance', m.endBalance);
+    animateNumericBind('kpiWeeklyBudget', m.weeklyWithTr);
+    animateNumericBind('kpiPermisTotal', state.permisBudget);
+
     setBind('kpiSavingsRate', `${m.savingsRate.toFixed(1)} % du revenu moyen`);
-    setBind('kpiEndBalance', fmtEur(m.endBalance));
     setBind('kpiMinBalance', `Point bas : ${fmtEur(m.minBalance)} (${m.minMonthName})`);
-    setBind('kpiReserveMonth', m.reserveReachedMonth ? `Atteinte en ${m.reserveReachedMonth}` : 'Non atteinte');
-    setBind('kpiReserveTarget', fmtEur(state.reserveTarget));
-    setBind('kpiPermisTotal', fmtEur(state.permisBudget));
+    setBind('kpiWeeklySub', `${fmtEur(m.weeklyCashAllowance)} CB + TR (${curMObj.short})`);
+    setBind('kpiReserveMonth', m.reserveReachedMonth ? `🛡️ Réserve : ${m.reserveReachedMonth}` : '🛡️ Réserve non atteinte');
     setBind('kpiPermisSub', state.permisBudget > 0 ? `Prévu en ${permisMName} (tout compris)` : 'Non défini');
     setBind('febBridgeTotal', fmtEur(m.febBridge, 'auto'));
+
+    // Upcoming Deadlines Reminder Strip
+    const remBanner = document.getElementById('upcomingRemindersBanner');
+    const nextBig = m.rows.filter((r) => r.events.length > 0).slice(0, 2);
+    if (nextBig.length > 0 && !state.isNeutralTemplate) {
+      remBanner.classList.remove('hidden');
+      const txt = nextBig.map((r) => `<strong>${r.name} :</strong> ${r.events.slice(0, 2).join(', ')}`).join(' · ');
+      document.querySelector('[data-bind="upcomingRemindersText"]').innerHTML = `🔔 <strong>Prochaines échéances —</strong> ${txt}`;
+    } else {
+      remBanner.classList.add('hidden');
+    }
 
     setBind('activeGroceryMonthBadge', curMLabel);
     setBind('journalMonthLabel', curMLabel);
     setBind('chartMonthLabel', curMLabel);
     setBind('listMonthLabel', curMLabel);
 
+    // PC Overflow Alert
     const ovBox = document.getElementById('pcOverflowAlert');
-    if (m.pcOverflowCount > 0 && state.pcPrice > 0) {
+    if (m.pcOverflowCount > 0 && pc.total > 0) {
       ovBox.classList.remove('hidden');
-      setBind('pcOverflowText', `Attention : ${m.pcOverflowCount} mensualité(s) du PC (${fmtEur(m.pcOverflowCount * m.pcMonthly)}) débordent sur 2028.`);
+      setBind('pcOverflowText', `Attention : ${m.pcOverflowCount} mensualité(s) du PC (${fmtEur(m.pcOverflowCount * pc.monthly, 'auto')}) débordent sur 2028.`);
     } else {
       ovBox.classList.add('hidden');
     }
 
+    // Wallet split (handles negative checking cleanly!)
     const w = state.wallet;
     const totalRealW = Math.round((w.checking + w.lep + w.livretA) * 100) / 100;
-    setBind('realLiquiditiesTotal', `Total actuel : ${fmtEur(totalRealW, 'auto')}`);
-    const pctChk = totalRealW > 0 ? (w.checking / totalRealW) * 100 : 0;
-    const pctLep = totalRealW > 0 ? (w.lep / totalRealW) * 100 : 0;
-    const pctLa = totalRealW > 0 ? (w.livretA / totalRealW) * 100 : 0;
-    const placedReal = w.lep + w.livretA;
-    setBind('walletSplitLabel', totalRealW > 0
-      ? `Courant ${Math.round(pctChk)} % · Placé ${Math.round(100 - pctChk)} % (${fmtEur(placedReal, 'auto')})`
-      : 'Renseigne tes soldes actuels pour suivre la répartition'
+    const realEl = document.querySelector('[data-bind="realLiquiditiesTotal"]');
+    if (realEl) {
+      realEl.textContent = `Total net : ${fmtEur(totalRealW, 'auto')}`;
+      realEl.style.color = totalRealW < 0 ? 'var(--red)' : 'var(--green-2)';
+    }
+
+    const odAlert = document.getElementById('overdraftAlert');
+    if (w.checking < 0) {
+      odAlert.classList.remove('hidden');
+      setBind('overdraftAmt', fmtEur(w.checking, 'auto'));
+    } else {
+      odAlert.classList.add('hidden');
+    }
+
+    const posChk = Math.max(0, w.checking);
+    const posSum = posChk + Math.max(0, w.lep) + Math.max(0, w.livretA);
+    const pctChk = posSum > 0 ? (posChk / posSum) * 100 : 0;
+    const pctLep = posSum > 0 ? (Math.max(0, w.lep) / posSum) * 100 : 0;
+    const pctLa = posSum > 0 ? (Math.max(0, w.livretA) / posSum) * 100 : 0;
+    const placedReal = Math.max(0, w.lep) + Math.max(0, w.livretA);
+    setBind('walletSplitLabel', posSum > 0
+      ? `Courant ${fmtEur(w.checking, 'auto')} · Épargne placée ${fmtEur(placedReal, 'auto')}`
+      : (w.checking < 0 ? `Découvert ${fmtEur(w.checking, 'auto')}` : 'Renseigne tes soldes actuels')
     );
-    document.getElementById('walletSplitBar').innerHTML = totalRealW > 0 ? `
-      <div class="prog-fill" style="width:${pctChk}%; background:linear-gradient(90deg,#6366f1,#38bdf8);" title="Compte courant"></div>
+    document.getElementById('walletSplitBar').innerHTML = posSum > 0 ? `
+      <div class="prog-fill" style="width:${pctChk}%; background:var(--accent-grad);" title="Compte courant"></div>
       <div class="prog-fill" style="width:${pctLep}%; background:linear-gradient(90deg,#10b981,#34d399);" title="LEP"></div>
       <div class="prog-fill" style="width:${pctLa}%; background:linear-gradient(90deg,#f59e0b,#fbbf24);" title="Livret A"></div>
-    ` : `<div class="prog-fill" style="width:0%"></div>`;
+    ` : `<div class="prog-fill" style="width:${w.checking < 0 ? 100 : 0}%; background:var(--red);"></div>`;
 
     const reserveCap = Math.min(Math.max(0, m.endBalance), state.reserveTarget);
     const surplusCap = Math.max(0, m.endBalance - state.reserveTarget);
     setBind('envelopeSuggestion', `Cap fin 2027 (${fmtEur(m.endBalance)}) → 🛡️ Réserve sur LEP : ${fmtEur(reserveCap)} · 💳 Excédent libre : ${fmtEur(surplusCap)}`);
 
+    // Budget Tab Totals
     setBind('totalIncomeDisplay', fmtEur(m.avgIncome));
     setBind('totalFixedExpensesDisplay', fmtEur(m.totalFixedDisplay, 'auto'));
     setBind('monthlySavingsDisplay', fmtEur(m.avgSavings));
 
     const coursesInput = document.querySelector('[data-fixed="courses_cb"]');
-    const coursesRange = document.querySelector('[data-fixed-range="courses_cb"]');
-    if (coursesInput && state.groceryBudgetSyncMode !== 'manual') {
-      coursesInput.disabled = true;
-      coursesInput.value = fmtInputVal(g.avgCoursesCb);
-      if (coursesRange) { coursesRange.disabled = true; coursesRange.value = Math.min(600, g.avgCoursesCb); }
-    } else if (coursesInput) {
-      coursesInput.disabled = false;
-      if (coursesRange) coursesRange.disabled = false;
+    const coursesMinus = document.querySelector('[data-step-minus="courses_cb"]');
+    const coursesPlus = document.querySelector('[data-step-plus="courses_cb"]');
+    const isLinked = state.groceryBudgetSyncMode !== 'manual';
+    if (coursesInput) {
+      coursesInput.disabled = isLinked;
+      if (isLinked) coursesInput.value = fmtInputVal(g.avgCoursesCb);
+      if (coursesMinus) coursesMinus.disabled = isLinked;
+      if (coursesPlus) coursesPlus.disabled = isLinked;
     }
 
+    // Live Cart
     const cartBanner = document.getElementById('liveCartBanner');
     if (g.cartCount > 0) {
       cartBanner.classList.remove('hidden');
@@ -1890,7 +2185,7 @@
       const msgEl = document.getElementById('cartLimitMsg');
       if (dailyProjectedTr > 25) {
         cartBanner.classList.add('warn');
-        msgEl.textContent = `⚠️ Plafond 25 €/jour TR dépassé (${fmtEur(dailyProjectedTr, 2)} aujourd'hui) : bascule ${fmtEur(dailyProjectedTr - 25, 2)} en CB.`;
+        msgEl.textContent = `⚠️ Plafond 25 €/jour TR dépassé (${fmtEur(dailyProjectedTr, 2)}) : bascule ${fmtEur(dailyProjectedTr - 25, 2)} en CB.`;
       } else {
         cartBanner.classList.remove('warn');
         msgEl.textContent = `Reste plafond TR du jour : ${fmtEur(25 - dailyProjectedTr, 2)} · Total caddie : ${fmtEur(g.cartTr + g.cartCb, 2)}`;
@@ -1921,18 +2216,27 @@
     }
 
     if (state.groceryBudgetSyncMode === 'journal') {
-      setBind('grocerySyncSummary', `Hybride : chaque mois utilise ses tickets réels, ou sa liste personnalisée (moy. ${fmtEur(g.avgCoursesCb, 'auto')}/mois en CB).`);
+      setBind('grocerySyncSummary', `Hybride : chaque mois utilise ses tickets réels, ou son planning (moy. ${fmtEur(g.avgCoursesCb, 'auto')}/mois CB).`);
     } else if (state.groceryBudgetSyncMode === 'template') {
-      setBind('grocerySyncSummary', `Liste mois par mois active : moyenne de ${fmtEur(g.avgCoursesCb, 'auto')}/mois en CB sur 2027.`);
+      setBind('grocerySyncSummary', `Planning mois par mois actif : moyenne de ${fmtEur(g.avgCoursesCb, 'auto')}/mois en CB.`);
     } else {
       setBind('grocerySyncSummary', `Mode manuel : montant fixe saisi dans Budget mensuel.`);
     }
 
-    const pcStartLabel = MONTHS.find((x) => x.idx === state.pcStartMonth)?.name || 'Avril';
-    setBind('pcSummaryLine', `${m.pcInst}× ${fmtEur(m.pcMonthly, 'auto')}/mois à partir de ${pcStartLabel} · Total : ${fmtEur(state.pcPrice)}`);
-    setBind('goalsSub', `PC ${fmtEur(state.pcPrice)} (${m.pcInst}x) · Permis ${fmtEur(state.permisBudget)} (${permisMName}) · CAF ${state.cafEnabled ? 'active' : 'off'}`);
+    // PC Finance UI
+    const pcStartLabel = MONTHS.find((x) => x.idx === Number(state.pcStartMonth))?.name || 'Avril';
+    const pcFeeRow = document.getElementById('pcFeeRow');
+    const pcFeeValWrap = document.getElementById('pcFeeValWrap');
+    const pcFeeValLabel = document.getElementById('pcFeeValLabel');
+    if (pcFeeRow) pcFeeRow.classList.toggle('hidden', pc.inst <= 1);
+    if (pcFeeValWrap) pcFeeValWrap.classList.toggle('hidden', state.pcFeeMode === 'none');
+    if (pcFeeValLabel) pcFeeValLabel.textContent = state.pcFeeMode === 'pct' ? 'Taux des frais (%)' : 'Montant des frais (€)';
+
+    const feeNote = pc.feeEur > 0 ? ` (dont ${fmtEur(pc.feeEur, 'auto')} de frais)` : ' (sans frais)';
+    setBind('pcSummaryLine', `${pc.inst}× ${fmtEur(pc.monthly, 'auto')}/mois dès ${pcStartLabel} · Total : ${fmtEur(pc.total, 'auto')}${feeNote}`);
+    setBind('goalsSub', `PC ${fmtEur(pc.total, 'auto')} (${pc.inst}x) · Permis ${fmtEur(state.permisBudget)} (${permisMName})`);
     document.querySelectorAll('.pc-inst-btn').forEach((b) => {
-      b.classList.toggle('btn-primary', Number(b.dataset.inst) === m.pcInst);
+      b.classList.toggle('btn-primary', Number(b.dataset.inst) === pc.inst);
     });
 
     renderGoalsProgress(m);
@@ -1945,15 +2249,15 @@
   function renderGoalsProgress(m) {
     const el = document.getElementById('goalsProgress');
     const reservePct = state.reserveTarget > 0 ? Math.min(100, Math.max(0, (m.endBalance / state.reserveTarget) * 100)) : 100;
-    const pcPaid2027 = Math.min(state.pcPrice, (m.pcInst - m.pcOverflowCount) * m.pcMonthly);
-    const pcPct = state.pcPrice > 0 ? Math.min(100, (pcPaid2027 / state.pcPrice) * 100) : 0;
-    const permisMName = MONTHS.find((x) => x.idx === Number(state.permisMonth))?.name || 'Juillet';
+    const pcPaid2027 = Math.min(m.pc.total, (m.pc.inst - m.pcOverflowCount) * m.pc.monthly);
+    const pcPct = m.pc.total > 0 ? Math.min(100, (pcPaid2027 / m.pc.total) * 100) : 0;
+    const permisMName = MONTHS.find((x) => x.idx === Number(state.permisMonth))?.name || 'Septembre';
     const permisPct = state.permisBudget > 0 ? (m.minBalance >= 0 ? 100 : 60) : 0;
     const bfFunded = state.blackFriday > 0 ? (m.minBalance >= 0 ? 100 : 50) : 0;
 
     const goals = [
       { label: `🛡️ Réserve de secours (${fmtEur(state.reserveTarget)})`, sub: m.reserveReachedMonth ? `Atteinte en ${m.reserveReachedMonth}` : 'À renforcer', pct: reservePct, grad: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
-      { label: `💻 Équipement principal (${fmtEur(state.pcPrice)})`, sub: state.pcPrice > 0 ? `${fmtEur(pcPaid2027)} financés en 2027` : 'Non défini', pct: pcPct, grad: 'linear-gradient(90deg, #6366f1, #38bdf8)' },
+      { label: `💻 Équipement PC (${fmtEur(m.pc.total, 'auto')})`, sub: m.pc.total > 0 ? `${fmtEur(pcPaid2027, 'auto')} payés en 2027` : 'Non défini', pct: pcPct, grad: 'var(--accent-grad)' },
       { label: `🚗 Enveloppe Permis B (${fmtEur(state.permisBudget)})`, sub: state.permisBudget > 0 ? `Allouée en 1 fois (${permisMName})` : 'Non défini', pct: permisPct, grad: 'linear-gradient(90deg, #ec4899, #f43f5e)' },
       { label: `🏷️ Budget Novembre (${fmtEur(state.blackFriday)})`, sub: state.blackFriday > 0 ? (m.minBalance >= 0 ? 'Financé sans découvert' : 'Attention découvert') : 'Non défini', pct: bfFunded, grad: 'linear-gradient(90deg, #10b981, #06b6d4)' }
     ];
@@ -1961,8 +2265,8 @@
     el.innerHTML = goals.map((g) => `
       <div class="prog-row">
         <div class="prog-head">
-          <span><strong>${g.label}</strong></span>
-          <span class="muted">${g.sub}</span>
+          <span class="money-val"><strong>${g.label}</strong></span>
+          <span class="muted money-val">${g.sub}</span>
         </div>
         <div class="prog-track">
           <div class="prog-fill" style="width:${g.pct}%; background:${g.grad};"></div>
@@ -1971,7 +2275,7 @@
     `).join('');
   }
 
-  // ==================== CHARTS ====================
+  // ==================== CHARTS (ANIMATED LINE DRAW) ====================
   function renderChart(m) {
     const svg = document.getElementById('trajectorySvg');
     const tooltip = document.getElementById('chartTooltip');
@@ -1988,12 +2292,12 @@
     const xFor = (i) => pad.left + (i / (m.rows.length - 1)) * cw;
     const yFor = (v) => pad.top + ch - ((v - minV) / span) * ch;
 
-    const pcIndices = m.rows.map((r, i) => (r.isPcMonth && state.pcPrice > 0) ? i : -1).filter((i) => i >= 0);
+    const pcIndices = m.rows.map((r, i) => (r.isPcMonth && m.pc.total > 0) ? i : -1).filter((i) => i >= 0);
     let pcBand = '';
     if (pcIndices.length > 0) {
       const x0 = xFor(pcIndices[0]) - 14;
       const x1 = xFor(pcIndices[pcIndices.length - 1]) + 14;
-      pcBand = `<rect x="${Math.max(pad.left, x0)}" y="${pad.top}" width="${Math.min(W - pad.right, x1) - Math.max(pad.left, x0)}" height="${ch}" fill="rgba(99,102,241,0.14)" rx="8" />`;
+      pcBand = `<rect x="${Math.max(pad.left, x0)}" y="${pad.top}" width="${Math.min(W - pad.right, x1) - Math.max(pad.left, x0)}" height="${ch}" fill="var(--primary-soft)" rx="8" />`;
     }
 
     let grid = '';
@@ -2019,44 +2323,50 @@
     ).join('');
 
     const dots = m.rows.map((r, i) => {
-      const fill = r.endBalance < 0 ? '#f43f5e' : (r.isReal ? '#10b981' : '#38bdf8');
+      const fill = r.endBalance < 0 ? '#f43f5e' : (r.isReal ? '#10b981' : 'var(--primary-2)');
       return `<circle cx="${xFor(i)}" cy="${yFor(r.endBalance)}" r="6" fill="${fill}" stroke="var(--card-solid)" stroke-width="2.5" data-pt="${i}" style="cursor:pointer;" />`;
     }).join('');
 
     svg.innerHTML = `
       <defs>
         <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#6366f1" />
-          <stop offset="50%" stop-color="#38bdf8" />
+          <stop offset="0%" stop-color="var(--primary)" />
+          <stop offset="55%" stop-color="var(--primary-2)" />
           <stop offset="100%" stop-color="#10b981" />
         </linearGradient>
         <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#6366f1" stop-opacity="0.34" />
-          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.02" />
+          <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="var(--primary-2)" stop-opacity="0.02" />
         </linearGradient>
       </defs>
       ${pcBand}${grid}${resLine}
       <path d="${areaPath}" fill="url(#areaGrad)" />
-      <path d="${linePath}" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="trajMainPath" d="${linePath}" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line-anim" />
       ${xLabels}${dots}
     `;
+
+    const mainPath = svg.querySelector('#trajMainPath');
+    if (mainPath && mainPath.getTotalLength) {
+      mainPath.style.setProperty('--path-len', Math.ceil(mainPath.getTotalLength()));
+    }
 
     svg.querySelectorAll('circle[data-pt]').forEach((c) => {
       const show = (ev) => {
         const r = m.rows[Number(c.dataset.pt)];
         tooltip.innerHTML = `
           <strong>${r.name} 2027 ${r.isReal ? '(Réel)' : '(Prévu)'}</strong><br/>
-          Courses CB : <span style="color:var(--amber)">${fmtEur(r.monthCoursesCb, 'auto')}</span><br/>
+          Dép. var. CB : <span style="color:var(--amber)">${fmtEur(r.monthCoursesCb, 'auto')}</span><br/>
           Épargne : <span style="color:var(--green-2)">+${fmtEur(r.savings)}</span><br/>
           Flux : <strong>${r.flux >= 0 ? '+' : ''}${fmtEur(r.flux)}</strong><br/>
           Solde fin mois : <strong style="color:var(--primary-2)">${fmtEur(r.endBalance)}</strong>
+          ${r.isReal ? `<br/>Écart plan : <strong style="color:${r.deltaVsPlan >= 0 ? 'var(--green-2)' : 'var(--red)'}">${r.deltaVsPlan >= 0 ? '+' : ''}${fmtEur(r.deltaVsPlan)}</strong>` : ''}
         `;
         tooltip.classList.remove('hidden');
         const box = document.getElementById('chartBox').getBoundingClientRect();
         const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - box.left;
         const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - box.top;
-        tooltip.style.left = `${Math.min(box.width - 180, Math.max(8, cx - 80))}px`;
-        tooltip.style.top = `${Math.max(8, cy - 102)}px`;
+        tooltip.style.left = `${Math.min(box.width - 185, Math.max(8, cx - 80))}px`;
+        tooltip.style.top = `${Math.max(8, cy - 110)}px`;
       };
       c.addEventListener('mouseenter', show);
       c.addEventListener('touchstart', show, { passive: true });
@@ -2070,9 +2380,9 @@
     const fe = state.fixedExpenses;
     const groups = [
       { label: 'Logement & charges', val: fe.loyer + fe.energie + fe.assurance_hab, color: '#6366f1' },
-      { label: 'Courses & sorties (hors TR)', val: m.g.avgCoursesCb + fe.repas_ext, color: '#f59e0b' },
-      { label: 'Transports & télécoms', val: fe.transport_commun + fe.telecoms + fe.trajets_trains, color: '#06b6d4' },
-      { label: 'Santé, loisirs & divers', val: fe.mutuelle_sante + fe.loisirs + fe.divers, color: '#ec4899' },
+      { label: 'Dépenses variables CB', val: m.g.avgCoursesCb, color: '#f59e0b' },
+      { label: 'Transports & télécoms', val: fe.transport_commun + fe.telecoms, color: '#06b6d4' },
+      { label: 'Santé, abos & divers', val: fe.mutuelle_sante + fe.abonnements + fe.divers, color: '#ec4899' },
       { label: 'Prêt logement (0 %)', val: fe.pret_logement, color: '#a855f7' },
       { label: 'Épargne cash', val: Math.max(0, m.avgSavings), color: '#10b981' }
     ];
@@ -2089,7 +2399,7 @@
 
     const segs = groups.filter((x) => x.val > 0).map((x) => {
       const len = (x.val / total) * C;
-      const seg = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${x.color}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 90 90)" />`;
+      const seg = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${x.color}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray 0.5s ease;" />`;
       offset += len;
       return seg;
     }).join('');
@@ -2109,7 +2419,7 @@
             <span class="legend-dot" style="background:${x.color}"></span>
             <span>${x.label}</span>
           </div>
-          <span><strong>${fmtEur(x.val)}</strong> <span class="muted">(${pct}%)</span></span>
+          <span class="money-val"><strong>${fmtEur(x.val)}</strong> <span class="muted">(${pct}%)</span></span>
         </div>
       `;
     }).join('');
@@ -2119,7 +2429,7 @@
     const box = document.getElementById('groceryChartContainer');
     const maxCat = Math.max(1, ...GROCERY_CATEGORIES.map((c) => g.catStats[c.id].total));
     if (g.tplGrandTotal <= 0) {
-      box.innerHTML = '<div class="muted">Aucun article actif pour ce mois. Ajoute un article ou décoche « En stock ».</div>';
+      box.innerHTML = '<div class="muted">Aucun poste actif pour ce mois.</div>';
       return;
     }
     box.innerHTML = GROCERY_CATEGORIES.map((c) => {
@@ -2130,7 +2440,7 @@
         <div>
           <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px;">
             <span>${c.label}</span>
-            <span><strong>${fmtEur(st.total, 'auto')}</strong></span>
+            <span class="money-val"><strong>${fmtEur(st.total, 'auto')}</strong></span>
           </div>
           <div class="prog-track" style="height:8px;">
             <div class="prog-fill" style="width:${trW}%; background:linear-gradient(90deg,#10b981,#34d399);"></div>
@@ -2145,7 +2455,7 @@
   function renderStartupLines() {
     const box = document.getElementById('startupLinesContainer');
     if (!state.startupBreakdown.length) {
-      box.innerHTML = '<div class="muted">Aucune ligne de démarrage. Clique sur « + Ligne » pour détailler février.</div>';
+      box.innerHTML = '<div class="muted">Aucune ligne de démarrage.</div>';
       return;
     }
     box.innerHTML = state.startupBreakdown.map((s) => `
@@ -2173,6 +2483,7 @@
     });
     box.querySelectorAll('[data-st-type]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pushUndoSnapshot('Type ligne février');
         const s = state.startupBreakdown.find((x) => x.id === btn.dataset.stType);
         if (s) { s.type = s.type === 'in' ? 'out' : 'in'; renderStartupLines(); updateDerivedUI(); persistNow(); }
       });
@@ -2180,10 +2491,11 @@
     box.querySelectorAll('[data-st-amt]').forEach((inp) => {
       const s = state.startupBreakdown.find((x) => x.id === inp.dataset.stAmt);
       if (!s) return;
-      wireDecimalInput(inp, () => s.amount, (v) => { s.amount = v; }, updateDerivedUI);
+      wireDecimalInput(inp, () => s.amount, (v) => { s.amount = v; }, updateDerivedUI, false, 'Montant transition fév.');
     });
     box.querySelectorAll('[data-st-del]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pushUndoSnapshot('Suppression ligne février');
         const idx = state.startupBreakdown.findIndex((x) => x.id === btn.dataset.stDel);
         if (idx < 0) return;
         const removed = state.startupBreakdown.splice(idx, 1)[0];
@@ -2196,7 +2508,7 @@
     });
   }
 
-  // ==================== MONTH TABLE & CARDS ====================
+  // ==================== MONTH TABLE & CARDS (WITH PRÉVU VS RÉEL DELTA) ====================
   function renderMonthViews(m) {
     const tbody = document.getElementById('monthTableBody');
     const cards = document.getElementById('monthCardsBody');
@@ -2212,20 +2524,27 @@
       return;
     }
 
+    const deltaBadge = (r) => {
+      if (!r.isReal) return '';
+      const pos = r.deltaVsPlan >= 0;
+      return `<span class="badge ${pos ? 'badge-pos' : 'badge-neg'} money-val">${pos ? '+' : ''}${fmtEur(r.deltaVsPlan)} ${pos ? 'avance' : 'retard'}</span>`;
+    };
+
     tbody.innerHTML = m.rows.map((r) => `
       <tr class="${r.isReal ? 'real-row' : ''}">
-        <td><strong>${r.name}</strong> ${(r.isPcMonth && state.pcPrice > 0) ? '<span class="badge badge-info">PC</span>' : ''}</td>
+        <td><strong>${r.name}</strong> ${(r.isPcMonth && m.pc.total > 0) ? '<span class="badge badge-info">PC</span>' : ''}</td>
         <td class="muted">${r.events.length ? r.events.join(' · ') : '—'}</td>
-        <td class="num" style="color:var(--amber)">${fmtEur(r.monthCoursesCb, 'auto')}</td>
-        <td class="num" style="color:var(--green-2)">+${fmtEur(r.savings)}</td>
-        <td class="num" style="color:${r.flux < 0 ? 'var(--red)' : 'var(--green-2)'}">${r.flux === 0 ? '0 €' : (r.flux > 0 ? '+' : '') + fmtEur(r.flux)}</td>
-        <td class="num"><strong data-m-bal="${r.idx}" style="color:${r.endBalance < 0 ? 'var(--red)' : 'var(--text)'}">${fmtEur(r.endBalance)}</strong></td>
+        <td class="num money-val" style="color:var(--amber)">${fmtEur(r.monthCoursesCb, 'auto')}</td>
+        <td class="num money-val" style="color:var(--green-2)">+${fmtEur(r.savings)}</td>
+        <td class="num money-val" style="color:${r.flux < 0 ? 'var(--red)' : 'var(--green-2)'}">${r.flux === 0 ? '0 €' : (r.flux > 0 ? '+' : '') + fmtEur(r.flux)}</td>
+        <td class="num"><strong class="money-val" data-m-bal="${r.idx}" style="color:${r.endBalance < 0 ? 'var(--red)' : 'var(--text)'}">${fmtEur(r.endBalance)}</strong></td>
         <td>
-          <div style="display:flex; align-items:center; gap:6px;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <input type="checkbox" data-real-toggle="${r.idx}" ${r.isReal ? 'checked' : ''} title="Solde réel constaté" />
             <div class="euro-wrap">
-              <input type="text" inputmode="decimal" class="num-input" style="max-width:86px; padding:4px 20px 4px 6px;" data-real-month="${r.idx}" value="${fmtInputVal(r.endBalance)}" ${r.isReal ? '' : 'disabled'} />
+              <input type="text" inputmode="text" class="num-input" style="max-width:86px; padding:4px 20px 4px 6px;" data-real-month="${r.idx}" value="${fmtInputVal(r.endBalance)}" ${r.isReal ? '' : 'disabled'} />
             </div>
+            ${deltaBadge(r)}
           </div>
         </td>
       </tr>
@@ -2234,12 +2553,12 @@
     cards.innerHTML = m.rows.map((r) => `
       <div class="m-card ${r.isReal ? 'real' : ''}">
         <div class="m-card-head">
-          <div><strong>${r.name} 2027</strong> ${(r.isPcMonth && state.pcPrice > 0) ? '<span class="badge badge-info">PC</span>' : ''}</div>
-          <strong data-mc-bal="${r.idx}" style="font-size:16px; color:${r.endBalance < 0 ? 'var(--red)' : 'var(--primary-2)'}">${fmtEur(r.endBalance)}</strong>
+          <div><strong>${r.name} 2027</strong> ${(r.isPcMonth && m.pc.total > 0) ? '<span class="badge badge-info">PC</span>' : ''} ${deltaBadge(r)}</div>
+          <strong class="money-val" data-mc-bal="${r.idx}" style="font-size:16px; color:${r.endBalance < 0 ? 'var(--red)' : 'var(--primary-2)'}">${fmtEur(r.endBalance)}</strong>
         </div>
         <div class="muted" style="margin-bottom:6px;">${r.events.length ? r.events.join(' · ') : 'Aucun mouvement exceptionnel'}</div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px; flex-wrap:wrap;">
-          <span>Courses CB : <strong style="color:var(--amber)">${fmtEur(r.monthCoursesCb, 'auto')}</strong> · Épargne : <strong style="color:var(--green-2)">+${fmtEur(r.savings)}</strong></span>
+          <span>Dép. CB : <strong class="money-val" style="color:var(--amber)">${fmtEur(r.monthCoursesCb, 'auto')}</strong> · Épargne : <strong class="money-val" style="color:var(--green-2)">+${fmtEur(r.savings)}</strong></span>
           <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
             <input type="checkbox" data-real-toggle="${r.idx}" ${r.isReal ? 'checked' : ''} />
             <span>Réel</span>
@@ -2248,7 +2567,7 @@
         ${r.isReal ? `
           <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <span class="muted">Solde réel constaté :</span>
-            <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" data-real-month="${r.idx}" value="${fmtInputVal(r.endBalance)}" /></div>
+            <div class="euro-wrap"><input type="text" inputmode="text" class="num-input" data-real-month="${r.idx}" value="${fmtInputVal(r.endBalance)}" /></div>
           </div>
         ` : ''}
       </div>
@@ -2256,6 +2575,7 @@
 
     document.querySelectorAll('[data-real-toggle]').forEach((chk) => {
       chk.addEventListener('change', () => {
+        pushUndoSnapshot('Mode réel');
         const idx = Number(chk.dataset.realToggle);
         const row = m.rows.find((x) => x.idx === idx);
         if (!state.realMonths[idx]) state.realMonths[idx] = { enabled: false, balance: row ? row.projectedEnd : 0 };
@@ -2277,45 +2597,60 @@
           if (!state.realMonths[idx]) state.realMonths[idx] = { enabled: true, balance: v };
           state.realMonths[idx].balance = v;
         },
-        updateDerivedUI
+        updateDerivedUI,
+        true,
+        'Solde réel mensuel'
       );
     });
   }
 
-  // ==================== BUILD BUDGET FIELDS ====================
+  // ==================== BUILD BUDGET FIELDS (SWIPE-SAFE STEPPER, NO SLIDERS) ====================
   function buildBudgetFields() {
     const box = document.getElementById('budgetFieldsContainer');
     box.innerHTML = BUDGET_FIELDS_META.map((f) => `
       <div class="budget-field">
-        <div><strong>${f.label}</strong></div>
-        <div class="euro-wrap">
-          <input type="text" inputmode="decimal" class="num-input" data-fixed="${f.key}" aria-label="${f.label}" />
-        </div>
-        <div class="range-line">
-          <input type="range" min="0" max="${f.max}" step="1" data-fixed-range="${f.key}" value="${state.fixedExpenses[f.key]}" />
+        <div style="flex:1; min-width:150px;"><strong>${f.label}</strong></div>
+        <div class="stepper-group">
+          <button type="button" class="step-btn" data-step-minus="${f.key}" aria-label="Diminuer de 5 €">−</button>
+          <div class="euro-wrap">
+            <input type="text" inputmode="decimal" class="num-input" data-fixed="${f.key}" aria-label="${f.label}" />
+          </div>
+          <button type="button" class="step-btn" data-step-plus="${f.key}" aria-label="Augmenter de 5 €">+</button>
         </div>
       </div>
     `).join('');
 
     BUDGET_FIELDS_META.forEach((f) => {
       const inp = box.querySelector(`[data-fixed="${f.key}"]`);
-      const rng = box.querySelector(`[data-fixed-range="${f.key}"]`);
+      const btnM = box.querySelector(`[data-step-minus="${f.key}"]`);
+      const btnP = box.querySelector(`[data-step-plus="${f.key}"]`);
+
       wireDecimalInput(
         inp,
         () => state.fixedExpenses[f.key],
-        (v) => { state.fixedExpenses[f.key] = v; rng.value = Math.min(f.max, v); },
-        updateDerivedUI
+        (v) => { state.fixedExpenses[f.key] = v; },
+        updateDerivedUI,
+        false,
+        `Budget : ${f.label}`
       );
-      rng.addEventListener('input', () => {
-        state.fixedExpenses[f.key] = Number(rng.value);
+      btnM.onclick = () => {
+        pushUndoSnapshot(`-5 € ${f.label}`);
+        state.fixedExpenses[f.key] = Math.max(0, Math.round((state.fixedExpenses[f.key] - 5) * 100) / 100);
         inp.value = fmtInputVal(state.fixedExpenses[f.key]);
         updateDerivedUI();
-        scheduleSave();
-      });
+        persistNow();
+      };
+      btnP.onclick = () => {
+        pushUndoSnapshot(`+5 € ${f.label}`);
+        state.fixedExpenses[f.key] = Math.round((state.fixedExpenses[f.key] + 5) * 100) / 100;
+        inp.value = fmtInputVal(state.fixedExpenses[f.key]);
+        updateDerivedUI();
+        persistNow();
+      };
     });
   }
 
-  // ==================== GROCERIES TAB (MONTH-BY-MONTH + STOCK + ONE-OFFS + CART) ====================
+  // ==================== DÉPENSES & COURSES TAB ====================
   function renderGroceryMonthStrip() {
     const strip = document.getElementById('groceryMonthStrip');
     strip.innerHTML = MONTHS.map((m) => `
@@ -2336,7 +2671,7 @@
 
   function renderGroceryChips() {
     const wrap = document.getElementById('groceryCatChips');
-    const chips = [{ id: 'all', label: 'Toutes (9)' }, ...GROCERY_CATEGORIES];
+    const chips = [{ id: 'all', label: `Toutes (${GROCERY_CATEGORIES.length})` }, ...GROCERY_CATEGORIES];
     wrap.innerHTML = chips.map((c) => `
       <button class="chip ${activeGroceryCat === c.id ? 'active' : ''}" data-gcat="${c.id}">${c.label}</button>
     `).join('');
@@ -2372,7 +2707,7 @@
       return `
         <div class="cat-header">
           <span>${cat.label} <span class="muted">(${items.length})</span></span>
-          <span data-gcat-sum="${cat.id}">${fmtEur(catSum, 'auto')}</span>
+          <span class="money-val" data-gcat-sum="${cat.id}">${fmtEur(catSum, 'auto')}</span>
         </div>
         <div class="item-list">
           ${items.length ? items.map((it) => {
@@ -2381,21 +2716,21 @@
             return `
             <div class="item-card ${chk ? 'checked' : ''} ${sk ? 'skipped' : ''} ${it.inCart && !sk ? 'in-cart' : ''}" data-gid="${it.id}">
               <div class="item-top">
-                <input type="checkbox" data-g-chk="${it.id}" ${chk ? 'checked' : ''} title="Acheté ce mois-ci" />
+                <input type="checkbox" data-g-chk="${it.id}" ${chk ? 'checked' : ''} title="Payé / acheté ce mois-ci" />
                 <input type="text" class="item-name" data-g-name="${it.id}" value="${escapeHtml(it.name)}" />
-                ${it.onlyMonth ? '<span class="badge badge-once" title="Uniquement ce mois-ci">Ce mois</span>' : ''}
+                ${it.onlyMonth ? '<span class="badge badge-once">Ce mois</span>' : ''}
                 <button class="btn-xs btn-danger" data-g-del="${it.id}" title="Supprimer">✕</button>
               </div>
               <div class="item-bottom">
                 <div class="item-bottom-left">
-                  <input type="text" data-g-qty="${it.id}" value="${escapeHtml(it.qty || '')}" placeholder="Qté" style="padding:4px 7px; font-size:12px; max-width:102px;" />
+                  <input type="text" data-g-qty="${it.id}" value="${escapeHtml(it.qty || '')}" placeholder="Qté" style="padding:4px 7px; font-size:12px; max-width:98px;" />
                   <button class="badge ${it.tr ? 'badge-tr' : 'badge-cb'}" data-g-tr="${it.id}" title="Basculer TR / CB">
                     ${it.tr ? '🎟️ TR' : '💳 CB'}
                   </button>
-                  <button class="badge badge-stock ${sk ? 'on' : ''}" data-g-skip="${it.id}" title="Encore en stock ce mois-ci (0 €)">
-                    ${sk ? '📦 En stock (0 €)' : '📦 En stock ?'}
+                  <button class="badge badge-stock ${sk ? 'on' : ''}" data-g-skip="${it.id}" title="En stock / Pas ce mois-ci (0 €)">
+                    ${sk ? '📦 Ignoré (0 €)' : '📦 Pas ce mois'}
                   </button>
-                  ${!sk ? `<button class="badge badge-cart ${it.inCart ? 'on' : ''}" data-g-cart="${it.id}" title="Mettre dans le caddie en direct">
+                  ${!sk ? `<button class="badge badge-cart ${it.inCart ? 'on' : ''}" data-g-cart="${it.id}">
                     ${it.inCart ? '🛒 Caddie ✓' : '+ 🛒 Caddie'}
                   </button>` : ''}
                 </div>
@@ -2407,13 +2742,14 @@
               </div>
             </div>
           `;
-          }).join('') : '<div class="muted" style="padding:4px 8px;">Aucun article affiché.</div>'}
+          }).join('') : '<div class="muted" style="padding:4px 8px;">Aucun poste affiché.</div>'}
         </div>
       `;
-    }).join('') || '<div class="muted" style="padding:8px;">Aucun article ne correspond à ta recherche.</div>';
+    }).join('') || '<div class="muted" style="padding:8px;">Aucun élément ne correspond à ta recherche.</div>';
 
     container.querySelectorAll('[data-g-chk]').forEach((chk) => {
       chk.addEventListener('change', () => {
+        pushUndoSnapshot('Case cochée');
         const ms = getMonthGroceryState(ym);
         if (chk.checked) ms.checked[chk.dataset.gChk] = true;
         else delete ms.checked[chk.dataset.gChk];
@@ -2425,11 +2761,11 @@
 
     container.querySelectorAll('[data-g-skip]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pushUndoSnapshot('Stock / Ignorer mois');
         const id = btn.dataset.gSkip;
         const ms = getMonthGroceryState(ym);
-        if (ms.skipped[id]) {
-          delete ms.skipped[id];
-        } else {
+        if (ms.skipped[id]) delete ms.skipped[id];
+        else {
           ms.skipped[id] = true;
           const it = state.groceryItems.find((x) => x.id === id);
           if (it) it.inCart = false;
@@ -2460,16 +2796,15 @@
         if (it) { it.name = inp.value; scheduleSave(); }
       });
     });
-
     container.querySelectorAll('[data-g-qty]').forEach((inp) => {
       inp.addEventListener('input', () => {
         const it = state.groceryItems.find((x) => x.id === inp.dataset.gQty);
         if (it) { it.qty = inp.value; scheduleSave(); }
       });
     });
-
     container.querySelectorAll('[data-g-tr]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pushUndoSnapshot('Basculer TR/CB');
         const it = state.groceryItems.find((x) => x.id === btn.dataset.gTr);
         if (it) {
           it.tr = !it.tr;
@@ -2480,7 +2815,6 @@
         }
       });
     });
-
     container.querySelectorAll('[data-g-price]').forEach((inp) => {
       const it = state.groceryItems.find((x) => x.id === inp.dataset.gPrice);
       if (!it) return;
@@ -2497,23 +2831,21 @@
             sumEl.textContent = fmtEur(s, 'auto');
           }
         },
-        updateDerivedUI
+        updateDerivedUI,
+        false,
+        `Prix : ${it.name}`
       );
     });
-
     container.querySelectorAll('[data-g-del]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pushUndoSnapshot('Suppression article');
         const idx = state.groceryItems.findIndex((x) => x.id === btn.dataset.gDel);
         if (idx < 0) return;
         const removed = state.groceryItems.splice(idx, 1)[0];
-        renderGroceryList();
-        updateDerivedUI();
-        persistNow();
+        renderGroceryList(); updateDerivedUI(); persistNow();
         showToast(`« ${removed.name} » supprimé`, () => {
           state.groceryItems.splice(idx, 0, removed);
-          renderGroceryList();
-          updateDerivedUI();
-          persistNow();
+          renderGroceryList(); updateDerivedUI(); persistNow();
         });
       });
     });
@@ -2533,38 +2865,32 @@
 
     openItemModal('✅ Valider le passage en caisse', `
       <div class="muted">${cartItems.length} article(s) dans ton caddie · Total estimé : <strong>${fmtEur(g.cartTr + g.cartCb, 2)}</strong></div>
-      ${overflowToCb > 0 ? `<div class="alert-banner" style="margin:0;"><span>⚠️ Plafond 25 €/jour TR appliqué : ${fmtEur(overflowToCb, 2)} basculés automatiquement en CB.</span></div>` : ''}
+      ${overflowToCb > 0 ? `<div class="alert-banner" style="margin:0;"><span>⚠️ Plafond 25 €/jour TR appliqué : ${fmtEur(overflowToCb, 2)} basculés en CB.</span></div>` : ''}
       <div class="form-2col">
         <div class="form-row"><label>Date</label><input type="date" id="chkDate" value="${defaultDate}" /></div>
-        <div class="form-row"><label>Enseigne</label><input type="text" id="chkStore" placeholder="Lidl, Carrefour, Auchan…" /></div>
+        <div class="form-row"><label>Enseigne</label><input type="text" id="chkStore" placeholder="Lidl, Carrefour…" /></div>
       </div>
       <div class="form-2col">
         <div class="form-row"><label>Montant réel Carte TR</label><div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="chkTr" style="max-width:100%" value="${fmtInputVal(suggestedTr)}" /></div></div>
         <div class="form-row"><label>Montant réel CB</label><div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="chkCb" style="max-width:100%" value="${fmtInputVal(suggestedCb)}" /></div></div>
       </div>
       <div class="form-row"><label>Note</label><input type="text" id="chkNote" value="${escapeHtml(summaryNames)}" /></div>
-      <button class="btn-primary" id="chkConfirmBtn">Enregistrer dans le journal & cocher les articles</button>
+      <button class="btn-primary" id="chkConfirmBtn">Enregistrer & cocher les articles</button>
     `, () => {
       document.getElementById('chkConfirmBtn').onclick = () => {
-        const tr = Math.max(0, parseDec(document.getElementById('chkTr').value));
-        const cb = Math.max(0, parseDec(document.getElementById('chkCb').value));
+        pushUndoSnapshot('Validation caisse');
+        const tr = parseDec(document.getElementById('chkTr').value);
+        const cb = parseDec(document.getElementById('chkCb').value);
         const date = document.getElementById('chkDate').value || defaultDate;
         state.cashierJournal.push({
-          id: 'j_' + Date.now(),
-          date,
-          store: document.getElementById('chkStore').value.trim() || 'Supermarché',
-          tr, cb,
-          note: document.getElementById('chkNote').value.trim()
+          id: 'j_' + Date.now(), date,
+          store: document.getElementById('chkStore').value.trim() || 'Courses',
+          tr, cb, note: document.getElementById('chkNote').value.trim()
         });
         const ms = getMonthGroceryState(ym);
         cartItems.forEach((it) => { ms.checked[it.id] = true; it.inCart = false; });
-        closeItemModal();
-        renderJournalList();
-        renderGroceryList();
-        updateDerivedUI();
-        persistNow();
-        fireConfetti();
-        showToast('Passage en caisse validé !');
+        closeItemModal(); renderJournalList(); renderGroceryList(); updateDerivedUI(); persistNow();
+        fireConfetti(); showToast('Passage en caisse validé !');
       };
     });
   }
@@ -2576,19 +2902,19 @@
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     if (!list.length) {
-      box.innerHTML = `<div class="muted" style="padding:8px;">Aucun passage en caisse enregistré pour ce mois.</div>`;
+      box.innerHTML = `<div class="muted" style="padding:8px;">Aucune dépense enregistrée dans le journal pour ce mois.</div>`;
       return;
     }
 
     box.innerHTML = list.map((e) => `
       <div class="simple-row">
         <div style="min-width:0; flex:1;">
-          <strong>${escapeHtml(e.store || 'Courses')} <span class="muted">· ${e.date}</span></strong>
+          <strong>${escapeHtml(e.store || 'Dépense')} <span class="muted">· ${e.date}</span></strong>
           ${e.note ? `<div class="muted">${escapeHtml(e.note)}</div>` : ''}
         </div>
         <div style="text-align:right; font-size:12.5px; white-space:nowrap;">
-          ${e.tr > 0 ? `<div style="color:var(--green-2)"><strong>TR : ${fmtEur(e.tr, 2)}</strong></div>` : ''}
-          ${e.cb > 0 ? `<div style="color:var(--amber)"><strong>CB : ${fmtEur(e.cb, 2)}</strong></div>` : ''}
+          ${e.tr > 0 ? `<div class="money-val" style="color:var(--green-2)"><strong>TR : ${fmtEur(e.tr, 2)}</strong></div>` : ''}
+          ${e.cb > 0 ? `<div class="money-val" style="color:var(--amber)"><strong>CB : ${fmtEur(e.cb, 2)}</strong></div>` : ''}
         </div>
         <button class="btn-xs btn-danger" data-j-del="${e.id}" title="Supprimer">✕</button>
       </div>
@@ -2596,17 +2922,14 @@
 
     box.querySelectorAll('[data-j-del]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pushUndoSnapshot('Suppression ticket');
         const idx = state.cashierJournal.findIndex((x) => x.id === btn.dataset.jDel);
         if (idx < 0) return;
         const removed = state.cashierJournal.splice(idx, 1)[0];
-        renderJournalList();
-        updateDerivedUI();
-        persistNow();
+        renderJournalList(); updateDerivedUI(); persistNow();
         showToast('Ticket supprimé', () => {
           state.cashierJournal.splice(idx, 0, removed);
-          renderJournalList();
-          updateDerivedUI();
-          persistNow();
+          renderJournalList(); updateDerivedUI(); persistNow();
         });
       });
     });
@@ -2625,7 +2948,7 @@
         <div class="simple-row">
           <div><strong>${escapeHtml(e.label)}</strong> <span class="muted">· ${mName}</span></div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <strong style="color:${e.type === 'in' ? 'var(--green-2)' : 'var(--red)'}">${e.type === 'in' ? '+' : '-'}${fmtEur(e.amount)}</strong>
+            <strong class="money-val" style="color:${e.type === 'in' ? 'var(--green-2)' : 'var(--red)'}">${e.type === 'in' ? '+' : '-'}${fmtEur(e.amount)}</strong>
             <button class="btn-xs btn-danger" data-ce-del="${e.id}">✕</button>
           </div>
         </div>
@@ -2633,6 +2956,7 @@
     }).join('');
     box.querySelectorAll('[data-ce-del]').forEach((b) => {
       b.addEventListener('click', () => {
+        pushUndoSnapshot('Suppression mouvement');
         const idx = state.customEvents.findIndex((x) => x.id === b.dataset.ceDel);
         if (idx < 0) return;
         const removed = state.customEvents.splice(idx, 1)[0];
@@ -2648,7 +2972,7 @@
   function renderAdminSteps() {
     const box = document.getElementById('adminStepsList');
     if (!state.adminSteps.length) {
-      box.innerHTML = '<div class="muted">Aucune démarche enregistrée. Clique sur « + Étape » ou importe ton profil JSON.</div>';
+      box.innerHTML = '<div class="muted">Aucune démarche enregistrée.</div>';
       return;
     }
     box.innerHTML = state.adminSteps.map((s) => `
@@ -2662,7 +2986,8 @@
     `).join('');
 
     box.querySelectorAll('[data-adm]').forEach((chk) => {
-      chk.addEventListener('change', (ev) => {
+      chk.addEventListener('change', () => {
+        pushUndoSnapshot('Démarche cochée');
         const s = state.adminSteps.find((x) => x.id === chk.dataset.adm);
         if (s) {
           s.done = chk.checked;
@@ -2677,6 +3002,7 @@
     });
     box.querySelectorAll('[data-adm-del]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pushUndoSnapshot('Suppression démarche');
         const idx = state.adminSteps.findIndex((x) => x.id === btn.dataset.admDel);
         if (idx < 0) return;
         const removed = state.adminSteps.splice(idx, 1)[0];
@@ -2687,6 +3013,43 @@
         });
       });
     });
+  }
+
+  // ==================== SIMULATOR ("EST-CE QUE JE PEUX ACHETER ÇA ?") ====================
+  function updateSimulatorResult() {
+    const amt = parseDec(document.getElementById('simAmount').value);
+    const month = Number(document.getElementById('simMonth').value) || 4;
+    const inst = Number(document.getElementById('simInst').value) || 1;
+    const box = document.getElementById('simResultBox');
+
+    if (amt <= 0) {
+      box.className = 'sim-verdict';
+      box.innerHTML = 'Saisis un montant pour lancer la simulation.';
+      return;
+    }
+
+    const base = computeModel();
+    const sim = computeModel({ amount: amt, month, inst });
+    const mName = MONTHS.find((x) => x.idx === month)?.name || '';
+
+    let cls = 'ok', icon = '🟢', title = 'Feu vert : cet achat passe sans problème !';
+    if (sim.minBalance < 0) {
+      cls = 'no'; icon = '🔴';
+      title = `Feu rouge : cet achat te met en négatif (${fmtEur(sim.minBalance)} en ${sim.minMonthName}).`;
+    } else if (sim.endBalance < state.reserveTarget || sim.minBalance < 200) {
+      cls = 'warn'; icon = '🟠';
+      title = `Feu orange : ça passe sans découvert, mais la marge devient serrée.`;
+    }
+
+    box.className = `sim-verdict ${cls}`;
+    box.innerHTML = `
+      <div style="font-size:14.5px; margin-bottom:6px;">${icon} ${title}</div>
+      <div class="muted" style="color:var(--text); opacity:0.9;">
+        • Achat simulé : <strong>${fmtEur(amt)}</strong> en ${mName} (${inst}x)<br/>
+        • Point bas 2027 : ${fmtEur(base.minBalance)} → <strong>${fmtEur(sim.minBalance)}</strong> (${sim.minMonthName})<br/>
+        • Solde fin 2027 : ${fmtEur(base.endBalance)} → <strong>${fmtEur(sim.endBalance)}</strong>
+      </div>
+    `;
   }
 
   // ==================== MODALS ====================
@@ -2700,8 +3063,8 @@
 
   function openAddGroceryModal() {
     const curMObj = MONTHS.find((x) => x.key === activeGroceryMonth) || MONTHS[0];
-    openItemModal('🛒 Nouvel article / achat divers', `
-      <div class="form-row"><label>Nom de l'article ou de l'achat</label><input type="text" id="mGName" placeholder="Ex : Poulet, Multiprise, Casque vélo…" /></div>
+    openItemModal('🛒 Nouvel article / dépense', `
+      <div class="form-row"><label>Nom</label><input type="text" id="mGName" placeholder="Ex : Poulet, Resto, Billet train, Casque…" /></div>
       <div class="form-2col">
         <div class="form-row"><label>Catégorie</label><select id="mGCat">${GROCERY_CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === (activeGroceryCat === 'all' ? 'autres' : activeGroceryCat) ? 'selected' : ''}>${c.label}</option>`).join('')}</select></div>
         <div class="form-row"><label>Quantité / Note</label><input type="text" id="mGQty" placeholder="Ex : 1 kg, x1…" /></div>
@@ -2713,8 +3076,8 @@
       <div class="form-row">
         <label>Fréquence</label>
         <select id="mGScope">
-          <option value="once">Uniquement en ${curMObj.name} 2027 (achat ponctuel)</option>
-          <option value="all">Tous les mois (liste type récurrente)</option>
+          <option value="once">Uniquement en ${curMObj.name} 2027 (ponctuel)</option>
+          <option value="all">Tous les mois (récurrent)</option>
         </select>
       </div>
       <button class="btn-primary" id="mGSave">Ajouter</button>
@@ -2725,35 +3088,31 @@
       const syncDefaults = () => {
         const c = GROCERY_CATEGORIES.find((x) => x.id === catSel.value);
         if (c) trSel.value = c.defaultTr ? '1' : '0';
-        scopeSel.value = catSel.value === 'autres' ? 'once' : 'all';
+        scopeSel.value = (catSel.value === 'autres' || catSel.value === 'sorties_loisirs') ? 'once' : 'all';
       };
       syncDefaults();
       catSel.addEventListener('change', syncDefaults);
       document.getElementById('mGSave').onclick = () => {
         const name = document.getElementById('mGName').value.trim();
         if (!name) return;
+        pushUndoSnapshot(`Ajout ${name}`);
         state.groceryItems.push({
-          id: 'g_' + Date.now(),
-          cat: catSel.value,
-          name,
+          id: 'g_' + Date.now(), cat: catSel.value, name,
           qty: document.getElementById('mGQty').value.trim(),
-          price: Math.max(0, parseDec(document.getElementById('mGPrice').value)),
+          price: parseDec(document.getElementById('mGPrice').value),
           tr: trSel.value === '1',
           onlyMonth: scopeSel.value === 'once' ? activeGroceryMonth : null,
           inCart: false
         });
-        closeItemModal();
-        renderGroceryList();
-        updateDerivedUI();
-        persistNow();
-        showToast('Article ajouté !');
+        closeItemModal(); renderGroceryList(); updateDerivedUI(); persistNow();
+        showToast('Élément ajouté !');
       };
     });
   }
 
   function openAddCustomEventModal() {
     openItemModal('➕ Mouvement exceptionnel', `
-      <div class="form-row"><label>Libellé</label><input type="text" id="mELabel" placeholder="Ex : Prime, Cadeau, Billet train…" /></div>
+      <div class="form-row"><label>Libellé</label><input type="text" id="mELabel" placeholder="Ex : Prime, Cadeau, Vente…" /></div>
       <div class="form-2col">
         <div class="form-row"><label>Type</label><select id="mEType"><option value="out">Dépense (-)</option><option value="in">Entrée (+)</option></select></div>
         <div class="form-row"><label>Mois</label><select id="mEMonth">${MONTHS.map((m) => `<option value="${m.idx}">${m.name}</option>`).join('')}</select></div>
@@ -2764,17 +3123,14 @@
       document.getElementById('mESave').onclick = () => {
         const label = document.getElementById('mELabel').value.trim();
         if (!label) return;
+        pushUndoSnapshot(`Mouvement ${label}`);
         state.customEvents.push({
-          id: 'e_' + Date.now(),
-          label,
+          id: 'e_' + Date.now(), label,
           type: document.getElementById('mEType').value,
           month: Number(document.getElementById('mEMonth').value),
-          amount: Math.max(0, parseDec(document.getElementById('mEAmount').value))
+          amount: parseDec(document.getElementById('mEAmount').value)
         });
-        closeItemModal();
-        renderCustomEvents();
-        updateDerivedUI();
-        persistNow();
+        closeItemModal(); renderCustomEvents(); updateDerivedUI(); persistNow();
         showToast('Mouvement ajouté');
       };
     });
@@ -2782,28 +3138,23 @@
 
   function openAddAdminStepModal() {
     openItemModal('✅ Nouvelle démarche', `
-      <div class="form-row"><label>Description de l'étape</label><input type="text" id="mAText" placeholder="Ex : Ouvrir un LEP, Contacter assurance…" /></div>
+      <div class="form-row"><label>Description</label><input type="text" id="mAText" placeholder="Ex : Ouvrir un LEP, Contacter assurance…" /></div>
       <button class="btn-primary" id="mASave">Ajouter</button>
     `, () => {
       document.getElementById('mASave').onclick = () => {
         const text = document.getElementById('mAText').value.trim();
         if (!text) return;
+        pushUndoSnapshot('Nouvelle démarche');
         state.adminSteps.push({ id: 'a_' + Date.now(), text, done: false });
-        closeItemModal();
-        renderAdminSteps();
-        persistNow();
+        closeItemModal(); renderAdminSteps(); persistNow();
         showToast('Démarche ajoutée');
       };
     });
   }
 
   // ==================== PRIVATE GITHUB GIST SYNC ====================
-  function loadGistCfg() {
-    try { return JSON.parse(localStorage.getItem(GIST_CFG_KEY) || '{}'); } catch (_) { return {}; }
-  }
-  function saveGistCfg(cfg) {
-    try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
-  }
+  function loadGistCfg() { try { return JSON.parse(localStorage.getItem(GIST_CFG_KEY) || '{}'); } catch (_) { return {}; } }
+  function saveGistCfg(cfg) { try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg)); } catch (_) {} }
 
   async function gistPush() {
     const token = document.getElementById('gistToken').value.trim();
@@ -2820,11 +3171,7 @@
       const url = gistId ? `https://api.github.com/gists/${encodeURIComponent(gistId)}` : 'https://api.github.com/gists';
       const res = await fetch(url, {
         method: gistId ? 'PATCH' : 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2833,10 +3180,9 @@
       document.getElementById('gistId').value = gistId;
       saveGistCfg({ token, gistId, lastSync: new Date().toLocaleString('fr-FR') });
       status.textContent = `Synchronisé (envoi) · ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
-      fireConfetti();
-      showToast('Sauvegardé sur ton Gist privé !');
+      fireConfetti(); showToast('Sauvegardé sur ton Gist privé !');
     } catch (err) {
-      status.textContent = `Erreur Gist (${err.message}). Vérifie le token ou la connexion.`;
+      status.textContent = `Erreur Gist (${err.message}).`;
     }
   }
 
@@ -2844,7 +3190,7 @@
     const token = document.getElementById('gistToken').value.trim();
     const gistId = document.getElementById('gistId').value.trim();
     const status = document.getElementById('gistStatusText');
-    if (!token || !gistId) { status.textContent = 'Token + Gist ID requis pour récupérer.'; return; }
+    if (!token || !gistId) { status.textContent = 'Token + Gist ID requis.'; return; }
     status.textContent = 'Récupération en cours…';
     try {
       const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
@@ -2856,18 +3202,16 @@
       if (!file || !file.content) throw new Error('Fichier introuvable');
       state = mergeWithDefaults(JSON.parse(file.content));
       saveGistCfg({ token, gistId, lastSync: new Date().toLocaleString('fr-FR') });
-      persistNow();
-      location.reload();
+      persistNow(); location.reload();
     } catch (err) {
       status.textContent = `Erreur Gist (${err.message}).`;
     }
   }
 
-  // ==================== HELPERS & TOAST WITH UNDO ====================
+  // ==================== HELPERS & TOAST ====================
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
-
   let toastTimer = null;
   function showToast(msg, undoFn = null) {
     const t = document.getElementById('toast');
@@ -2878,10 +3222,7 @@
     btn.classList.toggle('hidden', !undoFn);
     t.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      t.classList.add('hidden');
-      lastUndoFn = null;
-    }, undoFn ? 6000 : 2800);
+    toastTimer = setTimeout(() => { t.classList.add('hidden'); lastUndoFn = null; }, undoFn ? 6000 : 2800);
   }
 
   function switchTab(tab) {
@@ -2891,15 +3232,63 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function refreshEntireUI() {
+    applyThemeAndPalette();
+    document.querySelectorAll('[data-field]').forEach((inp) => { inp.value = fmtInputVal(state[inp.dataset.field]); });
+    document.querySelectorAll('[data-wallet]').forEach((inp) => {
+      const v = state.wallet[inp.dataset.wallet];
+      inp.value = fmtInputVal(v);
+      inp.classList.toggle('neg-val', inp.dataset.allowNeg === '1' && v < 0);
+    });
+    document.querySelectorAll('[data-cafq]').forEach((inp) => { inp.value = fmtInputVal(state.cafQuarters[inp.dataset.cafq]); inp.disabled = !state.cafEnabled; });
+    document.getElementById('cafEnabled').checked = !!state.cafEnabled;
+    document.getElementById('trEmployerPct').value = String(state.trEmployerPct);
+    document.getElementById('groceryBudgetSyncMode').value = state.groceryBudgetSyncMode;
+    document.getElementById('pcStartMonth').value = String(state.pcStartMonth);
+    document.getElementById('pcFeeMode').value = state.pcFeeMode || 'none';
+    document.getElementById('permisMonth').value = String(state.permisMonth);
+    document.getElementById('cautionReturnMonth').value = String(state.cautionReturnMonth);
+    document.getElementById('residencePermitMonth').value = String(state.residencePermitMonth);
+    document.getElementById('profileTitleInput').value = state.profileTitle || 'Pilote Budget 2027';
+    BUDGET_FIELDS_META.forEach((f) => {
+      const inp = document.querySelector(`[data-fixed="${f.key}"]`);
+      if (inp) inp.value = fmtInputVal(state.fixedExpenses[f.key]);
+    });
+    renderStartupLines();
+    renderGroceryMonthStrip();
+    renderGroceryChips();
+    renderGroceryList();
+    renderJournalList();
+    renderCustomEvents();
+    renderAdminSteps();
+    updateDerivedUI();
+  }
+
   // ==================== WIRE STATIC CONTROLS ====================
   function wireGlobalControls() {
+    document.getElementById('btnGlobalUndo').onclick = performGlobalUndo;
+
+    document.getElementById('btnPrivacy').onclick = () => {
+      state.privacyMode = !state.privacyMode;
+      applyThemeAndPalette();
+      persistNow();
+      showToast(state.privacyMode ? '🙈 Mode Discrétion activé' : '👁️ Montants visibles');
+    };
+
+    document.querySelectorAll('.pal-dot').forEach((d) => {
+      d.onclick = () => {
+        state.palette = d.dataset.pal;
+        applyThemeAndPalette();
+        updateDerivedUI();
+        persistNow();
+      };
+    });
+
     document.getElementById('toastUndoBtn').onclick = () => {
       if (lastUndoFn) {
-        const fn = lastUndoFn;
-        lastUndoFn = null;
+        const fn = lastUndoFn; lastUndoFn = null;
         document.getElementById('toast').classList.add('hidden');
-        fn();
-        showToast('Action annulée');
+        fn(); showToast('Action annulée');
       }
     };
 
@@ -2907,38 +3296,33 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
     document.getElementById('btnTheme').onclick = () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', state.theme);
-      persistNow();
+      applyThemeAndPalette(); persistNow();
     };
 
     document.querySelectorAll('[data-field]').forEach((inp) => {
       const k = inp.dataset.field;
-      wireDecimalInput(inp, () => state[k], (v) => { state[k] = v; }, updateDerivedUI);
+      wireDecimalInput(inp, () => state[k], (v) => { state[k] = v; }, updateDerivedUI, false, `Champ ${k}`);
     });
 
     document.querySelectorAll('[data-wallet]').forEach((inp) => {
       const k = inp.dataset.wallet;
-      wireDecimalInput(inp, () => state.wallet[k], (v) => { state.wallet[k] = v; }, updateDerivedUI);
+      const allowNeg = inp.dataset.allowNeg === '1';
+      wireDecimalInput(inp, () => state.wallet[k], (v) => { state.wallet[k] = v; }, updateDerivedUI, allowNeg, `Solde ${k}`);
     });
 
     const cafChk = document.getElementById('cafEnabled');
     cafChk.checked = !!state.cafEnabled;
-    const syncCafDisabled = () => {
-      document.querySelectorAll('[data-cafq]').forEach((i) => { i.disabled = !state.cafEnabled; });
-    };
+    const syncCafDisabled = () => { document.querySelectorAll('[data-cafq]').forEach((i) => { i.disabled = !state.cafEnabled; }); };
     document.querySelectorAll('[data-cafq]').forEach((inp) => {
       const q = inp.dataset.cafq;
-      wireDecimalInput(inp, () => state.cafQuarters[q], (v) => { state.cafQuarters[q] = v; }, updateDerivedUI);
+      wireDecimalInput(inp, () => state.cafQuarters[q], (v) => { state.cafQuarters[q] = v; }, updateDerivedUI, false, `CAF ${q}`);
     });
     syncCafDisabled();
     cafChk.onchange = () => {
-      state.cafEnabled = cafChk.checked;
-      syncCafDisabled();
-      updateDerivedUI();
-      persistNow();
+      pushUndoSnapshot('Activation CAF');
+      state.cafEnabled = cafChk.checked; syncCafDisabled(); updateDerivedUI(); persistNow();
     };
 
     const profInp = document.getElementById('profileTitleInput');
@@ -2951,42 +3335,103 @@
 
     const trPctSel = document.getElementById('trEmployerPct');
     trPctSel.value = String(state.trEmployerPct);
-    trPctSel.onchange = () => { state.trEmployerPct = Number(trPctSel.value); updateDerivedUI(); persistNow(); };
+    trPctSel.onchange = () => { pushUndoSnapshot('Part TR'); state.trEmployerPct = Number(trPctSel.value); updateDerivedUI(); persistNow(); };
 
     const syncSel = document.getElementById('groceryBudgetSyncMode');
     syncSel.value = state.groceryBudgetSyncMode;
-    syncSel.onchange = () => { state.groceryBudgetSyncMode = syncSel.value; updateDerivedUI(); persistNow(); };
+    syncSel.onchange = () => { pushUndoSnapshot('Mode synchro courses'); state.groceryBudgetSyncMode = syncSel.value; updateDerivedUI(); persistNow(); };
 
     document.getElementById('btnAddStartupLine').onclick = () => {
+      pushUndoSnapshot('Ajout ligne février');
       state.startupBreakdown.push({ id: 'st_' + Date.now(), label: 'Nouvelle ligne', amount: 0, type: 'out' });
       renderStartupLines(); updateDerivedUI(); persistNow();
     };
 
+    // Month dropdowns (PC, Permis, Caution, Frais admin, Simulator)
+    const monthOpts = MONTHS.map((m) => `<option value="${m.idx}">${m.name}</option>`).join('');
     const pcMonthSel = document.getElementById('pcStartMonth');
-    pcMonthSel.innerHTML = MONTHS.map((m) => `<option value="${m.idx}">${m.name}</option>`).join('');
-    pcMonthSel.value = String(state.pcStartMonth);
-    pcMonthSel.onchange = () => { state.pcStartMonth = Number(pcMonthSel.value); updateDerivedUI(); persistNow(); };
+    pcMonthSel.innerHTML = monthOpts; pcMonthSel.value = String(state.pcStartMonth);
+    pcMonthSel.onchange = () => { pushUndoSnapshot('Mois PC'); state.pcStartMonth = Number(pcMonthSel.value); updateDerivedUI(); persistNow(); };
 
     const permisMonthSel = document.getElementById('permisMonth');
-    permisMonthSel.innerHTML = MONTHS.map((m) => `<option value="${m.idx}">${m.name}</option>`).join('');
-    permisMonthSel.value = String(state.permisMonth);
-    permisMonthSel.onchange = () => { state.permisMonth = Number(permisMonthSel.value); updateDerivedUI(); persistNow(); };
+    permisMonthSel.innerHTML = monthOpts; permisMonthSel.value = String(state.permisMonth);
+    permisMonthSel.onchange = () => { pushUndoSnapshot('Mois Permis'); state.permisMonth = Number(permisMonthSel.value); updateDerivedUI(); persistNow(); };
 
+    const cautionMonthSel = document.getElementById('cautionReturnMonth');
+    cautionMonthSel.innerHTML = monthOpts; cautionMonthSel.value = String(state.cautionReturnMonth);
+    cautionMonthSel.onchange = () => { pushUndoSnapshot('Mois caution'); state.cautionReturnMonth = Number(cautionMonthSel.value); updateDerivedUI(); persistNow(); };
+
+    const adminMonthSel = document.getElementById('residencePermitMonth');
+    adminMonthSel.innerHTML = monthOpts; adminMonthSel.value = String(state.residencePermitMonth);
+    adminMonthSel.onchange = () => { pushUndoSnapshot('Mois frais admin'); state.residencePermitMonth = Number(adminMonthSel.value); updateDerivedUI(); persistNow(); };
+
+    const simMonthSel = document.getElementById('simMonth');
+    simMonthSel.innerHTML = monthOpts; simMonthSel.value = '6';
+
+    // PC Installments & Fee Mode
     document.querySelectorAll('.pc-inst-btn').forEach((b) => {
-      b.onclick = () => { state.pcInstallments = Number(b.dataset.inst); updateDerivedUI(); persistNow(); };
+      b.onclick = () => { pushUndoSnapshot('Mensualités PC'); state.pcInstallments = Number(b.dataset.inst); updateDerivedUI(); persistNow(); };
     });
+    const pcFeeModeSel = document.getElementById('pcFeeMode');
+    pcFeeModeSel.value = state.pcFeeMode || 'none';
+    pcFeeModeSel.onchange = () => {
+      pushUndoSnapshot('Option frais PC');
+      state.pcFeeMode = pcFeeModeSel.value;
+      if (state.pcFeeMode === 'pct' && state.pcFeeValue === 0) {
+        state.pcFeeValue = state.pcInstallments >= 8 ? 4 : 2.2;
+        const fv = document.querySelector('[data-field="pcFeeValue"]');
+        if (fv) fv.value = fmtInputVal(state.pcFeeValue);
+      }
+      updateDerivedUI(); persistNow();
+    };
+
     document.getElementById('btnPcApril').onclick = () => {
-      state.pcStartMonth = 4; state.pcInstallments = 4;
+      pushUndoSnapshot('Scénario PC Avril 4x');
+      state.pcStartMonth = 4; state.pcInstallments = 4; state.pcFeeMode = 'none';
+      pcMonthSel.value = '4'; pcFeeModeSel.value = 'none';
+      updateDerivedUI(); persistNow(); showToast('PC : Avril 4x sans frais');
+    };
+    document.getElementById('btnPcEight').onclick = () => {
+      pushUndoSnapshot('Scénario PC 8x');
+      state.pcStartMonth = 4; state.pcInstallments = 8;
       pcMonthSel.value = '4';
-      updateDerivedUI(); persistNow(); showToast('Scénario Avril (4x sans frais) activé');
+      updateDerivedUI(); persistNow(); showToast('PC : Avril en 8x');
     };
     document.getElementById('btnPcBf').onclick = () => {
-      state.pcStartMonth = 11; state.pcInstallments = 1;
-      pcMonthSel.value = '11';
-      updateDerivedUI(); persistNow(); showToast('Scénario Novembre (1x) activé');
+      pushUndoSnapshot('Scénario PC Nov 1x');
+      state.pcStartMonth = 11; state.pcInstallments = 1; state.pcFeeMode = 'none';
+      pcMonthSel.value = '11'; pcFeeModeSel.value = 'none';
+      updateDerivedUI(); persistNow(); showToast('PC : Novembre comptant');
     };
 
-    // Cashier journal quick form
+    // Hide / Restore Admin Steps Block
+    document.getElementById('btnRemoveAdminCard').onclick = () => {
+      pushUndoSnapshot('Suppression bloc démarches');
+      state.hideAdminSteps = true;
+      updateDerivedUI(); persistNow();
+      showToast('Bloc « Suivi des démarches clés » masqué (réactivable dans 💾)', () => {
+        state.hideAdminSteps = false; updateDerivedUI(); persistNow();
+      });
+    };
+    document.getElementById('btnRestoreAdminCard').onclick = () => {
+      pushUndoSnapshot('Restauration bloc démarches');
+      state.hideAdminSteps = false;
+      updateDerivedUI(); persistNow();
+      showToast('Bloc « Suivi des démarches clés » réaffiché');
+    };
+
+    // Simulator Modal
+    const simModal = document.getElementById('simModal');
+    const openSim = () => { simModal.classList.remove('hidden'); updateSimulatorResult(); };
+    document.getElementById('btnSimModal').onclick = openSim;
+    document.getElementById('btnOpenSimFromDash').onclick = openSim;
+    document.getElementById('btnCloseSim').onclick = () => simModal.classList.add('hidden');
+    simModal.addEventListener('click', (e) => { if (e.target.id === 'simModal') simModal.classList.add('hidden'); });
+    document.getElementById('simAmount').addEventListener('input', updateSimulatorResult);
+    document.getElementById('simMonth').addEventListener('change', updateSimulatorResult);
+    document.getElementById('simInst').addEventListener('change', updateSimulatorResult);
+
+    // Journal quick form
     const jDate = document.getElementById('jDate');
     jDate.value = `${activeGroceryMonth}-01`;
     const jTr = document.getElementById('jTr');
@@ -2998,67 +3443,56 @@
       const warn = document.getElementById('trLimitWarn');
       if (curDaySum + val > 25) {
         warn.classList.remove('hidden');
-        document.getElementById('trLimitWarnText').textContent =
-          `Plafond journalier TR (25 €) dépassé le ${d} : total prévu ${fmtEur(curDaySum + val, 2)}. Passe le surplus en CB.`;
-      } else {
-        warn.classList.add('hidden');
-      }
+        document.getElementById('trLimitWarnText').textContent = `Plafond 25 €/jour TR dépassé le ${d} (${fmtEur(curDaySum + val, 2)}).`;
+      } else warn.classList.add('hidden');
     };
     jTr.addEventListener('input', checkTrDailyLimit);
     jDate.addEventListener('change', checkTrDailyLimit);
 
     document.getElementById('btnAddJournal').onclick = () => {
-      const tr = Math.max(0, parseDec(jTr.value));
-      const cb = Math.max(0, parseDec(jCb.value));
+      const tr = parseDec(jTr.value);
+      const cb = parseDec(jCb.value);
       if (tr === 0 && cb === 0) { showToast('Saisis un montant TR ou CB'); return; }
+      pushUndoSnapshot('Ajout ticket journal');
       const date = jDate.value || `${activeGroceryMonth}-01`;
       state.cashierJournal.push({
-        id: 'j_' + Date.now(),
-        date,
-        store: document.getElementById('jStore').value.trim() || 'Supermarché',
-        tr, cb,
-        note: document.getElementById('jNote').value.trim()
+        id: 'j_' + Date.now(), date,
+        store: document.getElementById('jStore').value.trim() || 'Dépense',
+        tr, cb, note: document.getElementById('jNote').value.trim()
       });
       const ym = date.slice(0, 7);
       if (MONTHS.some((m) => m.key === ym)) activeGroceryMonth = ym;
       jTr.value = ''; jCb.value = ''; document.getElementById('jNote').value = '';
       document.getElementById('trLimitWarn').classList.add('hidden');
-      renderGroceryMonthStrip();
-      renderJournalList();
-      updateDerivedUI();
-      persistNow();
-      showToast('Passage en caisse enregistré');
+      renderGroceryMonthStrip(); renderJournalList(); updateDerivedUI(); persistNow();
+      showToast('Dépense enregistrée');
     };
 
     document.getElementById('btnCheckoutCart').onclick = openCheckoutCartModal;
     document.getElementById('btnClearCart').onclick = () => {
       state.groceryItems.forEach((it) => { it.inCart = false; });
-      renderGroceryList(); updateDerivedUI(); persistNow();
-      showToast('Caddie vidé');
+      renderGroceryList(); updateDerivedUI(); persistNow(); showToast('Caddie vidé');
     };
 
-    document.getElementById('grocerySearch').addEventListener('input', (e) => {
-      grocerySearchTerm = e.target.value;
-      renderGroceryList();
-    });
+    document.getElementById('grocerySearch').addEventListener('input', (e) => { grocerySearchTerm = e.target.value; renderGroceryList(); });
     const btnGRem = document.getElementById('btnGroceryOnlyRemaining');
     btnGRem.onclick = () => {
       groceryOnlyRemaining = !groceryOnlyRemaining;
       btnGRem.classList.toggle('btn-primary', groceryOnlyRemaining);
-      btnGRem.textContent = groceryOnlyRemaining ? '☑️ Restant uniquement' : '⬜ Restant à acheter';
+      btnGRem.textContent = groceryOnlyRemaining ? '☑️ Restant uniquement' : '⬜ Restant uniquement';
       renderGroceryList();
     };
     document.getElementById('btnAddGrocery').onclick = openAddGroceryModal;
     document.getElementById('btnResetMonthGroceries').onclick = () => {
+      pushUndoSnapshot('Réinit mois');
       state.groceryMonthState[activeGroceryMonth] = { skipped: {}, checked: {} };
       state.groceryItems.forEach((it) => { it.inCart = false; });
       renderGroceryList(); updateDerivedUI(); persistNow();
-      showToast('Cases et stocks réinitialisés pour ce mois');
+      showToast('Mois réinitialisé');
     };
 
     document.getElementById('btnAddCustomEvent').onclick = openAddCustomEventModal;
     document.getElementById('btnAddAdminStep').onclick = openAddAdminStepModal;
-
     document.getElementById('btnQuickAdd').onclick = () => {
       if (activeTab === 'groceries') openAddGroceryModal();
       else openAddCustomEventModal();
@@ -3078,23 +3512,17 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `pilote-budget-2027-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      showToast('Sauvegarde JSON téléchargée');
+      a.click(); showToast('Sauvegarde JSON téléchargée');
     };
     document.getElementById('btnImportJson').onclick = () => document.getElementById('importFileInput').click();
     document.getElementById('importFileInput').onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           state = mergeWithDefaults(JSON.parse(reader.result));
-          state.isNeutralTemplate = false;
-          persistNow();
-          location.reload();
-        } catch (_) {
-          showToast('Fichier JSON invalide');
-        }
+          state.isNeutralTemplate = false; persistNow(); location.reload();
+        } catch (_) { showToast('Fichier JSON invalide'); }
       };
       reader.readAsText(file);
     };
@@ -3103,15 +3531,10 @@
       try {
         const jsonStr = JSON.stringify(state);
         const gz = await compressToBase64Url(jsonStr);
-        const hash = gz
-          ? `#gz=${encodeURIComponent(gz)}`
-          : `#data=${encodeURIComponent(utf8ToBase64(jsonStr))}`;
-        const url = `${location.origin}${location.pathname}${hash}`;
-        await navigator.clipboard.writeText(url);
-        showToast(gz ? 'Lien de synchro compressé copié !' : 'Lien de synchro copié !');
-      } catch (_) {
-        showToast('Utilise Exporter JSON si le navigateur bloque le presse-papiers');
-      }
+        const hash = gz ? `#gz=${encodeURIComponent(gz)}` : `#data=${encodeURIComponent(utf8ToBase64(jsonStr))}`;
+        await navigator.clipboard.writeText(`${location.origin}${location.pathname}${hash}`);
+        showToast(gz ? 'Lien compressé copié !' : 'Lien copié !');
+      } catch (_) { showToast('Utilise Exporter JSON si le presse-papiers est bloqué'); }
     };
 
     const gcfg = loadGistCfg();
@@ -3124,27 +3547,23 @@
       localStorage.removeItem(GIST_CFG_KEY);
       document.getElementById('gistToken').value = '';
       document.getElementById('gistId').value = '';
-      document.getElementById('gistStatusText').textContent = 'Configuration effacée de cet appareil';
+      document.getElementById('gistStatusText').textContent = 'Configuration effacée';
     };
 
     document.getElementById('btnResetAll').onclick = () => {
       if (!confirm('Réinitialiser toutes les données locales (profil neutre à 0 €) ?')) return;
-      state = createDefaultState();
-      persistNow();
-      location.reload();
+      state = createDefaultState(); persistNow(); location.reload();
     };
 
     document.getElementById('btnExportCsv').onclick = () => {
       const m = computeModel();
-      const lines = ['Mois;Mode;Mouvements;Courses_CB;Epargne;Flux;Solde_fin_mois'];
+      const lines = ['Mois;Mode;Mouvements;Depenses_var_CB;Epargne;Flux;Solde_fin_mois'];
       m.rows.forEach((r) => {
         lines.push(`${r.name};${r.isReal ? 'Reel' : 'Prevu'};"${r.events.join(' | ')}";${r.monthCoursesCb};${r.savings};${r.flux};${r.endBalance}`);
       });
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'trajectoire-budget-2027.csv';
-      a.click();
+      a.href = URL.createObjectURL(blob); a.download = 'trajectoire-budget-2027.csv'; a.click();
       showToast('CSV exporté');
     };
 
@@ -3168,42 +3587,30 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then((reg) => {
         const el = document.getElementById('saveText');
-        if (el) el.textContent = 'Prêt hors ligne · V6 active';
-        if (reg.waiting) {
-          waitingWorker = reg.waiting;
-          document.getElementById('swUpdateBanner').classList.remove('hidden');
-        }
+        if (el) el.textContent = 'Prêt hors ligne · V7 active';
+        if (reg.waiting) { waitingWorker = reg.waiting; document.getElementById('swUpdateBanner').classList.remove('hidden'); }
         reg.addEventListener('updatefound', () => {
-          const nw = reg.installing;
-          if (!nw) return;
+          const nw = reg.installing; if (!nw) return;
           nw.addEventListener('statechange', () => {
             if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-              waitingWorker = nw;
-              document.getElementById('swUpdateBanner').classList.remove('hidden');
+              waitingWorker = nw; document.getElementById('swUpdateBanner').classList.remove('hidden');
             }
           });
         });
       }).catch(() => {});
-
       let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) { refreshing = true; location.reload(); }
-      });
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (!refreshing) { refreshing = true; location.reload(); } });
     }
-    if (navigator.storage && navigator.storage.persist) {
-      navigator.storage.persist().catch(() => {});
-    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
+      e.preventDefault(); deferredInstallPrompt = e;
       const btn = document.getElementById('btnInstallPwa');
       btn.style.display = 'inline-flex';
       btn.onclick = async () => {
         if (!deferredInstallPrompt) return;
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        btn.style.display = 'none';
+        deferredInstallPrompt = null; btn.style.display = 'none';
       };
     });
   }
@@ -3211,6 +3618,7 @@
   // ==================== BOOT ====================
   async function boot() {
     await loadInitialState();
+    applyThemeAndPalette();
     buildBudgetFields();
     renderStartupLines();
     renderGroceryMonthStrip();
@@ -3221,6 +3629,7 @@
     renderAdminSteps();
     wireGlobalControls();
     updateDerivedUI();
+    updateUndoButton();
     setupPwa();
   }
 
