@@ -1,7 +1,7 @@
 {
-  "name": "Pilote Budget 2027",
-  "short_name": "Budget 2027",
-  "description": "Pilotage budget mensuel fluide 60fps, dépenses mois par mois & carte TR, simulateur et épargne — hors ligne.",
+  "name": "Pilote Budget 2027+",
+  "short_name": "Budget 2027+",
+  "description": "Pilotage budget multi-années, synchro auto Gist, comparateur de scénarios Plan A vs Plan B, graphique comparatif et carte TR.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

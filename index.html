@@ -606,6 +606,29 @@
     .sim-verdict.ok { border-color: var(--green); background: var(--green-soft); }
     .sim-verdict.warn { border-color: var(--amber); background: var(--amber-soft); }
     .sim-verdict.no { border-color: var(--red); background: var(--red-soft); }
+
+    /* V9: Year Selector, Cloud Sync Badge & Scenario Comparator */
+    .year-select {
+      width: auto !important; padding: 4px 8px !important; font-size: 12.5px !important;
+      font-weight: 800; border-radius: 9px !important; background: var(--primary-soft) !important;
+      border-color: var(--primary) !important; color: var(--primary-2) !important;
+    }
+    .cloud-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .cloud-pill.syncing { border-color: var(--amber); color: var(--amber); }
+    .cloud-pill.ok { border-color: var(--green); color: var(--green-2); }
+    .cloud-pill.err { border-color: var(--red); color: var(--red); }
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cmp-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .cmp-card.plan-b { border-color: var(--pink); }
+    .bar-hover { transition: opacity 0.15s; cursor: pointer; }
+    .bar-hover:hover { opacity: 0.82; }
   </style>
 </head>
 <body>
@@ -625,6 +648,7 @@
           <div class="save-status">
             <span class="dot" id="saveDot"></span>
             <span id="saveText">Sauvegarde auto locale + IndexedDB</span>
+            <span class="cloud-pill hidden" id="cloudSyncPill" title="Statut synchro auto Gist">☁️ Auto</span>
           </div>
         </div>
       </div>
@@ -648,6 +672,8 @@
         <button class="btn-icon btn-sm" id="btnGlobalUndo" title="Reculer (Annuler)" disabled>↩️</button>
         <button class="btn-icon btn-sm" id="btnGlobalRedo" title="Avancer (Rétablir)" disabled>↪️</button>
         <button class="btn-icon btn-sm" id="btnPrivacy" title="Mode Discrétion (masquer les montants)">👁️</button>
+        <select id="yearSelect" class="year-select" title="Changer d'année (report auto du solde)"><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option></select>
+        <button class="btn-icon btn-sm" id="btnCompareModal" title="Comparateur de scénarios (Plan A vs Plan B)">⚖️</button>
         <button class="btn-icon btn-sm" id="btnSimModal" title="Simulateur : Est-ce que je peux acheter ça ?">🧮</button>
         <div class="palette-picker" title="Choisir la palette de couleurs">
           <button class="pal-dot active" data-pal="ocean" style="background:linear-gradient(135deg,#6366f1,#38bdf8)" aria-label="Océan"></button>
@@ -748,6 +774,21 @@
             <span class="badge badge-info" data-bind="kpiReserveMonth">--</span>
           </div>
           <div id="goalsProgress"></div>
+        </div>
+      </div>
+
+      <!-- V9: Monthly Comparative Bar Chart -->
+      <div class="card cascade" style="--stagger:5; margin-bottom: 13px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📊 Comparatif des dépenses par mois · <span data-bind="activeYearLabel">2027</span></h2>
+            <div class="card-sub">Compare d'un coup d'œil tes dépenses variables CB (orange) et tes sorties exceptionnelles (rose) mois par mois</div>
+          </div>
+          <span class="badge badge-info money-val" data-bind="yearCarryOverBadge">Report début d'année : 0 €</span>
+        </div>
+        <div class="chart-box" id="barChartBox">
+          <svg id="monthlyBarSvg" class="chart-svg" viewBox="0 0 640 215" role="img" aria-label="Graphique comparatif mensuel"></svg>
+          <div id="barChartTooltip" class="chart-tooltip hidden"></div>
         </div>
       </div>
 
@@ -1299,6 +1340,71 @@
     </div>
   </div>
 
+  <!-- V9 SCENARIO COMPARATOR MODAL (PLAN A vs PLAN B) -->
+  <div id="compareModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width: 620px;">
+      <div class="sheet-handle"></div>
+      <div class="card-header">
+        <h3 class="card-title">⚖️ Comparateur de scénarios (Plan A vs Plan B)</h3>
+        <button class="btn-sm" id="btnCloseCompare">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="muted">Modifie les paramètres du <strong>Plan B</strong> pour comparer instantanément avec ton budget actuel (<strong>Plan A</strong>), sans rien écraser.</div>
+        <div class="form-2col">
+          <div class="form-row">
+            <label>Revenu net mensuel (Plan B)</label>
+            <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="cmpIncome" style="max-width:100%" /></div>
+          </div>
+          <div class="form-row">
+            <label>Loyer mensuel (Plan B)</label>
+            <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="cmpRent" style="max-width:100%" /></div>
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="form-row">
+            <label>Prix PC (Plan B)</label>
+            <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="cmpPcPrice" style="max-width:100%" /></div>
+          </div>
+          <div class="form-row">
+            <label>Mensualités PC (Plan B)</label>
+            <select id="cmpPcInst">
+              <option value="1">1x comptant</option>
+              <option value="3">3x</option>
+              <option value="4">4x</option>
+              <option value="8">8x</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="form-row">
+            <label>Enveloppe Permis (Plan B)</label>
+            <div class="euro-wrap"><input type="text" inputmode="decimal" class="num-input" id="cmpPermis" style="max-width:100%" /></div>
+          </div>
+          <div class="form-row">
+            <label>Aides CAF (Plan B)</label>
+            <select id="cmpCaf">
+              <option value="same">Identique au Plan A</option>
+              <option value="on">Activées</option>
+              <option value="off">Désactivées</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cmp-grid" id="cmpSummaryCards"></div>
+
+        <div class="card" style="padding:10px;">
+          <div class="muted" style="margin-bottom:4px;"><strong>Bleu</strong> = Plan A actuel · <strong style="color:var(--pink)">Rose</strong> = Plan B testé</div>
+          <svg id="cmpChartSvg" class="chart-svg" viewBox="0 0 560 190" role="img" aria-label="Comparaison Plan A vs Plan B"></svg>
+        </div>
+
+        <div class="form-2col">
+          <button class="btn-sm" id="btnCmpReset">🔄 Réinit. Plan B = Plan A</button>
+          <button class="btn-sm btn-primary" id="btnCmpApply">✅ Appliquer le Plan B</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- SYNC / BACKUP / PRIVATE GIST MODAL -->
   <div id="syncModal" class="modal-backdrop hidden">
     <div class="modal">
@@ -1339,6 +1445,10 @@
               <label>Gist ID (laisse vide au 1er envoi pour créer un Gist secret)</label>
               <input type="text" id="gistId" placeholder="Créé automatiquement au 1er envoi" autocomplete="off" />
             </div>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:6px 9px; background:var(--card-2); border-radius:10px; border:1px solid var(--border);">
+              <input type="checkbox" id="gistAutoSync" />
+              <span style="font-size:12.5px;"><strong>Synchro automatique</strong> (récupère à l'ouverture + envoie 3s après chaque modif)</span>
+            </label>
             <div class="form-2col">
               <button class="btn-primary" id="btnGistPush">☁️ Envoyer vers Gist</button>
               <button class="btn-green" id="btnGistPull">☁️ Récupérer du Gist</button>
@@ -1378,6 +1488,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V9 = 'pilote_budget_2027_v9_pwa';
   const STORAGE_KEY_V8 = 'pilote_budget_2027_v8_pwa';
   const STORAGE_KEY_V7 = 'pilote_budget_2027_v7_pwa';
   const STORAGE_KEY_V6 = 'pilote_budget_2027_v6_pwa';
@@ -1387,18 +1498,29 @@
   const IDB_NAME = 'PiloteBudget2027DB';
   const IDB_STORE = 'stateStore';
 
-  const MONTHS = [
-    { idx: 3, key: '2027-03', short: 'Mar', name: 'Mars', q: 'q1' },
-    { idx: 4, key: '2027-04', short: 'Avr', name: 'Avril', q: 'q2' },
-    { idx: 5, key: '2027-05', short: 'Mai', name: 'Mai', q: 'q2' },
-    { idx: 6, key: '2027-06', short: 'Juin', name: 'Juin', q: 'q2' },
-    { idx: 7, key: '2027-07', short: 'Juil', name: 'Juillet', q: 'q3' },
-    { idx: 8, key: '2027-08', short: 'Août', name: 'Août', q: 'q3' },
-    { idx: 9, key: '2027-09', short: 'Sept', name: 'Septembre', q: 'q3' },
-    { idx: 10, key: '2027-10', short: 'Oct', name: 'Octobre', q: 'q4' },
-    { idx: 11, key: '2027-11', short: 'Nov', name: 'Novembre', q: 'q4' },
-    { idx: 12, key: '2027-12', short: 'Déc', name: 'Décembre', q: 'q4' }
+  const ALL_12_MONTHS = [
+    { idx: 1, short: 'Jan', name: 'Janvier', q: 'q1' },
+    { idx: 2, short: 'Fév', name: 'Février', q: 'q1' },
+    { idx: 3, short: 'Mar', name: 'Mars', q: 'q1' },
+    { idx: 4, short: 'Avr', name: 'Avril', q: 'q2' },
+    { idx: 5, short: 'Mai', name: 'Mai', q: 'q2' },
+    { idx: 6, short: 'Juin', name: 'Juin', q: 'q2' },
+    { idx: 7, short: 'Juil', name: 'Juillet', q: 'q3' },
+    { idx: 8, short: 'Août', name: 'Août', q: 'q3' },
+    { idx: 9, short: 'Sept', name: 'Septembre', q: 'q3' },
+    { idx: 10, short: 'Oct', name: 'Octobre', q: 'q4' },
+    { idx: 11, short: 'Nov', name: 'Novembre', q: 'q4' },
+    { idx: 12, short: 'Déc', name: 'Décembre', q: 'q4' }
   ];
+  let MONTHS = ALL_12_MONTHS.slice(2).map((m) => ({ ...m, key: `2027-${String(m.idx).padStart(2, '0')}` }));
+  function syncMonthsForActiveYear() {
+    const y = Number(state.activeYear) || 2027;
+    const base = y === 2027 ? ALL_12_MONTHS.slice(2) : ALL_12_MONTHS;
+    MONTHS = base.map((m) => ({ ...m, key: `${y}-${String(m.idx).padStart(2, '0')}` }));
+    if (!MONTHS.some((m) => m.key === activeGroceryMonth)) {
+      activeGroceryMonth = MONTHS[0].key;
+    }
+  }
 
   const GROCERY_CATEGORIES = [
     { id: 'proteines', label: '🥩 Protéines', defaultTr: true },
@@ -1430,8 +1552,12 @@
   // 100% NEUTRAL PUBLIC DEFAULTS (zero personal data in source code)
   function createDefaultState() {
     return {
-      version: 8,
+      version: 9,
+      activeYear: Number(loaded.activeYear) || 2027,
+      yearCarryOvers: loaded.yearCarryOvers && typeof loaded.yearCarryOvers === 'object' ? loaded.yearCarryOvers : {},
       isNeutralTemplate: true,
+      activeYear: 2027,
+      yearCarryOvers: {},
       profileTitle: 'Pilote Budget 2027',
       theme: 'dark',
       palette: 'ocean',
@@ -1702,7 +1828,7 @@
     return {
       ...def,
       ...loaded,
-      version: 8,
+      version: 9,
       isNeutralTemplate: loaded.isNeutralTemplate === true && Number(loaded.netIncome || 0) === 0 && groceryItems.length === 0,
       palette: loaded.palette || 'ocean',
       privacyMode: !!loaded.privacyMode,
@@ -1730,13 +1856,67 @@
     if (state.netIncome > 0 || state.groceryItems.length > 0 || state.permisBudget > 0) {
       state.isNeutralTemplate = false;
     }
-    try { localStorage.setItem(STORAGE_KEY_V8, JSON.stringify(state)); } catch (_) {}
-    writeIdb(STORAGE_KEY_V8, state);
+    try { localStorage.setItem(STORAGE_KEY_V9, JSON.stringify(state)); } catch (_) {}
+    writeIdb(STORAGE_KEY_V9, state);
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
     const el = document.getElementById('saveText');
     if (el) el.textContent = `Sauvegardé · ${hh}:${mm}`;
+    scheduleAutoGistPush();
+  }
+
+  let autoGistTimer = null;
+  let isAutoSyncing = false;
+  function setCloudPill(mode, text) {
+    const p = document.getElementById('cloudSyncPill');
+    if (!p) return;
+    const cfg = loadGistCfg();
+    if (!cfg.autoSync || !cfg.token) { p.classList.add('hidden'); return; }
+    p.classList.remove('hidden', 'syncing', 'ok', 'err');
+    if (mode) p.classList.add(mode);
+    p.textContent = text;
+  }
+
+  function scheduleAutoGistPush() {
+    const cfg = loadGistCfg();
+    if (!cfg.autoSync || !cfg.token || isAutoSyncing) return;
+    setCloudPill('syncing', '☁️ Envoi…');
+    clearTimeout(autoGistTimer);
+    autoGistTimer = setTimeout(() => { gistPush(true); }, 3000);
+  }
+
+  async function autoGistPullOnBoot() {
+    const cfg = loadGistCfg();
+    if (!cfg.autoSync || !cfg.token || !cfg.gistId) return;
+    setCloudPill('syncing', '☁️ Synchro…');
+    try {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+        headers: { 'Authorization': `Bearer ${cfg.token}`, 'Accept': 'application/vnd.github+json' }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const remoteUpdated = data.updated_at || '';
+      if (remoteUpdated && (!cfg.lastRemoteUpdated || remoteUpdated > cfg.lastRemoteUpdated || state.isNeutralTemplate)) {
+        const file = data.files && (data.files['pilote-budget-2027-data.json'] || Object.values(data.files)[0]);
+        if (file && file.content) {
+          isAutoSyncing = true;
+          state = mergeWithDefaults(JSON.parse(file.content));
+          syncMonthsForActiveYear();
+          saveGistCfg({ ...cfg, lastRemoteUpdated: remoteUpdated, lastSync: new Date().toLocaleString('fr-FR') });
+          try { localStorage.setItem(STORAGE_KEY_V9, JSON.stringify(state)); } catch (_) {}
+          writeIdb(STORAGE_KEY_V9, state);
+          refreshEntireUI();
+          isAutoSyncing = false;
+          setCloudPill('ok', '☁️ À jour');
+          showToast('☁️ Données synchronisées depuis Gist !');
+          return;
+        }
+      }
+      setCloudPill('ok', '☁️ À jour');
+    } catch (_) {
+      setCloudPill('err', '☁️ Hors ligne');
+    }
   }
   function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(persistNow, 220); }
 
@@ -1797,7 +1977,7 @@
     }
 
     let loaded = null;
-    for (const k of [STORAGE_KEY_V8, STORAGE_KEY_V7, STORAGE_KEY_V6, STORAGE_KEY_V5, STORAGE_KEY_V4]) {
+    for (const k of [STORAGE_KEY_V9, STORAGE_KEY_V8, STORAGE_KEY_V7, STORAGE_KEY_V6, STORAGE_KEY_V5, STORAGE_KEY_V4]) {
       try {
         const raw = localStorage.getItem(k);
         if (raw) { loaded = JSON.parse(raw); break; }
@@ -1991,11 +2171,22 @@
     };
   }
 
-  function computeModel(extraSim = null) {
+  function computeModel(extraSim = null, planB = null) {
+    const curYear = Number(state.activeYear) || 2027;
+    const openingBal = curYear > 2027 ? (Number(state.yearCarryOvers[curYear]) || 0) : 0;
     const g = computeGroceries();
-    const fe = state.fixedExpenses;
-    const febBridge = computeStartupNet();
-    const pc = computePcFinance();
+    const fe = planB ? { ...state.fixedExpenses, loyer: planB.rent } : state.fixedExpenses;
+    const febBridge = curYear === 2027 ? computeStartupNet() : 0;
+    const effIncome = planB ? planB.netIncome : state.netIncome;
+    const effCafEnabled = planB ? (planB.cafMode === 'same' ? state.cafEnabled : planB.cafMode === 'on') : state.cafEnabled;
+    const effPermisBudget = planB ? planB.permisBudget : (curYear === 2027 ? state.permisBudget : 0);
+    const pc = (() => {
+      if (!planB) return curYear === 2027 ? computePcFinance() : { base: 0, inst: 1, feeEur: 0, total: 0, monthly: 0 };
+      const base = Math.max(0, Number(planB.pcPrice) || 0);
+      const inst = Math.max(1, Number(planB.pcInst) || 1);
+      const total = base;
+      return { base, inst, feeEur: 0, total, monthly: Math.round((total / inst) * 100) / 100 };
+    })();
 
     const baseFixedExclCourses =
       fe.loyer + fe.energie + fe.assurance_hab +
@@ -2013,8 +2204,8 @@
       else pcOverflowCount++;
     }
 
-    let runningBalance = 0;
-    let purePlanBalance = 0; // tracks pure planned balance without real overrides for delta display
+    let runningBalance = openingBal;
+    let purePlanBalance = openingBal; // tracks pure planned balance without real overrides for delta display
     let minBalance = Infinity;
     let minMonthName = '';
     let reserveReachedMonth = null;
@@ -2022,8 +2213,8 @@
     let sumSavings = 0;
 
     const rows = MONTHS.map((m) => {
-      const cafThisMonth = state.cafEnabled ? (Number(state.cafQuarters[m.q]) || 0) : 0;
-      const monthIncome = Math.round((state.netIncome + cafThisMonth) * 100) / 100;
+      const cafThisMonth = effCafEnabled ? (Number(state.cafQuarters[m.q]) || 0) : 0;
+      const monthIncome = Math.round((effIncome + cafThisMonth) * 100) / 100;
       const monthCoursesCb = g.bankImpactForMonth(m.key);
       const monthFixed = Math.round((baseFixedExclCourses + monthCoursesCb) * 100) / 100;
       const monthSavings = Math.round((monthIncome - monthFixed) * 100) / 100;
@@ -2047,9 +2238,9 @@
         events.push(`Frais admin. (-${fmtEur(state.residencePermit)})`);
         flux -= state.residencePermit;
       }
-      if (m.idx === Number(state.permisMonth) && state.permisBudget > 0) {
-        events.push(`Permis B (-${fmtEur(state.permisBudget)})`);
-        flux -= state.permisBudget;
+      if (m.idx === Number(state.permisMonth) && effPermisBudget > 0) {
+        events.push(`Permis B (-${fmtEur(effPermisBudget)})`);
+        flux -= effPermisBudget;
       }
 
       const pcHit = pcMonths.find((p) => p.month === m.idx);
@@ -2081,8 +2272,9 @@
 
       purePlanBalance = Math.round((purePlanBalance + monthSavings + flux) * 100) / 100;
       const projectedEnd = Math.round((runningBalance + monthSavings + flux) * 100) / 100;
-      const realRec = state.realMonths[m.idx];
-      const isReal = !extraSim && !!(realRec && realRec.enabled);
+      const realKey = curYear === 2027 ? m.idx : `${curYear}-${m.idx}`;
+      const realRec = state.realMonths[realKey];
+      const isReal = !extraSim && !planB && !!(realRec && realRec.enabled);
       const endBalance = isReal ? Number(realRec.balance) : projectedEnd;
       const deltaVsPlan = isReal ? Math.round((endBalance - purePlanBalance) * 100) / 100 : 0;
       runningBalance = endBalance;
@@ -2122,7 +2314,7 @@
       pcOverflowCount, rows,
       endBalance: rows[rows.length - 1].endBalance,
       minBalance, minMonthName, reserveReachedMonth,
-      weeklyCashAllowance, weeklyWithTr, activeRow
+      weeklyCashAllowance, weeklyWithTr, activeRow, openingBal
     };
   }
 
@@ -2324,7 +2516,10 @@
     });
 
     renderGoalsProgress(m);
+    setBind('activeYearLabel', String(state.activeYear || 2027));
+    setBind('yearCarryOverBadge', `Report début ${state.activeYear || 2027} : ${fmtEur(m.openingBal)}`);
     renderChart(m);
+    renderMonthlyBarChart(m);
     renderBudgetDonut(m);
     renderGroceryChart(g);
     renderMonthViews(m);
@@ -2535,6 +2730,138 @@
     }).join('');
   }
 
+
+  // ==================== V9: MONTHLY COMPARATIVE BAR CHART ====================
+  function renderMonthlyBarChart(m) {
+    const svg = document.getElementById('monthlyBarSvg');
+    const tip = document.getElementById('barChartTooltip');
+    if (!svg) return;
+    const W = 640, H = 215;
+    const pad = { top: 20, right: 16, bottom: 32, left: 48 };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const data = m.rows.map((r) => {
+      const varCb = Math.max(0, r.monthCoursesCb);
+      const excOut = r.flux < 0 ? Math.abs(r.flux) : 0;
+      return { short: r.short, name: r.name, varCb, excOut, total: varCb + excOut };
+    });
+    const maxV = Math.max(200, ...data.map((d) => d.total));
+    const slotW = cw / data.length;
+    const barW = Math.min(34, slotW * 0.56);
+
+    let grid = '';
+    for (let t = 0; t <= 3; t++) {
+      const v = (maxV * t) / 3;
+      const y = pad.top + ch - (v / maxV) * ch;
+      grid += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,4" />`;
+      grid += `<text x="${pad.left - 6}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5">${Math.round(v)} €</text>`;
+    }
+
+    const bars = data.map((d, i) => {
+      const cx = pad.left + i * slotW + slotW / 2;
+      const x = cx - barW / 2;
+      const hVar = (d.varCb / maxV) * ch;
+      const hExc = (d.excOut / maxV) * ch;
+      const yVar = pad.top + ch - hVar;
+      const yExc = yVar - hExc;
+      return `
+        <g class="bar-hover" data-bidx="${i}">
+          <rect x="${x}" y="${yVar}" width="${barW}" height="${Math.max(2, hVar)}" rx="4" fill="#f59e0b" />
+          ${hExc > 1 ? `<rect x="${x}" y="${yExc}" width="${barW}" height="${hExc}" rx="4" fill="#ec4899" />` : ''}
+          <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${d.short}</text>
+        </g>
+      `;
+    }).join('');
+
+    svg.innerHTML = `${grid}${bars}`;
+
+    svg.querySelectorAll('[data-bidx]').forEach((gEl) => {
+      const show = (ev) => {
+        const d = data[Number(gEl.dataset.bidx)];
+        tip.innerHTML = `
+          <strong>${d.name} ${state.activeYear}</strong><br/>
+          Dépenses var. CB : <strong style="color:#f59e0b">${fmtEur(d.varCb, 'auto')}</strong><br/>
+          Sorties except. : <strong style="color:#ec4899">${fmtEur(d.excOut, 'auto')}</strong><br/>
+          Total sorties : <strong>${fmtEur(d.total, 'auto')}</strong>
+        `;
+        tip.classList.remove('hidden');
+        const box = document.getElementById('barChartBox').getBoundingClientRect();
+        const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - box.left;
+        const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - box.top;
+        tip.style.left = `${Math.min(box.width - 180, Math.max(8, cx - 80))}px`;
+        tip.style.top = `${Math.max(6, cy - 92)}px`;
+      };
+      gEl.addEventListener('mouseenter', show);
+      gEl.addEventListener('touchstart', show, { passive: true });
+      gEl.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+    });
+  }
+
+  // ==================== V9: SCENARIO COMPARATOR (PLAN A vs PLAN B) ====================
+  function getPlanBFromInputs() {
+    return {
+      netIncome: parseDec(document.getElementById('cmpIncome').value),
+      rent: parseDec(document.getElementById('cmpRent').value),
+      pcPrice: parseDec(document.getElementById('cmpPcPrice').value),
+      pcInst: Number(document.getElementById('cmpPcInst').value) || 4,
+      permisBudget: parseDec(document.getElementById('cmpPermis').value),
+      cafMode: document.getElementById('cmpCaf').value || 'same'
+    };
+  }
+
+  function resetPlanBInputs() {
+    document.getElementById('cmpIncome').value = fmtInputVal(state.netIncome);
+    document.getElementById('cmpRent').value = fmtInputVal(state.fixedExpenses.loyer);
+    document.getElementById('cmpPcPrice').value = fmtInputVal(state.pcPrice);
+    document.getElementById('cmpPcInst').value = String(state.pcInstallments || 4);
+    document.getElementById('cmpPermis').value = fmtInputVal(state.permisBudget);
+    document.getElementById('cmpCaf').value = 'same';
+    renderScenarioComparison();
+  }
+
+  function renderScenarioComparison() {
+    const planA = computeModel();
+    const planB = computeModel(null, getPlanBFromInputs());
+    const diffEnd = Math.round((planB.endBalance - planA.endBalance) * 100) / 100;
+    const diffSav = Math.round((planB.avgSavings - planA.avgSavings) * 100) / 100;
+
+    document.getElementById('cmpSummaryCards').innerHTML = `
+      <div class="cmp-card">
+        <div class="muted"><strong>Plan A (Actuel)</strong></div>
+        <div style="font-size:17px; font-weight:900; color:var(--primary-2); margin:3px 0;">${fmtEur(planA.endBalance)}</div>
+        <div class="muted">Épargne : ${fmtEur(planA.avgSavings)}/m · Bas : ${fmtEur(planA.minBalance)}</div>
+      </div>
+      <div class="cmp-card plan-b">
+        <div class="muted"><strong style="color:var(--pink)">Plan B (Testé)</strong> · <span style="color:${diffEnd >= 0 ? 'var(--green-2)' : 'var(--red)'}">${diffEnd >= 0 ? '+' : ''}${fmtEur(diffEnd)}</span></div>
+        <div style="font-size:17px; font-weight:900; color:var(--pink); margin:3px 0;">${fmtEur(planB.endBalance)}</div>
+        <div class="muted">Épargne : ${fmtEur(planB.avgSavings)}/m (${diffSav >= 0 ? '+' : ''}${fmtEur(diffSav)}) · Bas : <strong style="color:${planB.minBalance < 0 ? 'var(--red)' : 'var(--text)'}">${fmtEur(planB.minBalance)}</strong></div>
+      </div>
+    `;
+
+    const svg = document.getElementById('cmpChartSvg');
+    const W = 560, H = 190, pad = { top: 16, right: 16, bottom: 26, left: 48 };
+    const cw = W - pad.left - pad.right, ch = H - pad.top - pad.bottom;
+    const allV = [...planA.rows.map((r) => r.endBalance), ...planB.rows.map((r) => r.endBalance), 0];
+    const maxV = Math.max(...allV, 1000), minV = Math.min(...allV, 0);
+    const span = Math.max(100, maxV - minV);
+    const xFor = (i) => pad.left + (i / (planA.rows.length - 1)) * cw;
+    const yFor = (v) => pad.top + ch - ((v - minV) / span) * ch;
+
+    const pA = 'M ' + planA.rows.map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.endBalance).toFixed(1)}`).join(' L ');
+    const pB = 'M ' + planB.rows.map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.endBalance).toFixed(1)}`).join(' L ');
+    const labels = planA.rows.map((r, i) => `<text x="${xFor(i)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10">${r.short}</text>`).join('');
+    const y0 = yFor(0);
+    svg.innerHTML = `
+      <line x1="${pad.left}" y1="${y0}" x2="${W - pad.right}" y2="${y0}" stroke="var(--border)" stroke-dasharray="4,4" />
+      <text x="${pad.left - 6}" y="${yFor(maxV) + 4}" text-anchor="end" fill="var(--muted)" font-size="10">${Math.round(maxV)}€</text>
+      <text x="${pad.left - 6}" y="${y0 + 4}" text-anchor="end" fill="var(--muted)" font-size="10">0€</text>
+      <path d="${pA}" fill="none" stroke="var(--primary-2)" stroke-width="2.8" />
+      <path d="${pB}" fill="none" stroke="#ec4899" stroke-width="2.8" stroke-dasharray="6,4" />
+      ${labels}
+    `;
+  }
+
   // ==================== STARTUP / FEBRUARY BREAKDOWN ====================
   function renderStartupLines() {
     const box = document.getElementById('startupLinesContainer');
@@ -2662,10 +2989,11 @@
         pushUndoSnapshot('Mode réel');
         const idx = Number(chk.dataset.realToggle);
         const row = m.rows.find((x) => x.idx === idx);
-        if (!state.realMonths[idx]) state.realMonths[idx] = { enabled: false, balance: row ? row.projectedEnd : 0 };
-        state.realMonths[idx].enabled = chk.checked;
-        if (chk.checked && !Number.isFinite(state.realMonths[idx].balance)) {
-          state.realMonths[idx].balance = row ? row.projectedEnd : 0;
+        const rk = Number(state.activeYear) === 2027 ? idx : `${state.activeYear}-${idx}`;
+        if (!state.realMonths[rk]) state.realMonths[rk] = { enabled: false, balance: row ? row.projectedEnd : 0 };
+        state.realMonths[rk].enabled = chk.checked;
+        if (chk.checked && !Number.isFinite(state.realMonths[rk].balance)) {
+          state.realMonths[rk].balance = row ? row.projectedEnd : 0;
         }
         persistNow();
         updateDerivedUI();
@@ -2676,10 +3004,11 @@
       const idx = Number(inp.dataset.realMonth);
       wireDecimalInput(
         inp,
-        () => (state.realMonths[idx] ? state.realMonths[idx].balance : 0),
+        () => { const rk = Number(state.activeYear) === 2027 ? idx : `${state.activeYear}-${idx}`; return state.realMonths[rk] ? state.realMonths[rk].balance : 0; },
         (v) => {
-          if (!state.realMonths[idx]) state.realMonths[idx] = { enabled: true, balance: v };
-          state.realMonths[idx].balance = v;
+          const rk = Number(state.activeYear) === 2027 ? idx : `${state.activeYear}-${idx}`;
+          if (!state.realMonths[rk]) state.realMonths[rk] = { enabled: true, balance: v };
+          state.realMonths[rk].balance = v;
         },
         updateDerivedUI,
         true,
@@ -3245,7 +3574,7 @@
   function loadGistCfg() { try { return JSON.parse(localStorage.getItem(GIST_CFG_KEY) || '{}'); } catch (_) { return {}; } }
   function saveGistCfg(cfg) { try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg)); } catch (_) {} }
 
-  async function gistPush() {
+  async function gistPush(silent = false) {
     const token = document.getElementById('gistToken').value.trim();
     let gistId = document.getElementById('gistId').value.trim();
     const status = document.getElementById('gistStatusText');
@@ -3267,11 +3596,14 @@
       const data = await res.json();
       gistId = data.id;
       document.getElementById('gistId').value = gistId;
-      saveGistCfg({ token, gistId, lastSync: new Date().toLocaleString('fr-FR') });
+      const curCfg = loadGistCfg();
+      saveGistCfg({ ...curCfg, token, gistId, lastRemoteUpdated: data.updated_at || new Date().toISOString(), lastSync: new Date().toLocaleString('fr-FR') });
       status.textContent = `Synchronisé (envoi) · ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
-      fireConfetti(); showToast('Sauvegardé sur ton Gist privé !');
+      setCloudPill('ok', '☁️ À jour');
+      if (!silent) { fireConfetti(); showToast('Sauvegardé sur ton Gist privé !'); }
     } catch (err) {
       status.textContent = `Erreur Gist (${err.message}).`;
+      setCloudPill('err', '☁️ Erreur');
     }
   }
 
@@ -3562,6 +3894,68 @@
       showToast('Bloc « Suivi des démarches clés » réaffiché');
     };
 
+    // V9: Year Selector (with automatic carry-over of Dec ending balance into next year)
+    const yearSel = document.getElementById('yearSelect');
+    yearSel.value = String(state.activeYear || 2027);
+    yearSel.onchange = () => {
+      const curModel = computeModel();
+      const prevYear = Number(state.activeYear) || 2027;
+      const nextYear = Number(yearSel.value) || 2027;
+      if (nextYear === prevYear + 1) {
+        state.yearCarryOvers[nextYear] = curModel.endBalance;
+      }
+      state.activeYear = nextYear;
+      syncMonthsForActiveYear();
+      const jDate = document.getElementById('jDate');
+      if (jDate) jDate.value = `${activeGroceryMonth}-01`;
+      refreshEntireUI();
+      persistNow();
+      showToast(`📅 Année ${nextYear} affichée${nextYear > 2027 ? ` (report ${fmtEur(state.yearCarryOvers[nextYear] || 0)})` : ''}`);
+    };
+
+    // V9: Scenario Comparator Modal (Plan A vs Plan B)
+    const cmpModal = document.getElementById('compareModal');
+    document.getElementById('btnCompareModal').onclick = () => {
+      cmpModal.classList.remove('hidden');
+      resetPlanBInputs();
+    };
+    document.getElementById('btnCloseCompare').onclick = () => cmpModal.classList.add('hidden');
+    cmpModal.addEventListener('click', (e) => { if (e.target.id === 'compareModal') cmpModal.classList.add('hidden'); });
+    ['cmpIncome', 'cmpRent', 'cmpPcPrice', 'cmpPermis'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderScenarioComparison);
+    });
+    ['cmpPcInst', 'cmpCaf'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', renderScenarioComparison);
+    });
+    document.getElementById('btnCmpReset').onclick = resetPlanBInputs;
+    document.getElementById('btnCmpApply').onclick = () => {
+      const b = getPlanBFromInputs();
+      pushUndoSnapshot('Application Plan B');
+      state.netIncome = b.netIncome;
+      state.fixedExpenses.loyer = b.rent;
+      state.pcPrice = b.pcPrice;
+      state.pcInstallments = b.pcInst;
+      state.permisBudget = b.permisBudget;
+      if (b.cafMode !== 'same') state.cafEnabled = b.cafMode === 'on';
+      cmpModal.classList.add('hidden');
+      refreshEntireUI();
+      persistNow();
+      fireConfetti();
+      showToast('✅ Plan B appliqué à ton budget !');
+    };
+
+    // V9: Auto-Sync Gist Checkbox
+    const autoSyncChk = document.getElementById('gistAutoSync');
+    const gcfgInit = loadGistCfg();
+    autoSyncChk.checked = !!gcfgInit.autoSync;
+    setCloudPill(gcfgInit.autoSync ? 'ok' : '', '☁️ Auto');
+    autoSyncChk.onchange = () => {
+      const cur = loadGistCfg();
+      saveGistCfg({ ...cur, autoSync: autoSyncChk.checked });
+      setCloudPill(autoSyncChk.checked ? 'ok' : '', '☁️ Auto');
+      showToast(autoSyncChk.checked ? '☁️ Synchro automatique activée' : 'Synchro automatique désactivée');
+    };
+
     // Simulator Modal
     const simModal = document.getElementById('simModal');
     const openSim = () => { simModal.classList.remove('hidden'); updateSimulatorResult(); };
@@ -3729,7 +4123,7 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then((reg) => {
         const el = document.getElementById('saveText');
-        if (el) el.textContent = 'Prêt hors ligne · V8 active';
+        if (el) el.textContent = 'Prêt hors ligne · V9 active';
         if (reg.waiting) { waitingWorker = reg.waiting; document.getElementById('swUpdateBanner').classList.remove('hidden'); }
         reg.addEventListener('updatefound', () => {
           const nw = reg.installing; if (!nw) return;
@@ -3760,6 +4154,7 @@
   // ==================== BOOT ====================
   async function boot() {
     await loadInitialState();
+    syncMonthsForActiveYear();
     applyThemeAndPalette();
     buildBudgetFields();
     renderStartupLines();
@@ -3774,6 +4169,7 @@
     updateUndoButton();
     updateNavPill(activeTab);
     setupPwa();
+    autoGistPullOnBoot();
   }
 
   boot();
